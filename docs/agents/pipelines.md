@@ -30,7 +30,7 @@ name: ci
 on:
   pull_request:
     branches: [main]
-    paths-ignore: ["docs/**", "**.md"]
+    paths-ignore: ["docs/**", ".scratch/**", ".claude/**", "**.md"]
 jobs:
   ci:
     uses: ReidMason/devkit/.github/workflows/ci.yml@<tag>
@@ -43,7 +43,7 @@ on:
   push:
     branches: [main]
     tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
-    paths-ignore: ["docs/**", "**.md"]
+    paths-ignore: ["docs/**", ".scratch/**", ".claude/**", "**.md"]
 jobs:
   ci:
     uses: ReidMason/devkit/.github/workflows/ci.yml@<tag>
