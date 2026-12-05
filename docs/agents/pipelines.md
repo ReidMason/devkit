@@ -1,0 +1,60 @@
+# Pipelines
+
+Shared CI and publish pipelines live in this repo as reusable workflows: `.github/workflows/ci.yml` and `.github/workflows/publish.yml`.
+
+## Rules
+
+- Consumer repos have thin callers only. Never copy a workflow body from here.
+- Pin `uses:` to a devkit release tag (exact or floating major). Never `@main`.
+- The caller owns `on:` triggers and `paths-ignore`.
+- Wire `publish` after `ci` with `needs`. `publish` has no internal CI gate.
+- Grant `contents: read` and `packages: write` on the calling publish job. Reusable workflows can't elevate permissions.
+- Prefer defaults. Add an input only when a consumer genuinely differs.
+- Changes to inputs are additive only, with defaults that preserve current behaviour. Breaking changes need a new major tag.
+
+## Inputs
+
+`ci.yml`: `node-version` (`24`), `web-directory` (`web`, empty skips web steps), `go-version-file` (`go.mod`).
+
+`publish.yml`: `image` (`ghcr.io/<lowercased repository>`), `context` (`.`), `dockerfile`, `platforms` (`linux/amd64`), `build-args` (appended after `VERSION`).
+
+`publish.yml` always passes `VERSION` (the git tag, else `edge-<sha7>`). The Dockerfile must declare `ARG VERSION`.
+
+## Caller example
+
+Replace `<tag>` with the current devkit release tag.
+
+```yaml
+# .github/workflows/ci.yml
+name: ci
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore: ["docs/**", "**.md"]
+jobs:
+  ci:
+    uses: ReidMason/devkit/.github/workflows/ci.yml@<tag>
+```
+
+```yaml
+# .github/workflows/publish.yml
+name: publish
+on:
+  push:
+    branches: [main]
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+    paths-ignore: ["docs/**", "**.md"]
+jobs:
+  ci:
+    uses: ReidMason/devkit/.github/workflows/ci.yml@<tag>
+  publish:
+    needs: ci
+    permissions:
+      contents: read
+      packages: write
+    uses: ReidMason/devkit/.github/workflows/publish.yml@<tag>
+```
+
+## Releasing
+
+Cut an exact tag (`v1.2.3`) and move the floating major tag (`v1`) to it.
