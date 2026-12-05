@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        type: string
+        default: "24"
+      web-directory:
+        description: Directory of the web app. Empty skips the web steps.
+        type: string
+        default: web
+      go-version-file:
+        type: string
+        default: go.mod
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - if: inputs.web-directory != ''
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: ${{ inputs.web-directory }}/package.json
+      - if: inputs.web-directory != ''
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: pnpm
+          cache-dependency-path: ${{ inputs.web-directory }}/pnpm-lock.yaml
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: ${{ inputs.go-version-file }}
+      - if: inputs.web-directory != ''
+        name: Build web
+        working-directory: ${{ inputs.web-directory }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+      - if: inputs.web-directory != ''
+        run: pnpm lint
+        working-directory: ${{ inputs.web-directory }}
+      - uses: editorconfig-checker/action-editorconfig-checker@v2
+      - run: editorconfig-checker
+      - uses: golangci/golangci-lint-action@v9
+      - run: go vet ./...
+      - run: go test ./...
