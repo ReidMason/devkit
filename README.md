@@ -1,0 +1,37 @@
+# devkit
+
+Shared engineering standards, configs and pipelines for my Go + React repos.
+
+## Purpose
+
+My apps share architecture and tooling. Without one source of truth the rules drift between repos, agents guess, and fixing a rule means editing every repo. devkit holds the rules once, versions them as a Release, and enforces them with the same command locally and in CI.
+
+## What's here
+
+| Path | Contents |
+|---|---|
+| `docs/standards/` | Standards: how apps are structured, built and tested |
+| `configs/` | Canonical lint, format and tooling configs |
+| `.github/workflows/` | Reusable `ci` and `publish` pipelines ([rules](docs/agents/pipelines.md)) |
+| `cmd/check/` | The `check` command that enforces the Standards (planned, see [ADR 0001](docs/adr/0001-single-check-command.md)) |
+| `GLOSSARY.md` | Standard, Check, Conformance, Release |
+
+## How a repo uses it
+
+1. Follows the Standards, pinned to a Release.
+2. Calls the reusable workflows at that Release.
+3. Runs `go run github.com/ReidMason/devkit/cmd/check@<release>` locally. Agents run it before pushing; CI runs the same command.
+
+`check` is read-only and exits non-zero on failure. `check --fix` writes fixes. `check --fast` skips tests.
+
+## Principles
+
+- **Deterministic first.** A Standard that can be a Check should be one. Judgement rules stay as prose and are advisory.
+- **One command, same everywhere.** CI only calls `check`. Local and CI results can't diverge.
+- **One version.** A Release versions pipelines, `check`, configs and Standards together.
+- **No per-repo escape hatches.** Exceptions change devkit, not a repo-local config.
+- **Simple.** Prefer fewer moving parts to flexibility.
+
+## Changing devkit
+
+Change the Standard, config or Check here, cut a Release, then bump the tag in each repo. Workflow input changes are additive only; breaking changes need a new major tag.
