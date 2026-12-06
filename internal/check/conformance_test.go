@@ -39,9 +39,8 @@ func appRepo(t *testing.T, overrides map[string]string) string {
 		"go.mod":                        "module app\n",
 		"web/package.json":              "{}",
 		"Dockerfile":                    goodDockerfile,
-		"docker-compose.yml":            "",
 		"GLOSSARY.md":                   "",
-		"api/openapi.yaml":              "",
+		"docs/adr/0001-x.md":            "",
 		".github/workflows/ci.yml":      goodCI,
 		".github/workflows/publish.yml": goodPublish,
 	}
@@ -118,4 +117,9 @@ func TestRepoWithoutWebSkipsConformance(t *testing.T) {
 	if code != 0 || strings.Contains(out, "FAIL") {
 		t.Fatalf("exit = %d:\n%s", code, out)
 	}
+}
+
+func TestMissingAdrDirectoryFails(t *testing.T) {
+	root := appRepo(t, map[string]string{"docs/adr/0001-x.md": "\x00"})
+	assertFails(t, root, "docs/adr", "docs/standards/project-layout.md")
 }

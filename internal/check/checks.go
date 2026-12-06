@@ -21,38 +21,31 @@ type Check struct {
 	Repair func(repo Repo) error
 }
 
-func commandCheck(name, hint string, applies func(Repo, Flags) bool, cmd string, args ...string) Check {
+func commandCheck(name, hint string, applies func(Repo, Flags) bool, subdir, cmd string, args ...string) Check {
 	return Check{
 		Name:    name,
 		Hint:    hint,
 		Applies: applies,
 		Run: func(ctx context.Context, repo Repo, r Runner) (string, error) {
-			return r.Run(ctx, repo.Root, cmd, args...)
+			return r.Run(ctx, filepath.Join(repo.Root, subdir), cmd, args...)
 		},
 	}
 }
 
 func webCheck(name, hint string, args ...string) Check {
-	return Check{
-		Name:    name,
-		Hint:    hint,
-		Applies: func(r Repo, _ Flags) bool { return r.HasWeb },
-		Run: func(ctx context.Context, repo Repo, r Runner) (string, error) {
-			return r.Run(ctx, filepath.Join(repo.Root, "web"), "pnpm", args...)
-		},
-	}
+	return commandCheck(name, hint, func(r Repo, _ Flags) bool { return r.HasWeb }, "web", "pnpm", args...)
 }
 
-// Checks lists every Check in run order; later tickets append here.
+// Checks lists every Check in run order.
 func Checks() []Check {
 	checks := []Check{
-		commandCheck("go vet", "fix the reported issues, then re-run go vet ./...",
-			func(r Repo, _ Flags) bool { return r.HasGo }, "go", "vet", "./..."),
-		commandCheck("go test", "fix the failing tests, then re-run go test ./...",
-			func(r Repo, f Flags) bool { return r.HasGo && !f.Fast }, "go", "test", "./..."),
-		webCheck("web install", "fix the dependency errors, then re-run pnpm install --frozen-lockfile in web/", "install", "--frozen-lockfile"),
-		webCheck("web build", "fix the reported errors, then re-run pnpm build in web/", "build"),
-		webCheck("web lint", "fix the reported issues, then re-run pnpm lint in web/", "lint"),
+		commandCheck("go vet", "fix the reported issues, then re-run go vet ./...; see "+goStandard,
+			func(r Repo, _ Flags) bool { return r.HasGo }, "", "go", "vet", "./..."),
+		commandCheck("go test", "fix the failing tests, then re-run go test ./...; see "+testingStandard,
+			func(r Repo, f Flags) bool { return r.HasGo && !f.Fast }, "", "go", "test", "./..."),
+		webCheck("web install", "fix the dependency errors, then re-run pnpm install --frozen-lockfile in web/; see "+reactStandard, "install", "--frozen-lockfile"),
+		webCheck("web build", "fix the reported errors, then re-run pnpm build in web/; see "+reactStandard, "build"),
+		webCheck("web lint", "fix the reported issues, then re-run pnpm lint in web/; see "+reactStandard, "lint"),
 		configSyncCheck(),
 	}
 	checks = append(checks, conformanceChecks()...)

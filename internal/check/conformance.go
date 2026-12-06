@@ -13,13 +13,15 @@ import (
 const (
 	layoutStandard    = "docs/standards/project-layout.md"
 	pipelinesStandard = "docs/agents/pipelines.md"
+	goStandard        = "docs/standards/go-backend.md"
+	reactStandard     = "docs/standards/react-frontend.md"
+	testingStandard   = "docs/standards/testing.md"
+	standardsIndex    = "docs/standards/README.md"
 )
 
 var requiredFiles = []string{
 	"Dockerfile",
-	"docker-compose.yml",
 	"GLOSSARY.md",
-	"api/openapi.yaml",
 	".github/workflows/ci.yml",
 	".github/workflows/publish.yml",
 }
@@ -63,6 +65,9 @@ func missingFiles(repo Repo) (string, error) {
 			missing = append(missing, "missing required file: "+f)
 		}
 	}
+	if !isDir(repo.Root, filepath.FromSlash("docs/adr")) {
+		missing = append(missing, "missing required directory: docs/adr")
+	}
 	return joinProblems(missing)
 }
 
@@ -94,6 +99,7 @@ func workflowCallers(repo Repo) (string, error) {
 func callerProblems(name, body string) []string {
 	var problems []string
 	devkitCalls := 0
+	noOtherProblems := func() bool { return len(problems) == 0 }
 	for _, line := range strings.Split(body, "\n") {
 		trimmed := strings.TrimSpace(line)
 		if strings.HasPrefix(trimmed, "runs-on:") || strings.HasPrefix(trimmed, "steps:") {
@@ -113,7 +119,7 @@ func callerProblems(name, body string) []string {
 			problems = append(problems, fmt.Sprintf("%s: %s is pinned to @%s, not a devkit release tag", name, m[1], ref[1]))
 		}
 	}
-	if devkitCalls == 0 && len(problems) == 0 {
+	if devkitCalls == 0 && noOtherProblems() {
 		problems = append(problems, name+": does not call a devkit reusable workflow")
 	}
 	return problems

@@ -18,10 +18,10 @@ type syncedConfig struct {
 }
 
 var syncedConfigs = []syncedConfig{
-	{".editorconfig", false, canonicalConfig("editorconfig")},
-	{".editorconfig-checker.json", false, canonicalConfig("editorconfig-checker.json")},
-	{"web/eslint.config.js", true, canonicalConfig("eslint.config.js")},
-	{"web/tsconfig.json", true, canonicalConfig("tsconfig.json")},
+	{dest: ".editorconfig", web: false, canonical: canonicalConfig("editorconfig")},
+	{dest: ".editorconfig-checker.json", web: false, canonical: canonicalConfig("editorconfig-checker.json")},
+	{dest: "web/eslint.config.js", web: true, canonical: canonicalConfig("eslint.config.js")},
+	{dest: "web/tsconfig.json", web: true, canonical: canonicalConfig("tsconfig.json")},
 }
 
 func canonicalConfig(name string) []byte {
@@ -56,7 +56,7 @@ func drifted(repo Repo) []syncedConfig {
 func configSyncCheck() Check {
 	return Check{
 		Name:    "config sync",
-		Hint:    "re-run with --fix to rewrite the files from the canonical copies",
+		Hint:    "re-run with --fix to rewrite the files from the canonical copies; see " + standardsIndex,
 		Applies: func(Repo, Flags) bool { return true },
 		Run: func(_ context.Context, repo Repo, _ Runner) (string, error) {
 			bad := drifted(repo)

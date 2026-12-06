@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
 	"slices"
@@ -321,5 +322,24 @@ func TestWebConfigsOnlyCheckedWhenWebDirExists(t *testing.T) {
 	}
 	if !reflect.DeepEqual(before, snapshot(t, root)) {
 		t.Error("web configs written to a repo without web/")
+	}
+}
+
+func TestMissingToolIsReportedByName(t *testing.T) {
+	root := repo(t, "web/package.json")
+	r := &fakeRunner{results: map[string]result{
+		"pnpm install --frozen-lockfile": {err: &exec.Error{Name: "pnpm", Err: exec.ErrNotFound}},
+	}}
+	code, out := run(t, root, r)
+	if code == 0 || !strings.Contains(out, "required tool `pnpm` not found on PATH") {
+		t.Fatalf("exit = %d:\n%s", code, out)
+	}
+}
+
+func TestEveryFailingCheckHintNamesAStandard(t *testing.T) {
+	for _, c := range check.Checks() {
+		if !strings.Contains(c.Hint, "docs/standards/") && !strings.Contains(c.Hint, "docs/agents/") {
+			t.Errorf("%s: hint %q names no Standard", c.Name, c.Hint)
+		}
 	}
 }
