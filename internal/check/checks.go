@@ -28,10 +28,10 @@ func commandCheck(name, hint string, applies func(Repo, Flags) bool, cmd string,
 
 // Checks lists every Check in run order; later tickets append here.
 func Checks() []Check {
-	return []Check{
+	return append([]Check{
 		commandCheck("go vet", "fix the reported issues, then re-run go vet ./...",
 			func(r Repo, _ Flags) bool { return r.HasGo }, "go", "vet", "./..."),
 		commandCheck("go test", "fix the failing tests, then re-run go test ./...",
 			func(r Repo, f Flags) bool { return r.HasGo && !f.Fast }, "go", "test", "./..."),
-	}
+	}, conformanceChecks()...)
 }
