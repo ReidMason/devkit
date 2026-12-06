@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
@@ -53,7 +54,13 @@ func repo(t *testing.T, files ...string) string {
 			t.Fatal(err)
 		}
 	}
+	writeConfigs(t, root, isDir(root, "web"))
 	return root
+}
+
+func isDir(root, name string) bool {
+	fi, err := os.Stat(filepath.Join(root, name))
+	return err == nil && fi.IsDir()
 }
 
 func run(t *testing.T, dir string, r check.Runner, args ...string) (int, string) {
@@ -73,7 +80,7 @@ func TestGoRepoPassesWithSummaryLine(t *testing.T) {
 	if !r.ran("go vet ./...") || !r.ran("go test ./...") {
 		t.Errorf("calls = %v", r.calls)
 	}
-	if strings.TrimSpace(out) != "check: 2 passed" {
+	if strings.TrimSpace(out) != "check: 3 passed" {
 		t.Errorf("output = %q", out)
 	}
 }
@@ -88,7 +95,7 @@ func TestFailureNamesCheckLocationAndHint(t *testing.T) {
 	if code == 0 {
 		t.Fatal("exit = 0, want non-zero")
 	}
-	for _, want := range []string{"FAIL go vet", root, "main.go:3: unreachable code", "fix:", "check: 1 failed, 1 passed"} {
+	for _, want := range []string{"FAIL go vet", root, "main.go:3: unreachable code", "fix:", "check: 1 failed, 2 passed"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("output missing %q:\n%s", want, out)
 		}
@@ -102,7 +109,7 @@ func TestFastSkipsTests(t *testing.T) {
 	if code != 0 || r.ran("go test ./...") || !r.ran("go vet ./...") {
 		t.Errorf("code=%d calls=%v", code, r.calls)
 	}
-	if strings.TrimSpace(out) != "check: 1 passed" {
+	if strings.TrimSpace(out) != "check: 2 passed" {
 		t.Errorf("output = %q", out)
 	}
 }
@@ -135,7 +142,7 @@ func TestWebOnlyRepoRunsInstallBuildLintInWebDir(t *testing.T) {
 	if code != 0 || !slices.Equal(r.calls, want) {
 		t.Errorf("code=%d calls=%v", code, r.calls)
 	}
-	if strings.TrimSpace(out) != "check: 3 passed" {
+	if strings.TrimSpace(out) != "check: 4 passed" {
 		t.Errorf("output = %q", out)
 	}
 }
@@ -158,7 +165,7 @@ func TestRepoWithGoAndWebRunsBoth(t *testing.T) {
 	if code != 0 || len(r.calls) != 5 {
 		t.Errorf("code=%d calls=%v", code, r.calls)
 	}
-	if strings.TrimSpace(out) != "check: 8 passed" {
+	if strings.TrimSpace(out) != "check: 9 passed" {
 		t.Errorf("output = %q", out)
 	}
 }
@@ -172,7 +179,7 @@ func TestWebFailureReportsCheckNameAndOutput(t *testing.T) {
 	if code == 0 {
 		t.Fatal("exit = 0, want non-zero")
 	}
-	for _, want := range []string{"FAIL web lint", "src/App.tsx: unused export", "check: 1 failed, 2 passed"} {
+	for _, want := range []string{"FAIL web lint", "src/App.tsx: unused export", "check: 1 failed, 3 passed"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("output missing %q:\n%s", want, out)
 		}
@@ -183,5 +190,126 @@ func TestUnknownFlagFails(t *testing.T) {
 	code, _ := run(t, repo(t, "go.mod"), &fakeRunner{}, "--bogus")
 	if code == 0 {
 		t.Error("exit = 0, want non-zero")
+	}
+}
+
+func canonical(t *testing.T, name string) []byte {
+	t.Helper()
+	b, err := os.ReadFile(filepath.Join("..", "..", "configs", name))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return b
+}
+
+func writeFile(t *testing.T, root, rel string, body []byte) {
+	t.Helper()
+	p := filepath.Join(root, rel)
+	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(p, body, 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func syncedRepo(t *testing.T, web bool) string {
+	t.Helper()
+	root := t.TempDir()
+	writeConfigs(t, root, web)
+	return root
+}
+
+func writeConfigs(t *testing.T, root string, web bool) {
+	t.Helper()
+	writeFile(t, root, ".editorconfig", canonical(t, "editorconfig"))
+	writeFile(t, root, ".editorconfig-checker.json", canonical(t, "editorconfig-checker.json"))
+	if web {
+		writeFile(t, root, "web/eslint.config.js", canonical(t, "eslint.config.js"))
+		writeFile(t, root, "web/tsconfig.json", canonical(t, "tsconfig.json"))
+	}
+}
+
+func snapshot(t *testing.T, root string) map[string]string {
+	t.Helper()
+	m := map[string]string{}
+	err := filepath.WalkDir(root, func(p string, d os.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return err
+		}
+		b, err := os.ReadFile(p)
+		m[p] = string(b)
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return m
+}
+
+func TestSyncedConfigsPass(t *testing.T) {
+	code, out := run(t, syncedRepo(t, true), &fakeRunner{})
+	if code != 0 {
+		t.Fatalf("exit = %d, output:\n%s", code, out)
+	}
+}
+
+func TestDriftedAndMissingConfigsFailNamingFileWithoutWriting(t *testing.T) {
+	root := syncedRepo(t, true)
+	writeFile(t, root, ".editorconfig", []byte("root = false\n"))
+	if err := os.Remove(filepath.Join(root, "web", "tsconfig.json")); err != nil {
+		t.Fatal(err)
+	}
+	before := snapshot(t, root)
+
+	code, out := run(t, root, &fakeRunner{})
+
+	if code == 0 {
+		t.Fatal("exit = 0, want non-zero")
+	}
+	for _, want := range []string{".editorconfig", "web/tsconfig.json", "--fix"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("output missing %q:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, ".editorconfig-checker.json") || strings.Contains(out, "eslint.config.js") {
+		t.Errorf("synced files reported:\n%s", out)
+	}
+	if !reflect.DeepEqual(before, snapshot(t, root)) {
+		t.Error("working tree changed without --fix")
+	}
+}
+
+func TestFixRewritesDriftedAndMissingConfigs(t *testing.T) {
+	root := syncedRepo(t, true)
+	writeFile(t, root, ".editorconfig", []byte("root = false\n"))
+	if err := os.Remove(filepath.Join(root, "web", "tsconfig.json")); err != nil {
+		t.Fatal(err)
+	}
+
+	code, out := run(t, root, &fakeRunner{}, "--fix")
+
+	if code != 0 {
+		t.Fatalf("exit = %d, output:\n%s", code, out)
+	}
+	for rel, name := range map[string]string{".editorconfig": "editorconfig", "web/tsconfig.json": "tsconfig.json"} {
+		got, err := os.ReadFile(filepath.Join(root, rel))
+		if err != nil || !bytes.Equal(got, canonical(t, name)) {
+			t.Errorf("%s not restored (err=%v)", rel, err)
+		}
+	}
+}
+
+func TestWebConfigsOnlyCheckedWhenWebDirExists(t *testing.T) {
+	root := syncedRepo(t, false)
+	before := snapshot(t, root)
+
+	code, out := run(t, root, &fakeRunner{}, "--fix")
+
+	if code != 0 {
+		t.Fatalf("exit = %d, output:\n%s", code, out)
+	}
+	if !reflect.DeepEqual(before, snapshot(t, root)) {
+		t.Error("web configs written to a repo without web/")
 	}
 }

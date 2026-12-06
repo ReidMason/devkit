@@ -61,6 +61,7 @@ func appRepo(t *testing.T, overrides map[string]string) string {
 			t.Fatal(err)
 		}
 	}
+	writeConfigs(t, root, true)
 	return root
 }
 

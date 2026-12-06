@@ -8,6 +8,7 @@ import (
 // Flags are the options that decide which Checks run.
 type Flags struct {
 	Fast bool
+	Fix  bool
 }
 
 // Check is one automated enforcement of a Standard.
@@ -16,6 +17,8 @@ type Check struct {
 	Hint    string
 	Applies func(Repo, Flags) bool
 	Run     func(ctx context.Context, repo Repo, r Runner) (output string, err error)
+	// Repair rewrites what the Check found drifted; only called with --fix.
+	Repair func(repo Repo) error
 }
 
 func commandCheck(name, hint string, applies func(Repo, Flags) bool, cmd string, args ...string) Check {
@@ -50,5 +53,6 @@ func Checks() []Check {
 		webCheck("web install", "fix the dependency errors, then re-run pnpm install --frozen-lockfile in web/", "install", "--frozen-lockfile"),
 		webCheck("web build", "fix the reported errors, then re-run pnpm build in web/", "build"),
 		webCheck("web lint", "fix the reported issues, then re-run pnpm lint in web/", "lint"),
+		configSyncCheck(),
 	}, conformanceChecks()...)
 }
