@@ -153,12 +153,12 @@ func TestGoOnlyRepoSkipsWebChecks(t *testing.T) {
 
 func TestRepoWithGoAndWebRunsBoth(t *testing.T) {
 	r := &fakeRunner{}
-	code, out := run(t, repo(t, "go.mod", "web/package.json"), r)
+	code, out := run(t, appRepo(t, nil), r)
 
 	if code != 0 || len(r.calls) != 5 {
 		t.Errorf("code=%d calls=%v", code, r.calls)
 	}
-	if strings.TrimSpace(out) != "check: 5 passed" {
+	if strings.TrimSpace(out) != "check: 8 passed" {
 		t.Errorf("output = %q", out)
 	}
 }
