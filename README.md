@@ -22,6 +22,8 @@ My apps share architecture and tooling. Without one source of truth the rules dr
 2. Calls the reusable workflows at that Release.
 3. Runs `go run github.com/ReidMason/devkit/cmd/check@<release>` locally. Agents run it before pushing; CI runs the same command.
 
+Step-by-step for an agent: [docs/adoption.md](docs/adoption.md).
+
 `check` is read-only and exits non-zero on failure. `check --fix` writes fixes. `check --fast` skips tests.
 
 ## Principles
