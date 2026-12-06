@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -130,12 +131,61 @@ func TestDetectsRepoRootFromSubdirectory(t *testing.T) {
 	}
 }
 
-func TestRepoWithoutGoModuleRunsNoGoChecks(t *testing.T) {
+func TestWebOnlyRepoRunsInstallBuildLintInWebDir(t *testing.T) {
+	root := repo(t, "web/package.json")
 	r := &fakeRunner{}
-	code, _ := run(t, repo(t, "web/package.json"), r)
+	code, out := run(t, root, r)
 
-	if code != 0 || r.ran("go vet ./...") || r.ran("go test ./...") || r.ranMatching("golangci-lint") {
+	want := []call{
+		{filepath.Join(root, "web"), "pnpm install --frozen-lockfile"},
+		{filepath.Join(root, "web"), "pnpm build"},
+		{filepath.Join(root, "web"), "pnpm lint"},
+		{root, editorconfigCmd},
+	}
+	if code != 0 || !slices.Equal(r.calls, want) {
 		t.Errorf("code=%d calls=%v", code, r.calls)
+	}
+	if strings.TrimSpace(out) != "check: 4 passed" {
+		t.Errorf("output = %q", out)
+	}
+}
+
+func TestGoOnlyRepoSkipsWebChecks(t *testing.T) {
+	r := &fakeRunner{}
+	run(t, repo(t, "go.mod"), r)
+
+	for _, c := range r.calls {
+		if strings.HasPrefix(c.cmd, "pnpm") {
+			t.Errorf("unexpected %v", c)
+		}
+	}
+}
+
+func TestRepoWithGoAndWebRunsBoth(t *testing.T) {
+	r := &fakeRunner{}
+	code, out := run(t, repo(t, "go.mod", "web/package.json"), r)
+
+	if code != 0 || len(r.calls) != 7 {
+		t.Errorf("code=%d calls=%v", code, r.calls)
+	}
+	if strings.TrimSpace(out) != "check: 7 passed" {
+		t.Errorf("output = %q", out)
+	}
+}
+
+func TestWebFailureReportsCheckNameAndOutput(t *testing.T) {
+	r := &fakeRunner{results: map[string]result{
+		"pnpm lint": {"src/App.tsx: unused export", errors.New("exit status 1")},
+	}}
+	code, out := run(t, repo(t, "web/package.json"), r)
+
+	if code == 0 {
+		t.Fatal("exit = 0, want non-zero")
+	}
+	for _, want := range []string{"FAIL web lint", "src/App.tsx: unused export", "check: 1 failed, 3 passed"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("output missing %q:\n%s", want, out)
+		}
 	}
 }
 
