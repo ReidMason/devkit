@@ -13,7 +13,7 @@ My apps share architecture and tooling. Without one source of truth the rules dr
 | `docs/standards/` | Standards: how apps are structured, built and tested |
 | `configs/` | Canonical lint, format and tooling configs |
 | `.github/workflows/` | Reusable `ci` and `publish` pipelines ([rules](docs/agents/pipelines.md)) |
-| `cmd/check/` | The `check` command that enforces the Standards (planned, see [ADR 0001](docs/adr/0001-single-check-command.md)) |
+| `cmd/check/` | The `check` command that enforces the Standards (see [ADR 0001](docs/adr/0001-single-check-command.md)) |
 | `GLOSSARY.md` | Standard, Check, Conformance, Release |
 
 ## How a repo uses it

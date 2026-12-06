@@ -32,17 +32,5 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version-file: ${{ inputs.go-version-file }}
-      - if: inputs.web-directory != ''
-        name: Build web
-        working-directory: ${{ inputs.web-directory }}
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm build
-      - if: inputs.web-directory != ''
-        run: pnpm lint
-        working-directory: ${{ inputs.web-directory }}
-      - uses: editorconfig-checker/action-editorconfig-checker@v2
-      - run: editorconfig-checker
-      - uses: golangci/golangci-lint-action@v9
-      - run: go vet ./...
-      - run: go test ./...
+      - name: Check
+        run: go run github.com/ReidMason/devkit/cmd/check@${{ job.workflow_sha }}
