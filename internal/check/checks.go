@@ -45,7 +45,7 @@ func webCheck(name, hint string, args ...string) Check {
 
 // Checks lists every Check in run order; later tickets append here.
 func Checks() []Check {
-	return append([]Check{
+	checks := []Check{
 		commandCheck("go vet", "fix the reported issues, then re-run go vet ./...",
 			func(r Repo, _ Flags) bool { return r.HasGo }, "go", "vet", "./..."),
 		commandCheck("go test", "fix the failing tests, then re-run go test ./...",
@@ -54,5 +54,7 @@ func Checks() []Check {
 		webCheck("web build", "fix the reported errors, then re-run pnpm build in web/", "build"),
 		webCheck("web lint", "fix the reported issues, then re-run pnpm lint in web/", "lint"),
 		configSyncCheck(),
-	}, conformanceChecks()...)
+	}
+	checks = append(checks, conformanceChecks()...)
+	return append(checks, lintChecks()...)
 }

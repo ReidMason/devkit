@@ -18,10 +18,18 @@ type syncedConfig struct {
 }
 
 var syncedConfigs = []syncedConfig{
-	{".editorconfig", false, configs.Editorconfig},
-	{".editorconfig-checker.json", false, configs.EditorconfigChecker},
-	{"web/eslint.config.js", true, configs.EslintConfig},
-	{"web/tsconfig.json", true, configs.Tsconfig},
+	{".editorconfig", false, canonicalConfig("editorconfig")},
+	{".editorconfig-checker.json", false, canonicalConfig("editorconfig-checker.json")},
+	{"web/eslint.config.js", true, canonicalConfig("eslint.config.js")},
+	{"web/tsconfig.json", true, canonicalConfig("tsconfig.json")},
+}
+
+func canonicalConfig(name string) []byte {
+	b, err := configs.FS.ReadFile(name)
+	if err != nil {
+		panic(err)
+	}
+	return b
 }
 
 func applicableConfigs(repo Repo) []syncedConfig {

@@ -42,6 +42,15 @@ func (f *fakeRunner) ran(cmd string) bool {
 	return false
 }
 
+func (f *fakeRunner) ranMatching(sub string) bool {
+	for _, c := range f.calls {
+		if strings.Contains(c.cmd, sub) {
+			return true
+		}
+	}
+	return false
+}
+
 func repo(t *testing.T, files ...string) string {
 	t.Helper()
 	root := t.TempDir()
@@ -80,7 +89,7 @@ func TestGoRepoPassesWithSummaryLine(t *testing.T) {
 	if !r.ran("go vet ./...") || !r.ran("go test ./...") {
 		t.Errorf("calls = %v", r.calls)
 	}
-	if strings.TrimSpace(out) != "check: 3 passed" {
+	if strings.TrimSpace(out) != "check: 5 passed" {
 		t.Errorf("output = %q", out)
 	}
 }
@@ -95,7 +104,7 @@ func TestFailureNamesCheckLocationAndHint(t *testing.T) {
 	if code == 0 {
 		t.Fatal("exit = 0, want non-zero")
 	}
-	for _, want := range []string{"FAIL go vet", root, "main.go:3: unreachable code", "fix:", "check: 1 failed, 2 passed"} {
+	for _, want := range []string{"FAIL go vet", root, "main.go:3: unreachable code", "fix:", "check: 1 failed, 4 passed"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("output missing %q:\n%s", want, out)
 		}
@@ -109,7 +118,7 @@ func TestFastSkipsTests(t *testing.T) {
 	if code != 0 || r.ran("go test ./...") || !r.ran("go vet ./...") {
 		t.Errorf("code=%d calls=%v", code, r.calls)
 	}
-	if strings.TrimSpace(out) != "check: 2 passed" {
+	if strings.TrimSpace(out) != "check: 4 passed" {
 		t.Errorf("output = %q", out)
 	}
 }
@@ -124,7 +133,7 @@ func TestDetectsRepoRootFromSubdirectory(t *testing.T) {
 			t.Errorf("%s ran in %s, want %s", c.cmd, c.dir, root)
 		}
 	}
-	if len(r.calls) != 2 {
+	if len(r.calls) != 4 {
 		t.Errorf("calls = %v", r.calls)
 	}
 }
@@ -138,11 +147,12 @@ func TestWebOnlyRepoRunsInstallBuildLintInWebDir(t *testing.T) {
 		{filepath.Join(root, "web"), "pnpm install --frozen-lockfile"},
 		{filepath.Join(root, "web"), "pnpm build"},
 		{filepath.Join(root, "web"), "pnpm lint"},
+		{root, editorconfigCmd},
 	}
 	if code != 0 || !slices.Equal(r.calls, want) {
 		t.Errorf("code=%d calls=%v", code, r.calls)
 	}
-	if strings.TrimSpace(out) != "check: 4 passed" {
+	if strings.TrimSpace(out) != "check: 5 passed" {
 		t.Errorf("output = %q", out)
 	}
 }
@@ -162,10 +172,10 @@ func TestRepoWithGoAndWebRunsBoth(t *testing.T) {
 	r := &fakeRunner{}
 	code, out := run(t, appRepo(t, nil), r)
 
-	if code != 0 || len(r.calls) != 5 {
+	if code != 0 || len(r.calls) != 7 {
 		t.Errorf("code=%d calls=%v", code, r.calls)
 	}
-	if strings.TrimSpace(out) != "check: 9 passed" {
+	if strings.TrimSpace(out) != "check: 11 passed" {
 		t.Errorf("output = %q", out)
 	}
 }
@@ -179,7 +189,7 @@ func TestWebFailureReportsCheckNameAndOutput(t *testing.T) {
 	if code == 0 {
 		t.Fatal("exit = 0, want non-zero")
 	}
-	for _, want := range []string{"FAIL web lint", "src/App.tsx: unused export", "check: 1 failed, 3 passed"} {
+	for _, want := range []string{"FAIL web lint", "src/App.tsx: unused export", "check: 1 failed, 4 passed"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("output missing %q:\n%s", want, out)
 		}
