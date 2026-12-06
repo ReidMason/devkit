@@ -5,6 +5,7 @@ import "context"
 // Flags are the options that decide which Checks run.
 type Flags struct {
 	Fast bool
+	Fix  bool
 }
 
 // Check is one automated enforcement of a Standard.
@@ -13,6 +14,8 @@ type Check struct {
 	Hint    string
 	Applies func(Repo, Flags) bool
 	Run     func(ctx context.Context, repo Repo, r Runner) (output string, err error)
+	// Repair rewrites what the Check found drifted; only called with --fix.
+	Repair func(repo Repo) error
 }
 
 func commandCheck(name, hint string, applies func(Repo, Flags) bool, cmd string, args ...string) Check {
@@ -33,5 +36,6 @@ func Checks() []Check {
 			func(r Repo, _ Flags) bool { return r.HasGo }, "go", "vet", "./..."),
 		commandCheck("go test", "fix the failing tests, then re-run go test ./...",
 			func(r Repo, f Flags) bool { return r.HasGo && !f.Fast }, "go", "test", "./..."),
+		configSyncCheck(),
 	}
 }

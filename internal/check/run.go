@@ -15,6 +15,7 @@ func Run(ctx context.Context, dir string, args []string, r Runner, out io.Writer
 	fs := flag.NewFlagSet("check", flag.ContinueOnError)
 	fs.SetOutput(out)
 	fs.BoolVar(&flags.Fast, "fast", false, "skip tests")
+	fs.BoolVar(&flags.Fix, "fix", false, "rewrite drifted configs from the canonical copies")
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
@@ -31,6 +32,13 @@ func Run(ctx context.Context, dir string, args []string, r Runner, out io.Writer
 			continue
 		}
 		output, err := c.Run(ctx, repo, r)
+		if err != nil && flags.Fix && c.Repair != nil {
+			if rerr := c.Repair(repo); rerr != nil {
+				output, err = rerr.Error(), rerr
+			} else {
+				output, err = c.Run(ctx, repo, r)
+			}
+		}
 		if err == nil {
 			passed++
 			continue

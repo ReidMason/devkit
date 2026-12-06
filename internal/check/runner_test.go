@@ -15,6 +15,7 @@ func TestExecRunnerChecksFixtureRepo(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	writeConfigs(t, root, false)
 	write("go.mod", "module fixture\n\ngo 1.21\n")
 	write("fixture.go", "package fixture\n\nfunc One() int { return 1 }\n")
 	write("fixture_test.go", "package fixture\n\nimport \"testing\"\n\nfunc TestOne(t *testing.T) {\n\tif One() != 1 {\n\t\tt.Fatal(\"bad\")\n\t}\n}\n")
