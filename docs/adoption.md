@@ -1,12 +1,12 @@
 # Adopting devkit in a repo
 
-For agents and humans. Do the steps in order. Replace `<tag>` with the latest exact devkit Release (`git ls-remote --tags https://github.com/ReidMason/devkit | tail`); it must be a Release that contains `cmd/check`.
+For agents and humans. Do the steps in order. Replace `<tag>` with the latest exact devkit Release (`git ls-remote --tags https://github.com/ReidMason/devkit | tail`); it must be a Release that contains `cmd/check`. Workflow callers use the floating major (`@v1`), not `<tag>`.
 
 Repo shape is detected, not configured: `go.mod` enables Go Checks, a `web/` directory enables web Checks.
 
 ## Steps
 
-1. **Replace workflows with thin callers.** Delete inlined CI and publish steps in `.github/workflows/ci.yml` and `publish.yml`. Use the callers in [pipelines.md](agents/pipelines.md), pinned to `<tag>`. Keep the repo's own `on:` triggers and `paths-ignore`.
+1. **Replace workflows with thin callers.** Delete inlined CI and publish steps in `.github/workflows/ci.yml` and `publish.yml`. Use the callers in [pipelines.md](agents/pipelines.md), pinned to the floating major (`@v1`). Keep the repo's own `on:` triggers and `paths-ignore`.
 2. **Sync configs.** Run `go run github.com/ReidMason/devkit/cmd/check@<tag> --fast --fix`. This rewrites `.editorconfig`, `.editorconfig-checker.json` and, for web repos, `web/eslint.config.js` and `web/tsconfig.json` to the canonical copies. Delete any repo-local `.golangci.yml`; `check` supplies it.
 3. **Run the gate.** Run `go run github.com/ReidMason/devkit/cmd/check@<tag>` with no flags. Docker must be running for the tests. Use `--fast` to skip tests while iterating.
 4. **Fix failures.** Each failure names the Check, the location and the Standard (under `docs/standards/` or `docs/agents/`). Typical ones:
@@ -20,7 +20,7 @@ Repo shape is detected, not configured: `go.mod` enables Go Checks, a `web/` dir
 
 - Never copy a workflow body or config out of devkit by hand; `--fix` does the sync.
 - No repo-local way to disable a Check. If a Check is wrong, change devkit and cut a Release.
-- To move to a newer Release, bump `<tag>` in the callers and in your local `go run` command, then rerun steps 2-4.
+- To move to a newer Release, bump `<tag>` in your local `go run` command (callers on `@v1` follow automatically), then rerun steps 2-4.
 - `check` needs Go and Docker. Web repos also need Node and pnpm.
 
 ## Known limits
