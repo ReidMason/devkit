@@ -1,6 +1,6 @@
 # Pipelines
 
-Shared CI and publish pipelines live in this repo as reusable workflows: `.github/workflows/ci.yml` and `.github/workflows/publish.yml`.
+Shared CI and publish pipelines live in this repo as reusable workflows: `.github/workflows/ci.yml`, `.github/workflows/publish.yml` and `.github/workflows/e2e.yml`.
 
 ## Rules
 
@@ -15,6 +15,8 @@ Shared CI and publish pipelines live in this repo as reusable workflows: `.githu
 ## Inputs
 
 `ci.yml`: `node-version` (`24`), `web-directory` (`web`, empty skips web steps), `go-version-file` (`go.mod`).
+
+`e2e.yml`: `node-version` (`24`), `web-directory` (`web`), `go-version-file` (`go.mod`), `script` (`test:e2e`). Installs Playwright chromium and runs the script. Call it as its own job alongside `ci`.
 
 `publish.yml`: `image` (`ghcr.io/<lowercased repository>`), `context` (`.`), `dockerfile`, `platforms` (`linux/amd64`), `build-args` (appended after `VERSION`).
 
