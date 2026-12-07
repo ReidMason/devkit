@@ -31,7 +31,7 @@ var (
 	argVersion    = regexp.MustCompile(`(?m)^\s*ARG\s+VERSION(\s|=|$)`)
 	usesLine      = regexp.MustCompile(`^\s*uses:\s*(\S+)`)
 	devkitRef     = regexp.MustCompile(`^ReidMason/devkit/\.github/workflows/[\w.-]+@(.+)$`)
-	tagRef        = regexp.MustCompile(`^v\d+(\.\d+){0,2}[\w.+-]*$`)
+	majorRef      = regexp.MustCompile(`^v\d+$`)
 )
 
 func isAppRepo(r Repo, _ Flags) bool { return r.HasGo && r.HasWeb }
@@ -58,7 +58,7 @@ func conformanceChecks() []Check {
 		},
 		{
 			Name:    "workflow callers (" + pipelinesStandard + ")",
-			Hint:    "pin uses: to a devkit release tag and keep callers thin; see " + pipelinesStandard,
+			Hint:    "pin uses: to the floating major (@v1) and keep callers thin; see " + pipelinesStandard,
 			Applies: isAppRepo,
 			Run:     func(_ context.Context, repo Repo, _ Runner) (string, error) { return workflowCallers(repo) },
 		},
@@ -132,9 +132,9 @@ func callerProblems(name, body string) []string {
 		ref := devkitRef.FindStringSubmatch(m[1])
 		switch {
 		case ref == nil:
-			problems = append(problems, fmt.Sprintf("%s: %s is not pinned to a devkit release tag", name, m[1]))
-		case !tagRef.MatchString(ref[1]):
-			problems = append(problems, fmt.Sprintf("%s: %s is pinned to @%s, not a devkit release tag", name, m[1], ref[1]))
+			problems = append(problems, fmt.Sprintf("%s: %s is not pinned to a floating major tag (e.g. @v1)", name, m[1]))
+		case !majorRef.MatchString(ref[1]):
+			problems = append(problems, fmt.Sprintf("%s: %s is pinned to @%s; use the floating major (e.g. @v1)", name, m[1], ref[1]))
 		}
 	}
 	if devkitCalls == 0 && noOtherProblems() {
