@@ -28,7 +28,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: ReidMason/devkit/.github/workflows/publish.yml@v1.2.3
+    uses: ReidMason/devkit/.github/workflows/publish.yml@v1
 `
 
 const goodDockerfile = "FROM golang AS build\nARG VERSION\nRUN go build\n"
@@ -139,4 +139,10 @@ func TestEditedBaseCSSFailsConfigSync(t *testing.T) {
 	root := appRepo(t, nil)
 	writeFile(t, root, "web/src/base.css", []byte("button { cursor: default; }\n"))
 	assertFails(t, root, "web/src/base.css", "--fix")
+}
+
+func TestCallerPinnedToExactTagFails(t *testing.T) {
+	bad := strings.Replace(goodCI, "@v1", "@v1.2.3", 1)
+	root := appRepo(t, map[string]string{".github/workflows/ci.yml": bad})
+	assertFails(t, root, "ci.yml", "@v1.2.3", "floating major", "docs/agents/pipelines.md")
 }
