@@ -22,6 +22,7 @@ var syncedConfigs = []syncedConfig{
 	{dest: ".editorconfig-checker.json", web: false, canonical: canonicalConfig("editorconfig-checker.json")},
 	{dest: "web/eslint.config.js", web: true, canonical: canonicalConfig("eslint.config.js")},
 	{dest: "web/tsconfig.json", web: true, canonical: canonicalConfig("tsconfig.json")},
+	{dest: "web/src/base.css", web: true, canonical: canonicalConfig("base.css")},
 }
 
 func canonicalConfig(name string) []byte {
