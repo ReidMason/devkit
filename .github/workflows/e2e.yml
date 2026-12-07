@@ -1,0 +1,38 @@
+name: e2e
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        type: string
+        default: "24"
+      web-directory:
+        type: string
+        default: web
+      go-version-file:
+        type: string
+        default: go.mod
+      script:
+        description: package.json script that runs the browser tests.
+        type: string
+        default: test:e2e
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: ${{ inputs.web-directory }}/package.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: pnpm
+          cache-dependency-path: ${{ inputs.web-directory }}/pnpm-lock.yaml
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: ${{ inputs.go-version-file }}
+      - run: pnpm --dir ${{ inputs.web-directory }} install --frozen-lockfile
+      - run: pnpm --dir ${{ inputs.web-directory }} exec playwright install --with-deps chromium
+      - run: pnpm --dir ${{ inputs.web-directory }} ${{ inputs.script }}
