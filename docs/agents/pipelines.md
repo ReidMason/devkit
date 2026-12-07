@@ -5,7 +5,7 @@ Shared CI and publish pipelines live in this repo as reusable workflows: `.githu
 ## Rules
 
 - Consumer repos have thin callers only. Never copy a workflow body from here.
-- Pin `uses:` to a devkit release tag (exact or floating major). Never `@main`.
+- Pin `uses:` to the floating major tag (`@v1`). Never `@main`. An exact pin (`@v1.2.3`) opts out of new `check` rules until bumped by hand.
 - The caller owns `on:` triggers and `paths-ignore`.
 - Wire `publish` after `ci` with `needs`. `publish` has no internal CI gate.
 - Grant `contents: read` and `packages: write` on the calling publish job. Reusable workflows can't elevate permissions.
@@ -24,7 +24,7 @@ Shared CI and publish pipelines live in this repo as reusable workflows: `.githu
 
 ## Caller example
 
-Replace `<tag>` with the current devkit release tag.
+Pin to the floating major tag.
 
 ```yaml
 # .github/workflows/ci.yml
@@ -35,7 +35,7 @@ on:
     paths-ignore: ["docs/**", ".scratch/**", ".claude/**", "**.md"]
 jobs:
   ci:
-    uses: ReidMason/devkit/.github/workflows/ci.yml@<tag>
+    uses: ReidMason/devkit/.github/workflows/ci.yml@v1
 ```
 
 ```yaml
@@ -48,13 +48,13 @@ on:
     paths-ignore: ["docs/**", ".scratch/**", ".claude/**", "**.md"]
 jobs:
   ci:
-    uses: ReidMason/devkit/.github/workflows/ci.yml@<tag>
+    uses: ReidMason/devkit/.github/workflows/ci.yml@v1
   publish:
     needs: ci
     permissions:
       contents: read
       packages: write
-    uses: ReidMason/devkit/.github/workflows/publish.yml@<tag>
+    uses: ReidMason/devkit/.github/workflows/publish.yml@v1
 ```
 
 ## Releasing
