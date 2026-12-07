@@ -176,7 +176,7 @@ func TestRepoWithGoAndWebRunsBoth(t *testing.T) {
 	if code != 0 || len(r.calls) != 7 {
 		t.Errorf("code=%d calls=%v", code, r.calls)
 	}
-	if strings.TrimSpace(out) != "check: 11 passed" {
+	if strings.TrimSpace(out) != "check: 12 passed" {
 		t.Errorf("output = %q", out)
 	}
 }
@@ -238,6 +238,7 @@ func writeConfigs(t *testing.T, root string, web bool) {
 	if web {
 		writeFile(t, root, "web/eslint.config.js", canonical(t, "eslint.config.js"))
 		writeFile(t, root, "web/tsconfig.json", canonical(t, "tsconfig.json"))
+		writeFile(t, root, "web/src/base.css", canonical(t, "base.css"))
 	}
 }
 

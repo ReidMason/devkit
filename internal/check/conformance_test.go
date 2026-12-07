@@ -40,6 +40,7 @@ func appRepo(t *testing.T, overrides map[string]string) string {
 		"web/package.json":              "{}",
 		"Dockerfile":                    goodDockerfile,
 		"GLOSSARY.md":                   "",
+		"web/src/index.css":             "@import \"tailwindcss\";\n@import \"./base.css\";\n",
 		"docs/adr/0001-x.md":            "",
 		".github/workflows/ci.yml":      goodCI,
 		".github/workflows/publish.yml": goodPublish,
@@ -122,4 +123,20 @@ func TestRepoWithoutWebSkipsConformance(t *testing.T) {
 func TestMissingAdrDirectoryFails(t *testing.T) {
 	root := appRepo(t, map[string]string{"docs/adr/0001-x.md": "\x00"})
 	assertFails(t, root, "docs/adr", "docs/standards/project-layout.md")
+}
+
+func TestIndexCSSWithoutBaseImportFails(t *testing.T) {
+	root := appRepo(t, map[string]string{"web/src/index.css": "@import \"tailwindcss\";\n"})
+	assertFails(t, root, "base.css", "docs/standards/react-frontend.md")
+}
+
+func TestMissingIndexCSSFails(t *testing.T) {
+	root := appRepo(t, map[string]string{"web/src/index.css": "\x00"})
+	assertFails(t, root, "index.css", "docs/standards/react-frontend.md")
+}
+
+func TestEditedBaseCSSFailsConfigSync(t *testing.T) {
+	root := appRepo(t, nil)
+	writeFile(t, root, "web/src/base.css", []byte("button { cursor: default; }\n"))
+	assertFails(t, root, "web/src/base.css", "--fix")
 }

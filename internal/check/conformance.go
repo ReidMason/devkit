@@ -27,10 +27,11 @@ var requiredFiles = []string{
 }
 
 var (
-	argVersion = regexp.MustCompile(`(?m)^\s*ARG\s+VERSION(\s|=|$)`)
-	usesLine   = regexp.MustCompile(`^\s*uses:\s*(\S+)`)
-	devkitRef  = regexp.MustCompile(`^ReidMason/devkit/\.github/workflows/[\w.-]+@(.+)$`)
-	tagRef     = regexp.MustCompile(`^v\d+(\.\d+){0,2}[\w.+-]*$`)
+	baseCSSImport = regexp.MustCompile(`(?m)^\s*@import\s+["']\./base\.css["']`)
+	argVersion    = regexp.MustCompile(`(?m)^\s*ARG\s+VERSION(\s|=|$)`)
+	usesLine      = regexp.MustCompile(`^\s*uses:\s*(\S+)`)
+	devkitRef     = regexp.MustCompile(`^ReidMason/devkit/\.github/workflows/[\w.-]+@(.+)$`)
+	tagRef        = regexp.MustCompile(`^v\d+(\.\d+){0,2}[\w.+-]*$`)
 )
 
 func isAppRepo(r Repo, _ Flags) bool { return r.HasGo && r.HasWeb }
@@ -48,6 +49,12 @@ func conformanceChecks() []Check {
 			Hint:    "declare ARG VERSION in the build stage; see the Dockerfile section of " + layoutStandard,
 			Applies: isAppRepo,
 			Run:     func(_ context.Context, repo Repo, _ Runner) (string, error) { return dockerfileVersion(repo) },
+		},
+		{
+			Name:    "base.css import (" + reactStandard + ")",
+			Hint:    `add @import "./base.css"; to web/src/index.css; see ` + reactStandard,
+			Applies: isAppRepo,
+			Run:     func(_ context.Context, repo Repo, _ Runner) (string, error) { return baseCSSImported(repo) },
 		},
 		{
 			Name:    "workflow callers (" + pipelinesStandard + ")",
@@ -78,6 +85,17 @@ func dockerfileVersion(repo Repo) (string, error) {
 	}
 	if !argVersion.Match(b) {
 		return joinProblems([]string{"Dockerfile does not declare ARG VERSION"})
+	}
+	return "", nil
+}
+
+func baseCSSImported(repo Repo) (string, error) {
+	b, err := os.ReadFile(filepath.Join(repo.Root, "web", "src", "index.css"))
+	if err != nil {
+		return joinProblems([]string{"missing web/src/index.css"})
+	}
+	if !baseCSSImport.Match(b) {
+		return joinProblems([]string{`web/src/index.css does not import "./base.css"`})
 	}
 	return "", nil
 }

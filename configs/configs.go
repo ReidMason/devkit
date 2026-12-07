@@ -5,5 +5,5 @@ import "embed"
 
 // FS holds every canonical config file in this directory.
 //
-//go:embed *.yml *.yaml *.json *.js editorconfig
+//go:embed *.yml *.yaml *.json *.js *.css editorconfig
 var FS embed.FS
