@@ -24,7 +24,7 @@ web/
 - Import alias `@/` maps to `src/`.
 - No re-exports or barrel files. Import from the defining module (lint-enforced).
 - No inline comments, no `TODO`/`FIXME`/`XXX`/`HACK` (lint-enforced). Reference an issue instead.
-- `web/src/base.css` is synced from devkit (`check --fix`) and sets `cursor: pointer` on buttons, which Tailwind 4 no longer does. Import it from `index.css` with `@import "./base.css";` after `@import "tailwindcss";`.
+- `web/src/base.css` is synced from devkit (`check --fix`) and sets `cursor: pointer` on buttons, which Tailwind 4 no longer does, and `cursor: not-allowed` on disabled controls. Import it from `index.css` with `@import "./base.css";` after `@import "tailwindcss";`.
 - Put testable logic in `lib/` as pure functions; components stay thin.
 - `vite.config.ts` proxies `/api` and `/auth` to `localhost:8080` for dev.
 
