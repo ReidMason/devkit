@@ -1,0 +1,54 @@
+version: "2"
+linters:
+  default: none
+  enable:
+    - depguard
+    - dupl
+    - dupword
+    - godot
+  settings:
+    dupl:
+      threshold: 80
+    godot:
+      scope: declarations
+    depguard:
+      rules:
+        core:
+          list-mode: lax
+          files:
+            - "**/internal/**"
+            - "!**/internal/adapters/**"
+            - "!**/internal/config/**"
+            - "!$test"
+          deny:
+            - pkg: net/http
+              desc: "core imports net/http; move it to internal/adapters/http"
+            - pkg: database/sql
+              desc: "core imports a database driver; move it to the database adapter under internal/adapters/"
+            - pkg: github.com/jackc/pgx
+              desc: "core imports a database driver; move it to the database adapter under internal/adapters/"
+            - pkg: github.com/coreos/go-oidc
+              desc: "core imports an identity provider library; move it to the identity adapter under internal/adapters/"
+            - pkg: golang.org/x/oauth2
+              desc: "core imports an identity provider library; move it to the identity adapter under internal/adapters/"
+            - pkg: "{{.Module}}/internal/adapters/"
+              desc: "core imports an adapter; define a port in the core and wire the adapter in cmd/<app>"
+{{- range .Adapters}}
+{{- if .Others}}
+        adapter-{{.Name}}:
+          list-mode: lax
+          files:
+            - "**/internal/adapters/{{.Name}}/**"
+            - "!$test"
+          deny:
+{{- range .Others}}
+            - pkg: "{{$.Module}}/internal/adapters/{{.}}$"
+              desc: "adapter imports another adapter; move the shared logic to the core and wire both in cmd/<app>"
+            - pkg: "{{$.Module}}/internal/adapters/{{.}}/"
+              desc: "adapter imports another adapter; move the shared logic to the core and wire both in cmd/<app>"
+{{- end}}
+{{- end}}
+{{- end}}
+  exclusions:
+    paths:
+      - internal/adapters/[^/]+/internal/dbgen

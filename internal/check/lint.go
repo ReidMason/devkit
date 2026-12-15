@@ -1,10 +1,13 @@
 package check
 
 import (
+	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
+	"text/template"
 
 	"github.com/ReidMason/devkit/configs"
 )
@@ -21,17 +24,68 @@ func lintChecks() []Check {
 			"", "go", "run", editorconfigCheckerModule),
 		{
 			Name:    "golangci-lint",
-			Hint:    "fix the reported issues, then re-run check; see " + goStandard,
+			Hint:    "fix the reported issues, then re-run check; architecture violations: see " + layoutStandard,
 			Applies: func(r Repo, _ Flags) bool { return r.HasGo },
 			Run:     runGolangci,
 		},
 	}
 }
 
-func runGolangci(ctx context.Context, repo Repo, r Runner) (string, error) {
-	cfg, err := configs.FS.ReadFile("golangci.yml")
+type adapterRule struct {
+	Name   string
+	Others []string
+}
+
+func golangciConfig(repo Repo) ([]byte, error) {
+	if !repo.IsAPI() {
+		return configs.FS.ReadFile("golangci.yml")
+	}
+	if repo.Module == "" {
+		return nil, errors.New("go.mod has no module directive")
+	}
+	text, err := configs.FS.ReadFile("golangci-api.yml")
 	if err != nil {
-		return "", fmt.Errorf("read embedded golangci config: %w", err)
+		return nil, err
+	}
+	tmpl, err := template.New("golangci-api").Parse(string(text))
+	if err != nil {
+		return nil, err
+	}
+	var buf bytes.Buffer
+	data := struct {
+		Module   string
+		Adapters []adapterRule
+	}{repo.Module, adapterRules(repo)}
+	if err := tmpl.Execute(&buf, data); err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
+}
+
+func adapterRules(repo Repo) []adapterRule {
+	entries, _ := os.ReadDir(filepath.Join(repo.Root, "internal", "adapters"))
+	var names []string
+	for _, e := range entries {
+		if e.IsDir() {
+			names = append(names, e.Name())
+		}
+	}
+	rules := make([]adapterRule, len(names))
+	for i, n := range names {
+		rules[i].Name = n
+		for _, o := range names {
+			if o != n {
+				rules[i].Others = append(rules[i].Others, o)
+			}
+		}
+	}
+	return rules
+}
+
+func runGolangci(ctx context.Context, repo Repo, r Runner) (string, error) {
+	cfg, err := golangciConfig(repo)
+	if err != nil {
+		return "", fmt.Errorf("build golangci config: %w", err)
 	}
 	dir, err := os.MkdirTemp("", "devkit-check-")
 	if err != nil {

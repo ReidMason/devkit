@@ -12,6 +12,6 @@ Standards were prose and copied configs, so repos drifted and agents could only 
 
 ## Consequences
 
-- First Release is CI parity plus conformance Checks (required files, matching configs, `ARG VERSION` in the Dockerfile, workflow callers pinned to a tag). Architecture lint rules (`depguard`, `forbidigo`, `go-arch-lint`) follow later behind a baseline.
+- First Release is CI parity plus conformance Checks (required files, matching configs, `ARG VERSION` in the Dockerfile, workflow callers pinned to a tag). Architecture lint rules (`depguard`, `forbidigo`, `go-arch-lint`) follow later behind a baseline (superseded: see ADR 0002, no baseline).
 - Default `check` needs Docker for the testcontainers-based tests.
 - Changing a rule means a devkit Release and a tag bump per repo.
