@@ -12,3 +12,5 @@ API projects (a repo with `go.mod` and `web/`) must keep core packages free of i
 ## Consequences
 
 - The Release that adds the rules is breaking for existing API projects (Startpage, plex-ani-sync, toolshed); they adapt or their CI fails.
+- depguard matches imports by literal prefix with no variables, so `check` renders the API config per repo from the `go.mod` module path and the directories under `internal/adapters/`. Negated globs in `files` do work, so core is "everything under `internal/` except `adapters/` and `config/`".
+- Test files are exempt from the rules so component tests can wire adapters and fakes.

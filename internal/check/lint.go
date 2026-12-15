@@ -45,9 +45,13 @@ func golangciConfig(repo Repo) ([]byte, error) {
 	}
 	text, err := configs.FS.ReadFile("golangci-api.yml")
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("read embedded golangci-api config: %w", err)
 	}
 	tmpl, err := template.New("golangci-api").Parse(string(text))
+	if err != nil {
+		return nil, fmt.Errorf("parse golangci-api template: %w", err)
+	}
+	adapters, err := adapterRules(repo)
 	if err != nil {
 		return nil, err
 	}
@@ -55,15 +59,18 @@ func golangciConfig(repo Repo) ([]byte, error) {
 	data := struct {
 		Module   string
 		Adapters []adapterRule
-	}{repo.Module, adapterRules(repo)}
+	}{repo.Module, adapters}
 	if err := tmpl.Execute(&buf, data); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("render golangci-api template: %w", err)
 	}
 	return buf.Bytes(), nil
 }
 
-func adapterRules(repo Repo) []adapterRule {
-	entries, _ := os.ReadDir(filepath.Join(repo.Root, "internal", "adapters"))
+func adapterRules(repo Repo) ([]adapterRule, error) {
+	entries, err := os.ReadDir(filepath.Join(repo.Root, "internal", "adapters"))
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		return nil, fmt.Errorf("list adapters: %w", err)
+	}
 	var names []string
 	for _, e := range entries {
 		if e.IsDir() {
@@ -79,7 +86,7 @@ func adapterRules(repo Repo) []adapterRule {
 			}
 		}
 	}
-	return rules
+	return rules, nil
 }
 
 func runGolangci(ctx context.Context, repo Repo, r Runner) (string, error) {

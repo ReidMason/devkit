@@ -77,6 +77,16 @@ func TestAPIProjectViolationsFailWithMoveHint(t *testing.T) {
 			want:  "core imports a database driver; move it to the database adapter under internal/adapters/",
 		},
 		{
+			name:  "core imports pgx",
+			files: map[string]string{"internal/orders/orders.go": "package orders\n\nimport _ \"github.com/jackc/pgx/v5\"\n"},
+			want:  "core imports a database driver; move it to the database adapter under internal/adapters/",
+		},
+		{
+			name:  "core imports oauth2",
+			files: map[string]string{"internal/orders/orders.go": "package orders\n\nimport _ \"golang.org/x/oauth2\"\n"},
+			want:  "core imports an identity provider library; move it to the identity adapter under internal/adapters/",
+		},
+		{
 			name:  "core imports an adapter",
 			files: map[string]string{"internal/billing/b.go": "package billing\n\nimport _ \"" + module + "/internal/adapters/postgres\"\n"},
 			want:  "core imports an adapter; define a port in the core and wire the adapter in cmd/<app>",

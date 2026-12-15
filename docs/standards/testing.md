@@ -10,6 +10,7 @@ Component tests first: run the real core through its entry point with fake adapt
 - Replace every external service (OIDC provider, third-party APIs) with an in-process fake from `internal/adapters/<name>test/`.
 - Inject a fake clock for anything time-driven; advance it explicitly instead of sleeping.
 - Tests never touch the network beyond loopback.
+- Don't read or write tables directly in component tests. Check at-rest secrets by scanning the whole database for the raw value.
 - Don't fake database failures; leave those branches untested.
 
 ## When to use other kinds
