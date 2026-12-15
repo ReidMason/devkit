@@ -107,3 +107,31 @@ func TestEditorconfigRunsForWebOnlyRepo(t *testing.T) {
 		t.Errorf("calls = %v", r.calls)
 	}
 }
+
+func TestAPIConfigIsBaseConfigPlusDepguard(t *testing.T) {
+	base, err := configs.FS.ReadFile("golangci.yml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	api, err := configs.FS.ReadFile("golangci-api.yml")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var kept []string
+	skipping := false
+	for _, line := range strings.Split(string(api), "\n") {
+		switch {
+		case line == "    depguard:":
+			skipping = true
+		case line == "  exclusions:":
+			skipping = false
+		}
+		if !skipping && line != "    - depguard" {
+			kept = append(kept, line)
+		}
+	}
+	if got := strings.Join(kept, "\n"); got != string(base) {
+		t.Errorf("golangci-api.yml minus depguard differs from golangci.yml:\n%s", got)
+	}
+}

@@ -14,7 +14,7 @@ My apps share architecture and tooling. Without one source of truth the rules dr
 | `configs/` | Canonical lint, format and tooling configs |
 | `.github/workflows/` | Reusable `ci` and `publish` pipelines ([rules](docs/agents/pipelines.md)) |
 | `cmd/check/` | The `check` command that enforces the Standards (see [ADR 0001](docs/adr/0001-single-check-command.md)) |
-| `GLOSSARY.md` | Standard, Check, Conformance, Release |
+| `GLOSSARY.md` | Standard, Check, Conformance, API project, Release |
 
 ## How a repo uses it
 
@@ -23,6 +23,8 @@ My apps share architecture and tooling. Without one source of truth the rules dr
 3. Runs `go run github.com/ReidMason/devkit/cmd/check@<release>` locally. Agents run it before pushing; CI runs the same command.
 
 Step-by-step for an agent: [docs/adoption.md](docs/adoption.md).
+
+Repo shape is detected: `go.mod` enables Go Checks, `web/` enables web Checks, and both together make an **API project**, which is also held to the layered-layout architecture rules ([ADR 0002](docs/adr/0002-ports-and-adapters-for-api-projects.md)).
 
 `check` is read-only and exits non-zero on failure. `check --fix` writes fixes. `check --fast` skips tests.
 

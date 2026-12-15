@@ -2,7 +2,7 @@
 
 For agents and humans. Do the steps in order. Replace `<tag>` with the latest exact devkit Release (`git ls-remote --tags https://github.com/ReidMason/devkit | tail`); it must be a Release that contains `cmd/check`. Workflow callers use the floating major (`@v1`), not `<tag>`.
 
-Repo shape is detected, not configured: `go.mod` enables Go Checks, a `web/` directory enables web Checks.
+Repo shape is detected, not configured: `go.mod` enables Go Checks, a `web/` directory enables web Checks. A repo with both is an API project and must follow the layered layout in [project-layout.md](standards/project-layout.md#layers); there are no exceptions.
 
 ## Steps
 
@@ -13,7 +13,7 @@ Repo shape is detected, not configured: `go.mod` enables Go Checks, a `web/` dir
    - missing `GLOSSARY.md`, `docs/adr/`, `Dockerfile`, or workflow callers
    - Dockerfile without `ARG VERSION` (see [project-layout.md](standards/project-layout.md))
    - callers pinned to `@main` or containing inlined `runs-on:` / `steps:`
-   - lint findings from golangci-lint or editorconfig-checker
+   - lint findings from golangci-lint or editorconfig-checker, including architecture violations ("<what's wrong>; move it to <where>")
 5. **Repeat step 3 until it exits 0**, then push. CI runs the same command and never uses `--fix`.
 
 ## Rules
