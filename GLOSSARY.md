@@ -24,6 +24,10 @@ _Avoid_: Profile, template, backend repo
 The npm package built from `packages/ui` that supplies the shared React components and base theme to apps.
 _Avoid_: Component library, design system, registry
 
+**Theme token**:
+A named semantic colour role (primary, secondary, tertiary, destructive) that components style against and apps may override to build their own theme. Token names are public; token values are not.
+_Avoid_: Palette, theme variable, brand colour
+
 **Release**:
 A devkit tag. One Release versions the pipelines, `check`, the configs and the Standards together.
 _Avoid_: Version, bump
