@@ -21,7 +21,9 @@ Component tests first: run the real core through its entry point with fake adapt
 
 ## Frontend
 
-- `vitest` for pure `lib/` logic. Components are covered through the backend component tests and manual checks until a UI test need appears.
+- `vitest` for pure `lib/` logic in apps.
+- `packages/ui` has component tests (Testing Library), type tests (`*.test-d.tsx`, `expectTypeOf`) and theme tests that assert the token contract in `theme.css`.
+- App feature components are covered through the backend component tests and manual checks until a UI test need appears.
 
 ## Naming
 

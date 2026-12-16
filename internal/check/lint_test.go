@@ -2,8 +2,10 @@ package check_test
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"os"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -133,5 +135,25 @@ func TestAPIConfigIsBaseConfigPlusDepguard(t *testing.T) {
 	}
 	if got := strings.Join(kept, "\n"); got != string(base) {
 		t.Errorf("golangci-api.yml minus depguard differs from golangci.yml:\n%s", got)
+	}
+}
+
+func TestEditorconfigCheckerIgnoresPackages(t *testing.T) {
+	b, err := configs.FS.ReadFile("editorconfig-checker.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var cfg struct{ Exclude []string }
+	if err := json.Unmarshal(b, &cfg); err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range []string{"packages/ui/src/button.tsx", "packages/ui/package.json"} {
+		ignored := false
+		for _, pattern := range cfg.Exclude {
+			ignored = ignored || regexp.MustCompile(pattern).MatchString(path)
+		}
+		if !ignored {
+			t.Errorf("%s not excluded by %v", path, cfg.Exclude)
+		}
 	}
 }

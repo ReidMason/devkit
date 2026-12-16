@@ -62,3 +62,11 @@ jobs:
 ## Releasing
 
 Cut an exact tag (`v1.2.3`) and move the floating major tag (`v1`) to it.
+
+## UI package release
+
+`.github/workflows/release.yml` publishes `@reidmason/ui` to npmjs.com when a `vX.Y.Z` tag is pushed. It runs typecheck, lint, test and build, sets the `packages/ui` version from the tag, publishes with provenance, then creates a GitHub release with generated notes. The playground is private, so it never publishes.
+
+- Release: pick the semver bump per ADR 0003, then `git tag vX.Y.Z && git push origin vX.Y.Z` from `main`. The version in `packages/ui/package.json` is a placeholder; the tag is the source of truth.
+- Auth is npm trusted publishing (OIDC). There is no `NPM_TOKEN`; the job needs `id-token: write` and npm >= 11.5.1 (the workflow upgrades npm).
+- One-time bootstrap: trusted publishing can only be configured for a package that already exists. Run `npm publish --access public` once by hand from `packages/ui` (after `pnpm build`, with a version such as `0.1.0`), then on npmjs.com open the package, Settings, Trusted Publisher, GitHub Actions, and enter owner `ReidMason`, repository `devkit`, workflow `release.yml`. Later releases need no token.

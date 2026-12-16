@@ -1,0 +1,74 @@
+# Using the UI package
+
+`@reidmason/ui` is the **UI package**: shared React components and a base theme, published to npmjs.com (public, no auth). It needs React 19 and Tailwind 4. v1 ships one component, `Button`.
+
+## Install
+
+```sh
+pnpm add @reidmason/ui
+```
+
+Pin a major version (`^1.0.0`) and let Renovate or Dependabot bump minor and patch releases. `react` and `react-dom` are peer dependencies; everything else is bundled.
+
+## Set up the CSS
+
+In the app's `index.css`, after `@import "tailwindcss";` and `@import "./base.css";`:
+
+```css
+@import "@reidmason/ui/theme.css";
+@source "../node_modules/@reidmason/ui/dist";
+```
+
+- `theme.css` defines the **Theme tokens** and exposes them to Tailwind, so utilities like `bg-tertiary` work.
+- `@source` makes Tailwind scan the package so component classes are generated in the app's build. Adjust the relative path to the CSS file's location (in a workspace, resolve to the package's `dist`).
+
+## Use a component
+
+```tsx
+import { Button } from "@reidmason/ui";
+
+<Button variant="destructive" size="sm" onClick={remove}>Delete</Button>
+<Button asChild><a href="/docs">Docs</a></Button>
+```
+
+`Button` props:
+
+- `variant`: `primary` (default), `secondary`, `tertiary`, `destructive`, `outline`, `ghost`, `link`.
+- `size`: `sm`, `md` (default), `lg`, `icon`.
+- `asChild`: render the child element (link, router link) with button styling.
+- All native `<button>` props, including `ref` as a plain prop.
+
+Import only from `@reidmason/ui`. Do not add a local copy of a component the package provides.
+
+## Customise
+
+From least to most invasive:
+
+1. Override **Theme tokens** in the app's CSS, after the theme import:
+
+   ```css
+   :root {
+     --primary: oklch(0.6 0.2 30);
+     --primary-foreground: oklch(0.98 0 0);
+   }
+   ```
+
+2. Pass `className`. It is merged last and wins over built-in classes.
+3. Use `asChild` to change the rendered element.
+
+Tokens: `background`, `foreground`, `primary`, `secondary`, `tertiary`, `destructive`, `success`, `warning`, `muted`, `accent` (each colour with a `-foreground` partner except `background`/`foreground`), plus `border`, `input`, `ring` and `radius`. Token names are public API; values are not. Components use tokens only, so do not hardcode colours in their place.
+
+## Dark mode
+
+Add the `.dark` class to an ancestor (usually `<html>`). It overrides the same tokens. The package ships no toggle; the app owns when the class is set. Override dark values under `.dark { ... }`.
+
+## Versioning
+
+Strict semver. The version is the git tag: pushing `vX.Y.Z` publishes that version, and `packages/ui/package.json` keeps a placeholder.
+
+- Major: removing or renaming a prop, variant or token.
+- Minor: new variants, props or tokens.
+- Patch: fixes and visual-only tweaks.
+- Deprecated API is marked `@deprecated` in the types for at least one minor release before removal in a major, so editors warn early.
+
+A component missing from the package is built in the app first and promoted here once a second app needs it. Releases are described in [agents/pipelines.md](agents/pipelines.md#ui-package-release).
