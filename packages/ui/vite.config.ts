@@ -13,6 +13,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     globals: true,
+    typecheck: { enabled: true, include: ["src/**/*.test-d.tsx"] },
     setupFiles: ["./src/test-setup.ts"],
   },
 });
