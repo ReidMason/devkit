@@ -62,3 +62,11 @@ jobs:
 ## Releasing
 
 Cut an exact tag (`v1.2.3`) and move the floating major tag (`v1`) to it.
+
+## UI package release
+
+`.github/workflows/release.yml` publishes `@reidmason/ui` to npmjs.com with Changesets. It runs typecheck, lint, test and build, then opens a "chore: version packages" PR; merging that PR publishes. The playground is private and listed in the Changesets `ignore`, so it never releases.
+
+- Add a change with `pnpm changeset` in any PR that alters `packages/ui`. Follow the semver rules in ADR 0003.
+- Credential: the `NPM_TOKEN` repository secret, an npm granular access token with read/write on `@reidmason/*`. Never commit it. Provenance needs `id-token: write`, already granted.
+- Once the package exists on npm, switch to trusted publishing (package settings, GitHub Actions, repo `ReidMason/devkit`, workflow `release.yml`), then delete `NPM_TOKEN`.
