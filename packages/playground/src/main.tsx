@@ -1,0 +1,64 @@
+import { Button } from "@reidmason/ui";
+import { StrictMode, useState, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+
+const variants = ["primary", "secondary", "tertiary", "destructive", "outline", "ghost", "link"] as const;
+const sizes = ["sm", "md", "lg", "icon"] as const;
+
+function Matrix() {
+  return (
+    <div className="grid gap-3">
+      {variants.map((variant) => (
+        <div key={variant} className="flex flex-wrap items-center gap-3">
+          <span className="w-24 text-sm text-muted-foreground">{variant}</span>
+          {sizes.map((size) => (
+            <Button key={size} variant={variant} size={size}>
+              {size === "icon" ? "+" : size}
+            </Button>
+          ))}
+          <Button variant={variant} disabled>
+            disabled
+          </Button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Section({ title, className, children }: { title: string; className?: string; children: ReactNode }) {
+  return (
+    <section className={`rounded-lg border border-border bg-background p-6 text-foreground ${className ?? ""}`}>
+      <h2 className="mb-4 text-lg font-semibold">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function App() {
+  const [dark, setDark] = useState(false);
+  return (
+    <div className={`${dark ? "dark" : ""} min-h-screen bg-background p-8 text-foreground`}>
+      <div className="mx-auto grid max-w-4xl gap-6">
+        <header className="flex items-center justify-between">
+          <h1 className="text-2xl font-bold">UI playground</h1>
+          <Button variant="outline" onClick={() => setDark(!dark)}>
+            {dark ? "Light" : "Dark"} mode
+          </Button>
+        </header>
+        <Section title="Default theme">
+          <Matrix />
+        </Section>
+        <Section title="Custom theme (tokens overridden in app CSS)" className="custom-theme">
+          <Matrix />
+        </Section>
+      </div>
+    </div>
+  );
+}
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);

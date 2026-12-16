@@ -4,7 +4,9 @@
   "description": "Shared React components for Reid's apps",
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "files": [
     "dist"
   ],
@@ -14,10 +16,11 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./theme.css": "./dist/theme.css"
   },
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "build": "vite build && tsc -p tsconfig.build.json && cp src/theme.css dist/theme.css",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run"
