@@ -20,6 +20,14 @@ _Avoid_: Compliance, health
 A repo that is a Go API serving an embedded web app. It is held to the layered-layout **Standard** and its architecture **Checks**; other Go repos get only the base lint **Checks**.
 _Avoid_: Profile, template, backend repo
 
+**UI package**:
+The npm package built from `packages/ui` that supplies the shared React components and base theme to apps.
+_Avoid_: Component library, design system, registry
+
+**Theme token**:
+A named semantic colour role (primary, secondary, tertiary, destructive) that components style against and apps may override to build their own theme. Token names are public; token values are not.
+_Avoid_: Palette, theme variable, brand colour
+
 **Release**:
 A devkit tag. One Release versions the pipelines, `check`, the configs and the Standards together.
 _Avoid_: Version, bump
