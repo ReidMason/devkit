@@ -14,6 +14,7 @@ My apps share architecture and tooling. Without one source of truth the rules dr
 | `configs/` | Canonical lint, format and tooling configs |
 | `.github/workflows/` | Reusable `ci` and `publish` pipelines ([rules](docs/agents/pipelines.md)) |
 | `cmd/check/` | The `check` command that enforces the Standards (see [ADR 0001](docs/adr/0001-single-check-command.md)) |
+| `packages/ui/` | The UI package, `@reidmason/ui` ([usage guide](docs/ui-package.md)) |
 | `GLOSSARY.md` | Standard, Check, Conformance, API project, Release |
 
 ## How a repo uses it
