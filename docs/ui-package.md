@@ -64,7 +64,7 @@ Add the `.dark` class to an ancestor (usually `<html>`). It overrides the same t
 
 ## Versioning
 
-Strict semver. The version is the git tag: pushing `vX.Y.Z` publishes that version, and `packages/ui/package.json` keeps a placeholder.
+Strict semver. The version is the git tag: pushing `ui-vX.Y.Z` publishes version `X.Y.Z`, independent of devkit's `v*` release tags, and `packages/ui/package.json` keeps a placeholder.
 
 - Major: removing or renaming a prop, variant or token.
 - Minor: new variants, props or tokens.
