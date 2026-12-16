@@ -6,12 +6,6 @@
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "build": "pnpm -r build",
-    "lint": "pnpm -r lint",
-    "changeset": "changeset",
-    "version-packages": "changeset version",
-    "release": "changeset publish"
-  },
-  "devDependencies": {
-    "@changesets/cli": "^3.2.0"
+    "lint": "pnpm -r lint"
   }
 }

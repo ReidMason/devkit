@@ -3,6 +3,11 @@
   "version": "0.0.0",
   "description": "Shared React components for Reid's apps",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ReidMason/devkit.git",
+    "directory": "packages/ui"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"

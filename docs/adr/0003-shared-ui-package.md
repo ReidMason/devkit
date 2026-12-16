@@ -15,5 +15,5 @@ Startpage and plex-ani-sync each hold their own copy of shadcn `button` and `car
 - A component missing from the package is built in the app's `components/` from the package's tokens and primitives, then moved into the package once a second app needs it. A missing variant is a package change.
 - devkit gains a pnpm workspace and a publish workflow for a JS package. `check` skips `packages/` since devkit is not an API project.
 - `docs/standards/react-frontend.md` changes: `components/ui/` stops being generated shadcn code and imports come from the package. Apps then drop their local `button` and `card`.
-- The package is public on npmjs.com, so no component or token value can be private. Publishing needs an npm token (or trusted publishing) in devkit's CI; consumers need nothing.
+- The package is public on npmjs.com, so no component or token value can be private. Publishing runs from version tags in devkit's CI using npm trusted publishing (no stored token); consumers need nothing.
 - ADR 0001 rejected npm packages for lint configs. That reasoning does not apply here: this package carries runtime code, not tool configuration.
