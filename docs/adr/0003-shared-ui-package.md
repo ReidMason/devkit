@@ -1,6 +1,6 @@
 # Shared UI components ship as an npm package built from devkit
 
-Startpage and plex-ani-sync each hold their own copy of shadcn `button` and `card`, and the copies have already drifted (`cursor-pointer`, `destructive`, `shadow-sm`, the `cn` import). toolshed has no shared primitives and 57 raw form elements. We decided to build a UI package in `packages/ui` in this repo, wrapping shadcn/Radix with our defaults, and publish it as an npm package that apps consume through Renovate or Dependabot version bumps. Theming goes through CSS variables only: the package ships a base theme and each app overrides tokens (Startpage is light, plex-ani-sync is dark with `--sidebar` and `--success`). Where the package is published (GitHub Packages or npmjs.com) is undecided.
+Startpage and plex-ani-sync each hold their own copy of shadcn `button` and `card`, and the copies have already drifted (`cursor-pointer`, `destructive`, `shadow-sm`, the `cn` import). toolshed has no shared primitives and 57 raw form elements. We decided to build a UI package in `packages/ui` in this repo, wrapping shadcn/Radix with our defaults, and publish it as an npm package that apps consume through Renovate or Dependabot version bumps. Theming goes through CSS variables only: the package ships a base theme and each app overrides tokens (Startpage is light, plex-ani-sync is dark with `--sidebar` and `--success`). We chose npmjs.com over GitHub Packages: GitHub's npm registry requires a token to install even public packages, so every local install, Docker build and Renovate or Dependabot run would need a `read:packages` PAT, plus a per-package Actions access grant for each app repo. The cost is that the package is public, which is acceptable for UI defaults.
 
 ## Considered Options
 
@@ -15,5 +15,5 @@ Startpage and plex-ani-sync each hold their own copy of shadcn `button` and `car
 - A component missing from the package is built in the app's `components/` from the package's tokens and primitives, then moved into the package once a second app needs it. A missing variant is a package change.
 - devkit gains a pnpm workspace and a publish workflow for a JS package. `check` skips `packages/` since devkit is not an API project.
 - `docs/standards/react-frontend.md` changes: `components/ui/` stops being generated shadcn code and imports come from the package. Apps then drop their local `button` and `card`.
-- Publishing to GitHub Packages means every consumer, CI job, Docker build and Dependabot or Renovate needs a token with `read:packages`. npmjs.com needs none but makes the package public. This is decided in a follow-up ADR.
+- The package is public on npmjs.com, so no component or token value can be private. Publishing needs an npm token (or trusted publishing) in devkit's CI; consumers need nothing.
 - ADR 0001 rejected npm packages for lint configs. That reasoning does not apply here: this package carries runtime code, not tool configuration.
