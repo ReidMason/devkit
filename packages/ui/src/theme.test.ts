@@ -2,20 +2,26 @@ import { readFileSync } from "node:fs";
 
 const css = readFileSync("src/theme.css", "utf8");
 
-const pairs = ["primary", "secondary", "tertiary", "destructive", "success", "warning", "muted", "accent"];
+const pairNames = ["primary", "secondary", "tertiary", "destructive", "success", "warning", "muted", "accent"];
 const colorTokens = [
   "background",
   "foreground",
   "border",
   "input",
   "ring",
-  ...pairs.flatMap((name) => [name, `${name}-foreground`]),
+  ...pairNames.flatMap((name) => [name, `${name}-foreground`]),
 ];
 
 function block(selector: string): string {
   const start = css.indexOf(`${selector} {`);
-  if (start === -1) return "";
-  return css.slice(start, css.indexOf("}", start));
+  if (start === -1) throw new Error(`theme.css has no "${selector}" block`);
+  const open = css.indexOf("{", start);
+  let depth = 0;
+  for (let i = open; i < css.length; i++) {
+    if (css[i] === "{") depth++;
+    else if (css[i] === "}" && --depth === 0) return css.slice(open + 1, i);
+  }
+  throw new Error(`theme.css block "${selector}" is not closed`);
 }
 
 describe("theme", () => {

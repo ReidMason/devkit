@@ -16,6 +16,7 @@
   --background: oklch(0.97 0.02 80);
 }
 
+.dark .custom-theme,
 .custom-theme.dark {
   --background: oklch(0.2 0.03 40);
 }

@@ -22,7 +22,7 @@ web/
 - The API contract is `api/openapi.yaml`. `pnpm generate` (`@hey-api/openapi-ts`) produces `src/api`. Change the contract first, then regenerate; never hand-write fetch calls for documented endpoints.
 - Server state goes through TanStack Query. Keep client state local; no global store unless a second consumer exists.
 - Import alias `@/` maps to `src/`.
-- No re-exports or barrel files. Import from the defining module (lint-enforced).
+- No re-exports or barrel files. Import from the defining module (lint-enforced). The one exception is `packages/ui/src/index.ts`, the UI package public entry.
 - No inline comments, no `TODO`/`FIXME`/`XXX`/`HACK` (lint-enforced). Reference an issue instead.
 - `web/src/base.css` is synced from devkit (`check --fix`) and sets `cursor: pointer` on buttons, which Tailwind 4 no longer does, and `cursor: not-allowed` on disabled controls. Import it from `index.css` with `@import "./base.css";` after `@import "tailwindcss";`.
 - Shared components come from the UI package (`@reidmason/ui`); do not copy or re-create one it provides. Setup and rules: [../ui-package.md](../ui-package.md). Add a shadcn primitive to `components/ui/` only when the package lacks it.
