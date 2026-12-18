@@ -1,6 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ComponentProps } from "react";
 import { Button } from "./index";
+
+type Variant = NonNullable<ComponentProps<typeof Button>["variant"]>;
+type Size = NonNullable<ComponentProps<typeof Button>["size"]>;
 
 describe("Button", () => {
   it("renders its children as a button", () => {
@@ -37,25 +41,30 @@ describe("Button", () => {
     expect(ref.current).toBeInstanceOf(HTMLButtonElement);
   });
 
-  const variantClass = {
-    primary: "bg-primary",
-    secondary: "bg-secondary",
-    tertiary: "bg-tertiary",
-    destructive: "bg-destructive",
-    outline: "border-input",
-    ghost: "hover:bg-accent",
-    link: "underline-offset-4",
-  } as const;
+  const variantCases: [Variant, string][] = [
+    ["primary", "bg-primary"],
+    ["secondary", "bg-secondary"],
+    ["tertiary", "bg-tertiary"],
+    ["destructive", "bg-destructive"],
+    ["outline", "border-input"],
+    ["ghost", "hover:bg-accent"],
+    ["link", "underline-offset-4"],
+  ];
 
-  it.each(Object.entries(variantClass))("renders the %s variant", (variant, expected) => {
-    render(<Button variant={variant as keyof typeof variantClass}>Go</Button>);
+  it.each(variantCases)("renders the %s variant", (variant, expected) => {
+    render(<Button variant={variant}>Go</Button>);
     expect(screen.getByRole("button")).toHaveClass(expected);
   });
 
-  const sizeClass = { sm: "h-8", md: "h-9", lg: "h-10", icon: "size-9" } as const;
+  const sizeCases: [Size, string][] = [
+    ["sm", "h-8"],
+    ["md", "h-9"],
+    ["lg", "h-10"],
+    ["icon", "size-9"],
+  ];
 
-  it.each(Object.entries(sizeClass))("renders the %s size", (size, expected) => {
-    render(<Button size={size as keyof typeof sizeClass}>Go</Button>);
+  it.each(sizeCases)("renders the %s size", (size, expected) => {
+    render(<Button size={size}>Go</Button>);
     expect(screen.getByRole("button")).toHaveClass(expected);
   });
 
