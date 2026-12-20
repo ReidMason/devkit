@@ -30,4 +30,17 @@ describe("DemoSite", () => {
     window.location.hash = "#/settings";
     expect(await screen.findByRole("heading", { level: 1, name: "Settings" })).toBeInTheDocument();
   });
+
+  it("shows the settings form controls and a danger card with hold to delete", () => {
+    window.location.hash = "#/settings";
+    render(<DemoSite />);
+    expect(screen.getByLabelText(/Workspace name/)).toBeInTheDocument();
+    expect(screen.getByLabelText("Description")).toBeInTheDocument();
+    expect(screen.getByRole("switch", { name: "Deploy notifications" })).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Region" })).toBeInTheDocument();
+    expect(screen.getByRole("slider", { name: "Concurrent deploys" })).toBeInTheDocument();
+    expect(screen.getByRole("radiogroup", { name: "Deploy strategy" })).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Require approval for production" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /hold to delete/i })).toBeInTheDocument();
+  });
 });

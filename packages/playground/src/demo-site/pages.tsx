@@ -1,5 +1,6 @@
 import { services } from "./data";
 import type { RoutePath } from "./routes";
+import { SettingsPage } from "./settings-page";
 
 type Page = { title: string; description: string; render: () => React.ReactNode };
 
@@ -16,7 +17,7 @@ export const pages: Record<RoutePath, Page> = {
   settings: {
     title: "Settings",
     description: "Workspace preferences.",
-    render: () => <Placeholder text="Settings placeholder." />,
+    render: () => <SettingsPage />,
   },
   list: {
     title: "Services",
