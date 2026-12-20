@@ -26,12 +26,14 @@ const dot =
   "size-2.5 scale-0 rounded-full bg-primary group-aria-invalid:bg-destructive group-data-[state=checked]:scale-100 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out";
 
 const card = cn(
-  "rounded-lg border border-input bg-background p-4 shadow-[inset_0_1px_2px_color-mix(in_oklab,var(--foreground)_12%,transparent)] cursor-pointer",
-  "has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-[color-mix(in_oklab,var(--primary)_8%,var(--background))] has-[[data-state=checked]]:shadow-[inset_0.25rem_0_0_var(--primary)]",
-  "has-[[aria-invalid=true]]:border-destructive has-[[aria-invalid=true]]:has-[[data-state=checked]]:shadow-[inset_0.25rem_0_0_var(--destructive)]",
+  "cursor-pointer rounded-lg border border-input bg-background px-4 py-3.5",
+  "hover:not-has-[:disabled]:not-has-[[data-state=checked]]:border-muted-foreground/60 hover:not-has-[:disabled]:not-has-[[data-state=checked]]:bg-muted",
+  "has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/6 has-[[data-state=checked]]:ring-1 has-[[data-state=checked]]:ring-primary",
+  "has-[[aria-invalid=true]]:border-destructive has-[[aria-invalid=true]]:has-[[data-state=checked]]:bg-destructive/6 has-[[aria-invalid=true]]:has-[[data-state=checked]]:ring-destructive",
   "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background",
-  "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60 hover:not-has-[:disabled]:not-has-[[data-state=checked]]:bg-muted",
-  "motion-safe:transition-colors motion-safe:duration-200",
+  "has-[[aria-invalid=true]]:has-[:focus-visible]:ring-destructive",
+  "has-[:disabled]:cursor-not-allowed has-[:disabled]:border-dashed has-[:disabled]:bg-muted/40 has-[:disabled]:opacity-60",
+  "motion-safe:transition-[color,background-color,border-color,box-shadow] motion-safe:duration-200 motion-safe:ease-out",
 );
 
 export function RadioItem({ label, description, variant = "default", id, className, ...props }: RadioItemProps) {
@@ -57,9 +59,9 @@ export function RadioItem({ label, description, variant = "default", id, classNa
 
   const text = (
     <div className="grid gap-0.5">
-      <span id={labelId} className="text-sm leading-5 font-medium">{label}</span>
+      <span id={labelId} className={cn("text-sm leading-5 font-medium", isCard && "font-semibold")}>{label}</span>
       {description ? (
-        <span id={descriptionId} className="text-sm text-muted-foreground">
+        <span id={descriptionId} className={cn("text-sm text-muted-foreground", isCard && "leading-5")}>
           {description}
         </span>
       ) : null}

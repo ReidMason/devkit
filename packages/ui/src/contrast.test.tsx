@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { Alert } from "./alert";
 import { Button } from "./button";
 import { cardVariants } from "./card";
+import { RadioGroup, RadioItem } from "./radio-group";
 import { HoldToDelete } from "./hold-to-delete";
 import { Toggle } from "./toggle";
 
@@ -256,5 +257,36 @@ describe.each(themes)("danger card contrast in %s mode", (_mode, theme) => {
 
   it("has row dividers that stay visible on the page", () => {
     expect(ratio(paint(theme, cls, "divide-", page)!, page)).toBeGreaterThanOrEqual(1.5);
+  });
+});
+
+describe.each(themes)("radio card contrast in %s mode", (_mode, theme) => {
+  const page = parse(theme.background).rgb;
+  const checked = "has-\\[\\[data-state=checked\\]\\]:";
+  const invalid = "has-\\[\\[aria-invalid=true\\]\\]:";
+
+  function cardClass() {
+    const { unmount } = render(
+      <RadioGroup aria-label="Theme">
+        <RadioItem variant="card" value="a" label="A" />
+      </RadioGroup>,
+    );
+    const cls = (screen.getByText("A").closest("label") as HTMLElement).className;
+    unmount();
+    return cls;
+  }
+
+  it("has a selected border that stands apart from the page", () => {
+    expect(ratio(paint(theme, cardClass(), `${checked}border-`, page)!, page)).toBeGreaterThanOrEqual(control);
+  });
+
+  it("has an invalid border that stands apart from the page", () => {
+    expect(ratio(paint(theme, cardClass(), `${invalid}border-`, page)!, page)).toBeGreaterThanOrEqual(control);
+  });
+
+  it("keeps label and description readable on the selected tint", () => {
+    const tint = paint(theme, cardClass(), `${checked}bg-`, page)!;
+    expect(ratio(parse(theme.foreground).rgb, tint)).toBeGreaterThanOrEqual(text);
+    expect(ratio(parse(theme["muted-foreground"]).rgb, tint)).toBeGreaterThanOrEqual(text);
   });
 });

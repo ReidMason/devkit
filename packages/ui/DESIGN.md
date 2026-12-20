@@ -154,7 +154,7 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 ### Forms
 **Input, Textarea, Field.** Inputs share the Toggle's physical feel: Input Edge border, inset shadow, 2px focus ring, heights sm/md/lg (32/40/48px). `invalid` gives a destructive border and `aria-invalid`; `readOnly` goes flat on a muted fill; disabled drops to 60%. `leading`/`trailing` adornments (icon, unit, button) sit inside a shell that carries the surface, with the ring on `focus-within`. `Textarea` has `autoGrow`. `Field` wires label, hint and error to the control (`htmlFor`, `aria-describedby`, `aria-invalid`, required marker) through context; one control per Field.
 
-**Checkbox, RadioGroup.** A 20px physical box or circle on the same edge and inset as Input. Checked and indeterminate fill primary (destructive when invalid); the tick draws in over 200ms and a radio dot scales in. A `label` and `description` make the whole row the click target; the `card` radio variant adds a primary edge, 8% tint and 4px left bar when selected.
+**Checkbox, RadioGroup.** A 20px physical box or circle on the same edge and inset as Input. Checked and indeterminate fill primary (destructive when invalid); the tick draws in over 200ms and a radio dot scales in. A `label` and `description` make the whole row the click target; the `card` radio variant outlines the whole card in primary (border plus 1px ring) with a 6% tint when selected; invalid swaps to destructive, disabled goes dashed and muted.
 
 **Select.** Trigger matches Input (same sizes, inset, `aria-invalid`), with a chevron that rotates on open. Content is an overlay with scroll buttons, collision handling and trigger-width sizing; selected item shows a primary check on the right.
 
