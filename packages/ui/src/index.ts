@@ -95,3 +95,6 @@ export {
 export { Tooltip, TooltipProvider, type TooltipProps } from "./tooltip";
 export { Skeleton, SkeletonAvatar, type SkeletonAvatarProps, SkeletonText, type SkeletonTextProps } from "./skeleton";
 export { Spinner, type SpinnerProps } from "./spinner";
+export { BreadcrumbLink, type BreadcrumbLinkProps, BreadcrumbPage, Breadcrumbs, type BreadcrumbsProps } from "./breadcrumbs";
+export { EmptyState, type EmptyStateProps } from "./empty-state";
+export { PageHeader, type PageHeaderProps } from "./page-header";
