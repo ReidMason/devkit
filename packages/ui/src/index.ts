@@ -138,3 +138,13 @@ export {
   type TableProps,
   type TableRowProps,
 } from "./table";
+export {
+  Eyebrow,
+  Heading,
+  InlineCode,
+  Prose,
+  Text,
+  TextLink,
+  type HeadingProps,
+  type TextProps,
+} from "./typography";
