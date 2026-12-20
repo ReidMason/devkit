@@ -53,3 +53,12 @@ export { Input, type InputProps } from "./input";
 export { Textarea, type TextareaProps } from "./textarea";
 export { StatusDot, type StatusDotProps } from "./status-dot";
 export { Toggle, type ToggleProps } from "./toggle";
+export {
+  Popover,
+  PopoverAnchor,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger,
+  type PopoverContentProps,
+} from "./popover";
+export { Tooltip, TooltipProvider, type TooltipProps } from "./tooltip";
