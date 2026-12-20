@@ -3,6 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
+import { Spinner } from "./spinner";
 
 export const buttonVariants = cva(
   cn(
@@ -49,11 +50,7 @@ export function Button({ variant, size, className, asChild = false, loading = fa
       {loading ? (
         <>
           <span className="opacity-0">{children}</span>
-          <span
-            aria-hidden
-            data-spinner
-            className="absolute size-4 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-[spin_2s_linear_infinite]"
-          />
+          <Spinner className="absolute" />
         </>
       ) : (
         children
