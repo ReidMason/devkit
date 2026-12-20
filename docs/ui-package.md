@@ -1,6 +1,6 @@
 # Using the UI package
 
-`@reidmason/ui` is the **UI package**: shared React components and a base theme, published to npmjs.com (public, no auth). It needs React 19 and Tailwind 4. v1 ships `Button` and `HoldToDelete`.
+`@reidmason/ui` is the **UI package**: shared React components and a base theme, published to npmjs.com (public, no auth). It needs React 19 and Tailwind 4. v1 ships `Button`, `HoldToDelete` and `Toggle`.
 
 ## Install
 
@@ -47,6 +47,17 @@ import { Button } from "@reidmason/ui";
 
 ```tsx
 <HoldToDelete onComplete={remove}>Hold to delete</HoldToDelete>
+```
+
+`Toggle` is an iOS-style on/off switch (`role="switch"`) whose thumb stretches as it slides. Props:
+
+- `checked` / `onCheckedChange`: controlled use. Omit `checked` for uncontrolled use.
+- `defaultChecked`: initial state when uncontrolled (default `false`).
+- `color`: Theme token for the on track: `primary` (default), `secondary`, `tertiary` or `destructive`.
+- It has no label; wrap it in a `<label>` or pass `aria-label`. Other native `<button>` props are accepted.
+
+```tsx
+<Toggle aria-label="Notifications" checked={on} onCheckedChange={setOn} />
 ```
 
 Import only from `@reidmason/ui`. Do not add a local copy of a component the package provides.

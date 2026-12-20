@@ -32,6 +32,10 @@ _Avoid_: Palette, theme variable, brand colour
 A destructive control that completes its action only after being held down for a set duration.
 _Avoid_: Press-and-hold button, confirm button
 
+**Toggle**:
+A control that switches one setting between on and off, with the on state shown in a Theme token colour.
+_Avoid_: Switch, checkbox
+
 **Release**:
 A devkit tag. One Release versions the pipelines, `check`, the configs and the Standards together.
 _Avoid_: Version, bump
