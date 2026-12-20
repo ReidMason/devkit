@@ -22,8 +22,8 @@ One opinionated, small, themeable look shared across all of Reid's apps. Not a g
 - Rationale recorded in `docs/adr/0003-shared-ui-package.md` and `docs/ui-package.md`.
 
 ## Capabilities and Constraints
-- Components today: Button, Toggle, HoldToDelete.
-- Quality is tracked in GitHub issues #34–#43 on ReidMason/devkit.
+- Components today: Button, Toggle, HoldToDelete, Input, Textarea, Field, Checkbox, RadioGroup, Select, Slider, Badge, StatusDot, Card, Alert, Banner, Dialog, ConfirmDialog, Sheet, Tabs, SegmentedControl, Tooltip, Popover, DropdownMenu, Toast, Accordion, Collapsible, Progress, Spinner, Skeleton, Table, EmptyState, PageHeader, Breadcrumbs, Kbd, Separator, Avatar.
+- Quality is tracked in GitHub issues #34–#43 and the component expansion in #47 on ReidMason/devkit.
 - Undecided: whether the public npm audience matters beyond Reid's own apps.
 
 ## Evidence on Hand
