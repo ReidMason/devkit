@@ -15,6 +15,10 @@ export {
   type CardProps,
   type CardTitleProps,
 } from "./card";
+export { Checkbox, type CheckboxProps } from "./checkbox";
+export { Field, type FieldProps } from "./field";
+export { HoldToDelete, type HoldToDeleteProps } from "./hold-to-delete";
+export { RadioGroup, type RadioGroupProps, RadioItem, type RadioItemProps } from "./radio-group";
 export { ConfirmDialog, type ConfirmDialogProps } from "./confirm-dialog";
 export {
   Dialog,
