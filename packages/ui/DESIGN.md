@@ -1,0 +1,144 @@
+---
+name: "@reidmason/ui"
+description: "A sturdy, tactile shared component set for Reid's apps, driven by one token palette."
+colors:
+  primary: "oklch(0.55 0.2 265)"
+  primary-foreground: "oklch(0.985 0 0)"
+  secondary: "oklch(0.96 0.005 265)"
+  secondary-foreground: "oklch(0.25 0.02 265)"
+  tertiary: "oklch(0.6 0.17 300)"
+  tertiary-foreground: "oklch(0.985 0 0)"
+  destructive: "oklch(0.577 0.245 27)"
+  destructive-foreground: "oklch(0.985 0 0)"
+  success: "oklch(0.6 0.17 150)"
+  warning: "oklch(0.8 0.16 80)"
+  warning-foreground: "oklch(0.25 0.05 80)"
+  background: "oklch(1 0 0)"
+  foreground: "oklch(0.145 0 0)"
+  muted: "oklch(0.96 0 0)"
+  muted-foreground: "oklch(0.5 0 0)"
+  accent: "oklch(0.94 0.02 265)"
+  border: "oklch(0.9 0 0)"
+  ring: "oklch(0.55 0.2 265)"
+typography:
+  label:
+    fontFamily: "inherit (system default)"
+    fontSize: "0.875rem"
+    fontWeight: 500
+    lineHeight: "1.25rem"
+rounded:
+  sm: "4px"
+  md: "6px"
+  lg: "8px"
+  xl: "12px"
+  full: "9999px"
+spacing:
+  sm: "12px"
+  md: "16px"
+  lg: "24px"
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.primary-foreground}"
+    typography: "{typography.label}"
+    rounded: "{rounded.md}"
+    padding: "8px 16px"
+    height: "36px"
+  button-secondary:
+    backgroundColor: "{colors.secondary}"
+    textColor: "{colors.secondary-foreground}"
+    rounded: "{rounded.md}"
+  button-tertiary:
+    backgroundColor: "{colors.tertiary}"
+    textColor: "{colors.tertiary-foreground}"
+    rounded: "{rounded.md}"
+  button-destructive:
+    backgroundColor: "{colors.destructive}"
+    textColor: "{colors.destructive-foreground}"
+    rounded: "{rounded.md}"
+  toggle:
+    backgroundColor: "{colors.border}"
+    rounded: "{rounded.full}"
+    height: "28px"
+    width: "48px"
+---
+
+# Design System: @reidmason/ui
+
+## Overview
+**Creative North Star: "The Workshop Bench"**
+
+Sturdy surfaces, honest controls. The base is a neutral, shadcn-style canvas, and a single blue-violet accent carries emphasis. Controls feel physical: the Toggle thumb stretches as it flips, and HoldToDelete fills under your press and snaps with a pop. Motion exists to confirm an action, never to decorate.
+
+The character is confident and tactile. It rejects a flat, generic look, decorative motion, glossy gradients and neon dark mode.
+
+**Key Characteristics:**
+- Neutral canvas with one accent hue (265) and a tertiary (300) used sparingly.
+- Every colour is a token; light and dark share names and swap values under `.dark`.
+- Subtle lift on interactive surfaces, with physical controls carrying the most depth.
+- Motion is functional and respects `prefers-reduced-motion`.
+
+## Colors
+A cool neutral base with a blue-violet primary. Status colours (destructive, success, warning) sit alongside and are not decoration.
+
+### Primary
+- **Bench Indigo** (oklch(0.55 0.2 265); dark oklch(0.65 0.18 265)): primary actions, links, focus ring, checked Toggle.
+
+### Secondary
+- **Soft Slate** (oklch(0.96 0.005 265)): secondary buttons and quiet fills.
+
+### Tertiary
+- **Plum Signal** (oklch(0.6 0.17 300)): a second emphasis action.
+
+### Neutral
+- **Paper** (oklch(1 0 0)) and **Graphite** (oklch(0.145 0 0)): background and foreground, swapped in dark mode.
+- **Muted Fog** (oklch(0.96 0 0)) and **Dim Text** (oklch(0.5 0 0)): quiet surfaces and secondary text.
+- **Hairline** (oklch(0.9 0 0); dark white at 12%): borders and input outlines.
+
+### Status
+- **Alarm Red** (oklch(0.577 0.245 27)): destructive actions. **Go Green** (oklch(0.6 0.17 150)): success. **Caution Amber** (oklch(0.8 0.16 80)): warning.
+
+### Named Rules
+**The Token Only Rule.** Components never hard-code a colour; they use a theme token.
+**The One Accent Rule.** Primary carries emphasis. Tertiary and status colours appear only where their meaning applies.
+
+## Typography
+**Font:** inherits the app's font; the package ships none. Labels use 14px at weight 500, with 20px line height.
+
+### Hierarchy
+- **Label** (500, 0.875rem, 1.25rem): all button and control text.
+
+## Layout
+Controls use fixed heights: sm 32px, md 36px, lg 40px, icon 36px square. Spacing follows the Tailwind 4px scale (horizontal padding 12, 16 and 24px). Components size themselves and leave page layout to the consuming app.
+
+## Elevation & Depth
+Subtly lifted. Buttons are tonal and rely on colour and hover shifts. Physical controls carry depth: the Toggle track has an inset shadow (`inset 0 1px 3px` at 35% foreground) and its thumb a soft drop shadow (`0 1px 3px` at 40% foreground). HoldToDelete completion emits a 10px ring pulse in the destructive colour.
+
+### Named Rules
+**The Physical Controls Rule.** Depth belongs to controls you press or drag; static surfaces stay flat.
+
+## Shapes
+A single `--radius` of 0.5rem drives the scale: sm 4px, md 6px, lg 8px, xl 12px. Buttons use md. Toggle is a full pill. Outline buttons use a 1px input border.
+
+## Components
+### Buttons
+Compact and solid. Seven variants: primary, secondary, tertiary, destructive (filled), outline, ghost, link. Hover shifts the fill to 90% (secondary 80%) opacity, or to the accent tone for outline and ghost. Focus shows a 2px ring in the ring colour. Disabled drops to 50% opacity with a not-allowed cursor. Sizes: sm, md, lg, icon.
+
+### Toggle
+A `role="switch"` pill, 48×28px. The checked track takes the chosen colour (primary, secondary, tertiary, destructive). The thumb stretches while pressed and flips with a 350ms leading edge and 200ms trailing edge, using an ease-out curve. Focus shows a 2px ring with a background offset.
+
+### HoldToDelete (signature)
+A destructive hold-to-confirm button that shares Button sizing. A fill slides across while held, an optional tremor adds a 0.5px shake, and completion plays a pop (scale 0.97 to 1.06 to 1) with a ring pulse.
+
+## Do's and Don'ts
+### Do:
+- **Do** take every colour from a theme token, and define it for both `:root` and `.dark`.
+- **Do** keep a visible 2px `ring` focus indicator on every interactive control.
+- **Do** wrap motion in `motion-safe:` and keep durations between 200 and 350ms.
+- **Do** reserve shadows for physical controls like Toggle.
+
+### Don't:
+- **Don't** hard-code hex or oklch values in components.
+- **Don't** add gradients, glows or neon dark-mode colours.
+- **Don't** animate for decoration; motion confirms a state change.
+- **Don't** use tertiary or status colours as general accents.
