@@ -53,23 +53,6 @@ export {
   type DialogContentProps,
 } from "./dialog";
 export {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuItemIcon,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-  type DropdownMenuItemProps,
-} from "./dropdown-menu";
   Sheet,
   SheetBody,
   SheetClose,
@@ -112,3 +95,21 @@ export {
 export { Tooltip, TooltipProvider, type TooltipProps } from "./tooltip";
 export { Skeleton, SkeletonAvatar, type SkeletonAvatarProps, SkeletonText, type SkeletonTextProps } from "./skeleton";
 export { Spinner, type SpinnerProps } from "./spinner";
+export {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuItemIcon,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+  type DropdownMenuItemProps,
+} from "./dropdown-menu";
