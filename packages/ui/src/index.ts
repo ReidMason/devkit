@@ -1,3 +1,13 @@
+export {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  type AccordionContentProps,
+  type AccordionItemProps,
+  type AccordionProps,
+  type AccordionTriggerProps,
+} from "./accordion";
 export { Alert, Banner, type AlertProps } from "./alert";
 export { Badge, type BadgeProps } from "./badge";
 export { Button, type ButtonProps } from "./button";
@@ -16,9 +26,15 @@ export {
   type CardTitleProps,
 } from "./card";
 export { Checkbox, type CheckboxProps } from "./checkbox";
-export { Field, type FieldProps } from "./field";
-export { HoldToDelete, type HoldToDeleteProps } from "./hold-to-delete";
 export { RadioGroup, type RadioGroupProps, RadioItem, type RadioItemProps } from "./radio-group";
+export {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  type CollapsibleContentProps,
+  type CollapsibleProps,
+  type CollapsibleTriggerProps,
+} from "./collapsible";
 export { ConfirmDialog, type ConfirmDialogProps } from "./confirm-dialog";
 export {
   Dialog,
