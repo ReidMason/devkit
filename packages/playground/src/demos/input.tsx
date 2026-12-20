@@ -1,4 +1,4 @@
-import { Button, Field, Input, Textarea } from "@reidmason/ui";
+import { Button, Field, Input, SearchInput, Textarea } from "@reidmason/ui";
 import { useState } from "react";
 import { Themed } from "../themed";
 export const title = "Input";
@@ -57,6 +57,18 @@ function Adornments() {
   );
 }
 
+function Searches() {
+  const [query, setQuery] = useState("plex");
+  return (
+    <div className="grid max-w-sm gap-3">
+      <SearchInput aria-label="Search" placeholder="Search bundles" value={query} onChange={(e) => setQuery(e.target.value)} />
+      <SearchInput size="sm" aria-label="Small search" defaultValue="Small" />
+      <SearchInput size="lg" aria-label="Large search" placeholder="Large, empty" />
+      <SearchInput aria-label="Disabled search" disabled defaultValue="Disabled" />
+    </div>
+  );
+}
+
 function Textareas() {
   return (
     <div className="grid max-w-sm gap-3">
@@ -97,6 +109,7 @@ export default function InputDemo() {
       <Themed title="Input: sizes"><Sizes /></Themed>
       <Themed title="Input: states"><States /></Themed>
       <Themed title="Input: adornments"><Adornments /></Themed>
+      <Themed title="SearchInput"><Searches /></Themed>
       <Themed title="Textarea"><Textareas /></Themed>
       <Themed title="Field"><Fields /></Themed>
     </>
