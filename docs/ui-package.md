@@ -82,7 +82,7 @@ Tokens: `background`, `foreground`, `primary`, `secondary`, `tertiary`, `destruc
 
 ## Dark mode
 
-Add the `.dark` class to an ancestor (usually `<html>`). It overrides the same tokens. The package ships no toggle; the app owns when the class is set. Override dark values under `.dark { ... }`.
+Add the `.dark` class to an ancestor (usually `<html>`). It overrides the same tokens, and `theme.css` declares `@custom-variant dark (&:is(.dark *));` so Tailwind `dark:` utilities follow the class rather than `prefers-color-scheme`. The package ships no toggle; the app owns when the class is set. Override dark values under `.dark { ... }`.
 
 ## Versioning
 
