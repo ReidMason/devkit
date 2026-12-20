@@ -15,6 +15,7 @@ export const cardVariants = cva(
           "cursor-pointer border-border bg-background hover:border-input hover:bg-accent/60 active:bg-accent motion-safe:transition-colors motion-safe:duration-200",
           focusRing,
         ),
+        danger: "gap-0 divide-y divide-destructive/40 border-destructive bg-background py-0",
         selected: "border-primary bg-primary/5 ring-1 ring-primary",
       },
       size: {
@@ -104,6 +105,16 @@ export function CardFooter({ divided = false, className, ...props }: CardFooterP
         divided && "border-t border-border pt-(--card-pad)",
         className,
       )}
+      {...props}
+    />
+  );
+}
+
+export function CardRow({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-row"
+      className={cn("flex items-center justify-between gap-3 px-(--card-pad) py-(--card-pad) text-sm", className)}
       {...props}
     />
   );

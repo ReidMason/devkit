@@ -1,4 +1,4 @@
-import { Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Toggle } from "@reidmason/ui";
+import { Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardRow, CardTitle, Toggle } from "@reidmason/ui";
 import { Themed } from "../themed";
 export const title = "Card";
 
@@ -112,11 +112,33 @@ function Selectable() {
   );
 }
 
+function DangerZone() {
+  const actions = [
+    { title: "Reset sync state", note: "Forget all matches and start over." },
+    { title: "Purge cache", note: "Remove cached metadata." },
+    { title: "Delete server", note: "Remove this server and its history." },
+  ];
+  return (
+    <Card variant="danger">
+      {actions.map((a) => (
+        <CardRow key={a.title}>
+          <div className="grid gap-0.5">
+            <span className="font-semibold">{a.title}</span>
+            <span className="text-muted-foreground">{a.note}</span>
+          </div>
+          <Button size="sm" variant="destructive">{a.title.split(" ")[0]}</Button>
+        </CardRow>
+      ))}
+    </Card>
+  );
+}
+
 export default function CardDemo() {
   return (
     <>
       <Themed title="Card: default and muted, md and sm"><Variants /></Themed>
       <Themed title="Card: section dividers"><Dividers /></Themed>
+      <Themed title="Card: danger zone"><DangerZone /></Themed>
       <Themed title="Card: interactive (rest, hover, pressed, focus)"><Interactive /></Themed>
       <Themed title="Card: selectable"><Selectable /></Themed>
     </>

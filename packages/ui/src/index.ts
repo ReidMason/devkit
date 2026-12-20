@@ -18,6 +18,7 @@ export {
   CardDescription,
   CardFooter,
   CardHeader,
+  CardRow,
   CardTitle,
   cardVariants,
   type CardFooterProps,
