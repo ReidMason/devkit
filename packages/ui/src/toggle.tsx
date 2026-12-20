@@ -1,5 +1,6 @@
 import { useState, type ComponentProps } from "react";
 import { cn } from "./cn";
+import { focusRing } from "./focus-ring";
 
 const trackColor = {
   primary: "data-[state=checked]:bg-primary",
@@ -35,7 +36,8 @@ export function Toggle({
       data-state={checked ? "checked" : "unchecked"}
       {...props}
       className={cn(
-        "group relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-input shadow-[inset_0_1px_3px_color-mix(in_oklab,var(--foreground)_35%,transparent)] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-colors motion-safe:duration-300",
+        "group relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-input shadow-[inset_0_1px_3px_color-mix(in_oklab,var(--foreground)_35%,transparent)] disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-colors motion-safe:duration-300",
+        focusRing,
         trackColor[color],
         className,
       )}

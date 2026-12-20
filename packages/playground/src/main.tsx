@@ -26,6 +26,24 @@ function Matrix() {
   );
 }
 
+const forcedFocus = "ring-2 ring-ring ring-offset-2 ring-offset-background";
+
+function FocusMatrix() {
+  return (
+    <div className="flex flex-wrap items-center gap-6">
+      {variants.map((variant) => (
+        <Button key={variant} variant={variant} className={forcedFocus}>
+          {variant}
+        </Button>
+      ))}
+      <Toggle aria-label="Focused toggle" defaultChecked className={forcedFocus} />
+      <HoldToDelete className={forcedFocus} onComplete={() => {}}>
+        Hold to delete
+      </HoldToDelete>
+    </div>
+  );
+}
+
 function HoldDemo({ tremor, label }: { tremor?: boolean; label: string }) {
   const [deleted, setDeleted] = useState(0);
   return (
@@ -82,6 +100,9 @@ function App() {
         </Section>
         <Section title="Toggle">
           <ToggleDemo />
+        </Section>
+        <Section title="Focus ring (forced)">
+          <FocusMatrix />
         </Section>
         <Section title="Custom theme (tokens overridden in app CSS)" className="custom-theme">
           <Matrix />
