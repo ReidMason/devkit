@@ -33,8 +33,18 @@ export {
   DialogTrigger,
   type DialogContentProps,
 } from "./dialog";
-export { Field, type FieldProps } from "./field";
-export { HoldToDelete, type HoldToDeleteProps } from "./hold-to-delete";
+export {
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  type SheetContentProps,
+} from "./sheet";
 export { Slider, type SliderProps } from "./slider";
 export {
   Select,
