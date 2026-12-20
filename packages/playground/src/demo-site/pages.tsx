@@ -2,12 +2,9 @@ import { Dashboard } from "./dashboard";
 import { ListPage } from "./list-page";
 import type { RoutePath } from "./routes";
 import { SettingsPage } from "./settings-page";
+import { StatesPage } from "./states-page";
 
 type Page = { title: string; description: string; render: () => React.ReactNode };
-
-function Placeholder({ text }: { text: string }) {
-  return <p className="text-sm text-muted-foreground">{text}</p>;
-}
 
 export const pages: Record<RoutePath, Page> = {
   dashboard: {
@@ -28,6 +25,6 @@ export const pages: Record<RoutePath, Page> = {
   states: {
     title: "States",
     description: "Empty, loading and error states.",
-    render: () => <Placeholder text="States placeholder." />,
+    render: () => <StatesPage />,
   },
 };

@@ -100,3 +100,14 @@ describe("DemoSite list page", () => {
     expect(await screen.findByRole("dialog", { name: "Restart selected services?" })).toBeInTheDocument();
   });
 });
+
+describe("DemoSite states page", () => {
+  it("shows loading, empty and error states on the states route", () => {
+    window.location.hash = "#/states";
+    render(<DemoSite />);
+    expect(screen.getByRole("status", { name: "Loading deploys" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "No deploys yet" })).toBeInTheDocument();
+    expect(screen.getAllByRole("alert")[0]).toHaveTextContent("Deploy failed");
+    expect(screen.getByRole("button", { name: "Trigger toast" })).toBeInTheDocument();
+  });
+});
