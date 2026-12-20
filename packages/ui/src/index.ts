@@ -168,3 +168,11 @@ export {
   type ListItemProps,
   type ListProps,
 } from "./list";
+export {
+  BulkActionBar,
+  SelectAllCheckbox,
+  useBulkSelection,
+  type BulkActionBarProps,
+  type BulkSelection,
+  type SelectAllCheckboxProps,
+} from "./bulk-select";
