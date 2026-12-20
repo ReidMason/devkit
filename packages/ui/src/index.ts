@@ -82,6 +82,7 @@ export { Input, type InputProps } from "./input";
 export { SearchInput, type SearchInputProps } from "./search-input";
 export { Textarea, type TextareaProps } from "./textarea";
 export { StatusDot, type StatusDotProps } from "./status-dot";
+export { Chip, ChipGroup, type ChipGroupProps, type ChipProps } from "./chip";
 export { Toggle, type ToggleProps } from "./toggle";
 export { Toaster, toast, type ToasterProps } from "./toast";
 export type { ToastAction, ToastOptions, ToastVariant } from "./toast-store";
