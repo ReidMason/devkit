@@ -1,6 +1,7 @@
 import { BreadcrumbLink, BreadcrumbPage, Breadcrumbs, NavItem, PageHeader, Sidebar, SidebarBrand, SidebarNav } from "@reidmason/ui";
 import { pages } from "./pages";
 import { routes } from "./routes";
+import { ThemeControls } from "./theme-controls";
 import { useHashRoute } from "./use-hash-route";
 
 export function DemoSite() {
@@ -20,6 +21,9 @@ export function DemoSite() {
         </SidebarNav>
       </Sidebar>
       <main className="grid min-w-0 flex-1 content-start gap-6 p-4 sm:p-8">
+        <div className="flex justify-end">
+          <ThemeControls />
+        </div>
         <PageHeader
           breadcrumbs={
             <Breadcrumbs>
