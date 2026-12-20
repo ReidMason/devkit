@@ -9,6 +9,7 @@ const colorTokens = [
   "border",
   "input",
   "ring",
+  "thumb",
   ...pairNames.flatMap((name) => [name, `${name}-foreground`]),
 ];
 
@@ -36,6 +37,10 @@ describe("theme", () => {
 
   it.each(colorTokens)("exposes --%s to Tailwind as a colour", (token) => {
     expect(inline).toContain(`--color-${token}: var(--${token});`);
+  });
+
+  it("makes the dark: variant follow the .dark class", () => {
+    expect(css).toContain("@custom-variant dark (&:is(.dark *));");
   });
 
   it("defines the radius token", () => {
