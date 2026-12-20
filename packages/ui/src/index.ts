@@ -18,6 +18,7 @@ export {
 export { Checkbox, type CheckboxProps } from "./checkbox";
 export { Field, type FieldProps } from "./field";
 export { HoldToDelete, type HoldToDeleteProps } from "./hold-to-delete";
+export { Progress, type ProgressProps } from "./progress";
 export { RadioGroup, type RadioGroupProps, RadioItem, type RadioItemProps } from "./radio-group";
 export { ConfirmDialog, type ConfirmDialogProps } from "./confirm-dialog";
 export {
@@ -63,3 +64,5 @@ export { Input, type InputProps } from "./input";
 export { Textarea, type TextareaProps } from "./textarea";
 export { StatusDot, type StatusDotProps } from "./status-dot";
 export { Toggle, type ToggleProps } from "./toggle";
+export { Skeleton, SkeletonAvatar, type SkeletonAvatarProps, SkeletonText, type SkeletonTextProps } from "./skeleton";
+export { Spinner, type SpinnerProps } from "./spinner";
