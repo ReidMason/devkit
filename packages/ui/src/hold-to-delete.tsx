@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState, type ComponentProps, type CSSProperties } from "react";
 import { cn } from "./cn";
 
-type Phase = "idle" | "holding" | "done";
+const slideIn = "translate-x-0 duration-(--hold-duration) ease-linear";
+const slideOutBase = "duration-300 ease-out motion-reduce:duration-0";
+const slideOut = `-translate-x-full ${slideOutBase}`;
+// counter-translates the fill so the inverted label stays put while the fill slides
+const slideOutCounter = `translate-x-full ${slideOutBase}`;
+
+type Phase ="idle" | "holding" | "done";
 
 type OwnedProps =
   | "onClick"
@@ -85,22 +91,22 @@ export function HoldToDelete({
       }}
       onBlur={cancel}
     >
+      <span className="relative">{children}</span>
       <span
         aria-hidden
         className={cn(
-          "absolute inset-0 bg-destructive transition-transform",
-          filled
-            ? "translate-x-0 duration-(--hold-duration) ease-linear"
-            : "-translate-x-full duration-300 ease-out motion-reduce:duration-0",
-        )}
-      />
-      <span
-        className={cn(
-          "relative transition-colors",
-          filled ? "text-destructive-foreground delay-[calc(var(--hold-duration)/2)] duration-150" : "duration-150",
+          "absolute inset-0 overflow-hidden bg-destructive transition-transform",
+          filled ? slideIn : slideOut,
         )}
       >
-        {children}
+        <span
+          className={cn(
+            "absolute inset-0 flex items-center justify-center text-destructive-foreground transition-transform",
+            filled ? slideIn : slideOutCounter,
+          )}
+        >
+          {children}
+        </span>
       </span>
     </button>
   );
