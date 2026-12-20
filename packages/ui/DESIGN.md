@@ -2,13 +2,13 @@
 name: "@reidmason/ui"
 description: "A sturdy, tactile shared component set for Reid's apps, driven by one token palette."
 colors:
-  primary: "oklch(0.55 0.2 265)"
+  primary: "oklch(0.52 0.2 265)"
   primary-foreground: "oklch(0.985 0 0)"
   secondary: "oklch(0.96 0.005 265)"
   secondary-foreground: "oklch(0.25 0.02 265)"
-  tertiary: "oklch(0.6 0.17 300)"
+  tertiary: "oklch(0.52 0.17 300)"
   tertiary-foreground: "oklch(0.985 0 0)"
-  destructive: "oklch(0.577 0.21 27)"
+  destructive: "oklch(0.53 0.21 27)"
   destructive-foreground: "oklch(0.985 0 0)"
   success: "oklch(0.6 0.17 150)"
   warning: "oklch(0.8 0.16 80)"
@@ -19,7 +19,7 @@ colors:
   muted-foreground: "oklch(0.5 0 0)"
   accent: "oklch(0.94 0.02 265)"
   border: "oklch(0.9 0 0)"
-  ring: "oklch(0.55 0.2 265)"
+  ring: "oklch(0.52 0.2 265)"
 typography:
   label:
     fontFamily: "inherit (system default)"
@@ -82,21 +82,21 @@ The character is confident and tactile. It rejects a flat, generic look, decorat
 A cool neutral base with a blue-violet primary. Status colours (destructive, success, warning) sit alongside and are not decoration.
 
 ### Primary
-- **Bench Indigo** (oklch(0.55 0.2 265); dark oklch(0.65 0.18 265)): primary actions, links, focus ring, checked Toggle.
+- **Bench Indigo** (oklch(0.52 0.2 265); dark oklch(0.65 0.18 265)): primary actions, links, focus ring, checked Toggle.
 
 ### Secondary
 - **Soft Slate** (oklch(0.96 0.005 265)): secondary buttons and quiet fills.
 
 ### Tertiary
-- **Plum Signal** (oklch(0.6 0.17 300)): a second emphasis action.
+- **Plum Signal** (oklch(0.52 0.17 300)): a second emphasis action.
 
 ### Neutral
 - **Paper** (oklch(1 0 0)) and **Graphite** (oklch(0.145 0 0)): background and foreground, swapped in dark mode.
 - **Muted Fog** (oklch(0.96 0 0)) and **Dim Text** (oklch(0.5 0 0)): quiet surfaces and secondary text.
-- **Hairline** (oklch(0.9 0 0); dark white at 12%): borders and input outlines.
+- **Hairline** (oklch(0.9 0 0); dark white at 12%): decorative borders. Control boundaries use **Input Edge** (oklch(0.66 0 0); dark white at 35%), the Toggle off track and outline border, at 3:1 or better against the page.
 
 ### Status
-- **Alarm Red** (oklch(0.577 0.21 27)): destructive actions. **Go Green** (oklch(0.6 0.17 150)): success. **Caution Amber** (oklch(0.8 0.16 80)): warning.
+- **Alarm Red** (oklch(0.53 0.21 27)): destructive actions. **Go Green** (oklch(0.6 0.17 150)): success. **Caution Amber** (oklch(0.8 0.16 80)): warning.
 
 ### Named Rules
 **The Token Only Rule.** Components never hard-code a colour; they use a theme token.
@@ -122,13 +122,16 @@ A single `--radius` of 0.5rem drives the scale: sm 4px, md 6px, lg 8px, xl 12px.
 
 ## Components
 ### Buttons
-Compact and solid. Seven variants: primary, secondary, tertiary, destructive (filled), outline, ghost, link. Secondary carries a 1px border (secondary-foreground at 25%) so it reads on the page. Hover shifts the fill to 90% (secondary 80%) opacity, or to the accent tone for outline and ghost. Focus shows a 2px ring in the ring colour. Disabled drops to 50% opacity with a not-allowed cursor. Sizes: sm, md, lg, icon. Defaults to `type="button"`.
+Compact and solid. Seven variants: primary, secondary, tertiary, destructive (filled), outline, ghost, link. Secondary carries a 1px border (secondary-foreground at 50%) so it reads on the page. Hover shifts the fill to 90% (secondary 80%) opacity, or to the accent tone for outline and ghost. Focus shows a 2px ring in the ring colour. Disabled drops to 60% opacity with a not-allowed cursor. Sizes: sm, md, lg, icon. Defaults to `type="button"`.
 
 ### Toggle
 A Radix Switch (`role="switch"`) pill, fixed at 48×28px; `className` cannot resize it, and thumb offsets come from CSS variables (`--toggle-inset`, `--toggle-travel`, `--toggle-squeeze`). It submits `name`/`value` in native forms. The checked track takes the chosen colour (primary, secondary, tertiary, destructive). The thumb stretches while pressed and flips with a 350ms leading edge and 200ms trailing edge, using an ease-out curve. Focus shows a 2px ring with a background offset.
 
 ### HoldToDelete (signature)
-A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm, md, lg). A fill slides across while held, an optional tremor adds a 0.5px shake, and completion plays a pop (scale 0.97 to 1.06 to 1) with a ring pulse.
+A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm, md, lg). A fill slides across while held, an optional tremor adds a 0.5px shake, and completion plays a pop (scale 0.97 to 1.06 to 1) with a ring pulse. A visually hidden `hint` (default "Hold to confirm") is linked with `aria-describedby`.
+
+## Accessibility
+Targets WCAG 2.1 AA, enforced by computed-contrast tests in `src/contrast.test.tsx` for light and dark: 4.5:1 for text (rest and hover, resting and filled HoldToDelete), 3:1 for control boundaries and Toggle tracks and thumb. Disabled controls are WCAG-exempt but must keep at least 2:1. Dark destructive uses dark text, like the other dark fills.
 
 ## Do's and Don'ts
 ### Do:

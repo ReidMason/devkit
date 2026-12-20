@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type ComponentProps, type CSSProperties } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ComponentProps,
+  type CSSProperties,
+} from "react";
 import { buttonVariants } from "./button";
 import { cn } from "./cn";
 
@@ -27,6 +34,7 @@ export type HoldToDeleteProps = Omit<ComponentProps<"button">, OwnedProps> & {
   holdDuration?: number;
   tremor?: boolean;
   size?: "sm" | "md" | "lg";
+  hint?: string;
 };
 
 export function HoldToDelete({
@@ -34,11 +42,13 @@ export function HoldToDelete({
   holdDuration = 1500,
   tremor = false,
   size = "md",
+  hint = "Hold to confirm",
   disabled,
   className,
   children,
   ...props
 }: HoldToDeleteProps) {
+  const hintId = useId();
   const [phase, setPhase] = useState<Phase>("idle");
   const heldKey = useRef<string>(undefined);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -65,62 +75,69 @@ export function HoldToDelete({
   const filled = phase !== "idle";
 
   return (
-    <button
-      type="button"
-      {...props}
-      data-state={phase}
-      disabled={disabled}
-      aria-disabled={phase === "done" || undefined}
-      style={{ "--hold-duration": `${holdDuration}ms` } as CSSProperties}
-      className={cn(
-        buttonVariants({ variant: null, size }),
-        "relative cursor-pointer overflow-hidden bg-destructive/15 text-destructive select-none touch-none aria-disabled:cursor-not-allowed",
-        "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)]",
-        phase === "holding" &&
-          "motion-safe:scale-[0.97] motion-safe:duration-100 motion-safe:ease-out",
-        phase === "holding" &&
-          tremor &&
-          "motion-safe:animate-[hold-tremor_70ms_linear_calc(var(--hold-duration)*0.6)_infinite]",
-        phase === "done" && "motion-safe:animate-[hold-pop_450ms_ease-out]",
-        className,
-      )}
-      onPointerDown={(e) => {
-        if (e.button !== 0) return;
-        if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
-        start();
-      }}
-      onContextMenu={(e) => e.preventDefault()}
-      onPointerUp={cancel}
-      onPointerLeave={cancel}
-      onPointerCancel={cancel}
-      onKeyDown={(e) => {
-        if ((e.key === " " || e.key === "Enter") && !e.repeat) {
-          heldKey.current = e.key;
-          start();
-        }
-      }}
-      onKeyUp={(e) => {
-        if (e.key === heldKey.current) cancel();
-      }}
-      onBlur={cancel}
-    >
-      <span className="relative">{children}</span>
-      <span
-        aria-hidden
+    <>
+      <button
+        type="button"
+        {...props}
+        aria-describedby={cn(props["aria-describedby"], hintId)}
+        data-state={phase}
+        disabled={disabled}
+        aria-disabled={phase === "done" || undefined}
+        style={{ "--hold-duration": `${holdDuration}ms` } as CSSProperties}
         className={cn(
-          "absolute inset-0 overflow-hidden bg-destructive transition-transform",
-          filled ? slideIn : slideOut,
+          buttonVariants({ variant: null, size }),
+          "relative cursor-pointer overflow-hidden bg-destructive/15 text-destructive select-none touch-none aria-disabled:cursor-not-allowed",
+          "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+          phase === "holding" &&
+            "motion-safe:scale-[0.97] motion-safe:duration-100 motion-safe:ease-out",
+          phase === "holding" &&
+            tremor &&
+            "motion-safe:animate-[hold-tremor_70ms_linear_calc(var(--hold-duration)*0.6)_infinite]",
+          phase === "done" && "motion-safe:animate-[hold-pop_450ms_ease-out]",
+          className,
         )}
+        onPointerDown={(e) => {
+          if (e.button !== 0) return;
+          if (e.currentTarget.hasPointerCapture(e.pointerId))
+            e.currentTarget.releasePointerCapture(e.pointerId);
+          start();
+        }}
+        onContextMenu={(e) => e.preventDefault()}
+        onPointerUp={cancel}
+        onPointerLeave={cancel}
+        onPointerCancel={cancel}
+        onKeyDown={(e) => {
+          if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+            heldKey.current = e.key;
+            start();
+          }
+        }}
+        onKeyUp={(e) => {
+          if (e.key === heldKey.current) cancel();
+        }}
+        onBlur={cancel}
       >
+        <span className="relative">{children}</span>
         <span
+          aria-hidden
           className={cn(
-            "absolute inset-0 flex items-center justify-center text-destructive-foreground transition-transform",
-            filled ? slideIn : slideOutCounter,
+            "absolute inset-0 overflow-hidden bg-destructive transition-transform",
+            filled ? slideIn : slideOut,
           )}
         >
-          {children}
+          <span
+            className={cn(
+              "absolute inset-0 flex items-center justify-center text-destructive-foreground transition-transform",
+              filled ? slideIn : slideOutCounter,
+            )}
+          >
+            {children}
+          </span>
         </span>
+      </button>
+      <span id={hintId} className="sr-only">
+        {hint}
       </span>
-    </button>
+    </>
   );
 }

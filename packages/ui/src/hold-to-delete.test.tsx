@@ -142,3 +142,32 @@ describe("HoldToDelete", () => {
     expect(off.button.className).not.toContain("hold-tremor");
   });
 });
+
+describe("HoldToDelete hint", () => {
+  it("describes the button with a visually hidden default hint", () => {
+    render(<HoldToDelete onComplete={() => {}}>Delete</HoldToDelete>);
+    expect(screen.getByRole("button", { name: "Delete" })).toHaveAccessibleDescription("Hold to confirm");
+    expect(screen.getByText("Hold to confirm")).toHaveClass("sr-only");
+  });
+
+  it("uses a custom hint", () => {
+    render(
+      <HoldToDelete onComplete={() => {}} hint="Mantén pulsado">
+        Eliminar
+      </HoldToDelete>,
+    );
+    expect(screen.getByRole("button", { name: "Eliminar" })).toHaveAccessibleDescription("Mantén pulsado");
+  });
+
+  it("keeps a caller-supplied aria-describedby alongside the hint", () => {
+    render(
+      <>
+        <p id="extra">Cannot be undone</p>
+        <HoldToDelete onComplete={() => {}} aria-describedby="extra">
+          Delete
+        </HoldToDelete>
+      </>,
+    );
+    expect(screen.getByRole("button", { name: "Delete" })).toHaveAccessibleDescription("Cannot be undone Hold to confirm");
+  });
+});

@@ -13,7 +13,7 @@ function Matrix() {
         <div key={variant} className="flex flex-wrap items-center gap-3">
           <span className="w-24 text-sm text-muted-foreground">{variant}</span>
           {sizes.map((size) => (
-            <Button key={size} variant={variant} size={size}>
+            <Button key={size} variant={variant} size={size} aria-label={size === "icon" ? "Add" : undefined}>
               {size === "icon" ? "+" : size}
             </Button>
           ))}

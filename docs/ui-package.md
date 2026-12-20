@@ -44,6 +44,7 @@ import { Button } from "@reidmason/ui";
 - `onComplete`: called once when the fill completes. The button then stays full and disabled; remount it with a new `key` to reset.
 - `holdDuration`: milliseconds to hold (default `1500`).
 - `size`: `sm`, `md` (default) or `lg`, matching `Button` heights (32, 40, 48px).
+- `hint`: screen-reader-only text announced as the button's description, so assistive tech knows it must be held (default `"Hold to confirm"`). Pass a translation for other languages.
 - `tremor`: set `true` to shake the button through the last 40% of the hold (default `false`).
 - `children`: the label. Native `<button>` props are accepted except the pointer, key, blur, click and `style` handlers, which the component owns.
 
