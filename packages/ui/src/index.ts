@@ -15,6 +15,9 @@ export {
   type CardProps,
   type CardTitleProps,
 } from "./card";
+export { Field, type FieldProps } from "./field";
 export { HoldToDelete, type HoldToDeleteProps } from "./hold-to-delete";
+export { Input, type InputProps } from "./input";
+export { Textarea, type TextareaProps } from "./textarea";
 export { StatusDot, type StatusDotProps } from "./status-dot";
 export { Toggle, type ToggleProps } from "./toggle";
