@@ -1,22 +1,47 @@
 import {
+  Avatar,
   Badge,
   BulkHeader,
   Button,
+  Chip,
+  ChipGroup,
   ConfirmDialog,
   Dialog,
   DialogBody,
   DialogClose,
+  DialogCloseButton,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuItemIcon,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
   EmptyState,
   List,
   ListItem,
   ListItemBody,
+  ListItemLeading,
   ListItemTrailing,
+  Popover,
+  PopoverAnchor,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger,
   SearchInput,
   Sheet,
   SheetBody,
@@ -26,6 +51,7 @@ import {
   SheetFooter,
   SheetHeader,
   SheetTitle,
+  SheetTrigger,
   StatusDot,
   useBulkSelection,
 } from "@reidmason/ui";
@@ -70,6 +96,7 @@ function NewServiceDialog() {
         <Button>New service</Button>
       </DialogTrigger>
       <DialogContent size="sm">
+        <DialogCloseButton />
         <DialogHeader>
           <DialogTitle>New service</DialogTitle>
           <DialogDescription>Register a service so deploys can target it.</DialogDescription>
@@ -90,13 +117,87 @@ function NewServiceDialog() {
   );
 }
 
+function ActivitySheet() {
+  return (
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button variant="outline">Activity</Button>
+      </SheetTrigger>
+      <SheetContent>
+        <SheetHeader>
+          <SheetTitle>Recent activity</SheetTitle>
+          <SheetDescription>Changes across all services.</SheetDescription>
+        </SheetHeader>
+        <SheetBody className="text-sm text-muted-foreground">Nothing has changed in the last hour.</SheetBody>
+      </SheetContent>
+    </Sheet>
+  );
+}
+
+type SortKey = "name" | "status";
+
+function ViewMenu({
+  showOwner,
+  onShowOwnerChange,
+  sort,
+  onSortChange,
+}: {
+  showOwner: boolean;
+  onShowOwnerChange: (value: boolean) => void;
+  sort: SortKey;
+  onSortChange: (value: SortKey) => void;
+}) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">View</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuLabel>Columns</DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuCheckboxItem checked={showOwner} onCheckedChange={onShowOwnerChange}>
+            Show owner
+          </DropdownMenuCheckboxItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+        <DropdownMenuRadioGroup value={sort} onValueChange={(value) => onSortChange(value as SortKey)}>
+          <DropdownMenuRadioItem value="name">Name</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="status">Status</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>Export</DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            <DropdownMenuItem>
+              <DropdownMenuItemIcon aria-hidden>↓</DropdownMenuItemIcon>
+              CSV
+              <DropdownMenuShortcut>⌘E</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuItem>JSON</DropdownMenuItem>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+const statusOrder = { down: 0, degraded: 1, healthy: 2 } as const;
+
 export function ListPage() {
   const [query, setQuery] = useState("");
   const [detail, setDetail] = useState<Service | null>(null);
   const [restartOpen, setRestartOpen] = useState(false);
+  const [status, setStatus] = useState<Service["status"] | undefined>();
+  const [showOwner, setShowOwner] = useState(true);
+  const [sort, setSort] = useState<SortKey>("name");
   const visible = useMemo(
-    () => services.filter((service) => service.name.toLowerCase().includes(query.trim().toLowerCase())),
-    [query],
+    () =>
+      services
+        .filter((service) => service.name.toLowerCase().includes(query.trim().toLowerCase()))
+        .filter((service) => !status || service.status === status)
+        .sort((a, b) => (sort === "name" ? a.name.localeCompare(b.name) : statusOrder[a.status] - statusOrder[b.status])),
+    [query, status, sort],
   );
   const ids = useMemo(() => visible.map((service) => service.id), [visible]);
   const selection = useBulkSelection(ids);
@@ -104,17 +205,37 @@ export function ListPage() {
   return (
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center gap-3">
-        <SearchInput
-          aria-label="Search services"
-          placeholder="Search services"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          className="max-w-sm"
-        />
-        <div className="ml-auto">
+        <Popover>
+          <PopoverAnchor asChild>
+            <SearchInput
+              aria-label="Search services"
+              placeholder="Search services"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              className="max-w-sm"
+            />
+          </PopoverAnchor>
+          <PopoverTrigger asChild>
+            <Button variant="ghost" size="sm">About search</Button>
+          </PopoverTrigger>
+          <PopoverContent aria-label="About search">
+            <p className="text-sm">Search matches service names. Combine it with the status filters below.</p>
+            <PopoverClose asChild>
+              <Button size="sm" variant="outline">Got it</Button>
+            </PopoverClose>
+          </PopoverContent>
+        </Popover>
+        <div className="ml-auto flex items-center gap-2">
+          <ViewMenu showOwner={showOwner} onShowOwnerChange={setShowOwner} sort={sort} onSortChange={setSort} />
+          <ActivitySheet />
           <NewServiceDialog />
         </div>
       </div>
+      <ChipGroup type="single" aria-label="Filter by status" value={status} onValueChange={(value) => setStatus(value as Service["status"] | undefined)}>
+        <Chip value="healthy">Healthy</Chip>
+        <Chip value="degraded">Degraded</Chip>
+        <Chip value="down">Down</Chip>
+      </ChipGroup>
       <List
         aria-label="Services"
         header={
@@ -133,13 +254,17 @@ export function ListPage() {
             onSelectedChange={() => selection.toggle(service.id)}
             selectLabel={`Select ${service.name}`}
           >
+            <ListItemLeading>
+              <Avatar name={service.owner} size="sm" />
+            </ListItemLeading>
             <ListItemBody>
               <span className="flex items-center gap-2 font-medium text-foreground">
                 <StatusDot variant={statusVariant[service.status]} aria-label={service.status} />
                 {service.name}
               </span>
               <span>
-                {service.owner} · {service.region}
+                {showOwner ? `${service.owner} · ` : ""}
+                {service.region}
               </span>
             </ListItemBody>
             <ListItemTrailing>

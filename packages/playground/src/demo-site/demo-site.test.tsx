@@ -7,6 +7,7 @@ import {
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
+import * as ui from "@reidmason/ui";
 import { deploys, services } from "./data";
 import { DemoSite } from "./demo-site";
 
@@ -204,5 +205,31 @@ describe("DemoSite theme controls", () => {
     expect(root.style.getPropertyValue("--primary")).toBe("");
     expect(root.style.getPropertyValue("--ring")).toBe("");
     expect(root.style.getPropertyValue("--radius")).toBe("");
+  });
+});
+
+const siteSources = import.meta.glob<string>(
+  ["./*.tsx", "!./*.test.tsx"],
+  { query: "?raw", import: "default", eager: true },
+);
+
+function importedFromUi(source: string) {
+  const names = new Set<string>();
+  for (const [, list] of source.matchAll(
+    /import\s*\{([^}]*)\}\s*from\s*"@reidmason\/ui"/g,
+  )) {
+    for (const entry of list.split(",")) {
+      const name = entry.trim().split(/\s+as\s+/)[0];
+      if (name && !name.startsWith("type ")) names.add(name);
+    }
+  }
+  return names;
+}
+
+describe("DemoSite component coverage", () => {
+  it("uses every UI package component on at least one page", () => {
+    const used = new Set(Object.values(siteSources).flatMap((s) => [...importedFromUi(s)]));
+    const components = Object.keys(ui).filter((name) => /^[A-Z]/.test(name));
+    expect(components.filter((name) => !used.has(name))).toEqual([]);
   });
 });

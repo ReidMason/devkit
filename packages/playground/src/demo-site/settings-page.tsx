@@ -1,4 +1,8 @@
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Button,
   Card,
   CardContent,
@@ -8,18 +12,32 @@ import {
   CardRow,
   CardTitle,
   Checkbox,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  Eyebrow,
   Field,
+  Heading,
   HoldToDelete,
+  InlineCode,
   Input,
+  Kbd,
+  KbdGroup,
+  Prose,
   RadioGroup,
   RadioItem,
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
+  Separator,
   Slider,
   Textarea,
+  TextLink,
   Toggle,
 } from "@reidmason/ui";
 import { useState } from "react";
@@ -44,9 +62,16 @@ function GeneralCard() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="eu-west">Europe (Ireland)</SelectItem>
-              <SelectItem value="us-east">US East (Virginia)</SelectItem>
-              <SelectItem value="ap-south">Asia Pacific (Singapore)</SelectItem>
+              <SelectGroup>
+                <SelectLabel>Europe</SelectLabel>
+                <SelectItem value="eu-west">Europe (Ireland)</SelectItem>
+              </SelectGroup>
+              <SelectSeparator />
+              <SelectGroup>
+                <SelectLabel>Rest of world</SelectLabel>
+                <SelectItem value="us-east">US East (Virginia)</SelectItem>
+                <SelectItem value="ap-south">Asia Pacific (Singapore)</SelectItem>
+              </SelectGroup>
             </SelectContent>
           </Select>
         </Field>
@@ -88,6 +113,50 @@ function DeploysCard() {
           <RadioItem value="blue-green" label="Blue/green" description="Switch traffic after the new stack is healthy." />
         </RadioGroup>
         <Checkbox label="Require approval for production" description="A teammate must approve before prod deploys." />
+        <Collapsible>
+          <CollapsibleTrigger>Advanced</CollapsibleTrigger>
+          <CollapsibleContent>
+            Deploys time out after 15 minutes. Override with <InlineCode>DEPLOY_TIMEOUT</InlineCode> in the service config.
+          </CollapsibleContent>
+        </Collapsible>
+      </CardContent>
+    </Card>
+  );
+}
+
+function HelpCard() {
+  return (
+    <Card>
+      <CardHeader>
+        <Eyebrow>Help</Eyebrow>
+        <Heading level={3}>Working with Deckhand</Heading>
+      </CardHeader>
+      <CardContent className="grid gap-4">
+        <Prose>
+          <p>
+            Settings apply to every service in the workspace. Read the <TextLink href="#/list">services list</TextLink> to
+            see what each one inherits.
+          </p>
+        </Prose>
+        <Separator />
+        <Accordion type="single" collapsible>
+          <AccordionItem value="shortcuts">
+            <AccordionTrigger>Keyboard shortcuts</AccordionTrigger>
+            <AccordionContent className="grid gap-2">
+              <span className="flex items-center justify-between gap-3">
+                Search services
+                <Kbd>/</Kbd>
+              </span>
+              <span className="flex items-center justify-between gap-3">
+                Open command menu
+                <KbdGroup>
+                  <Kbd>Ctrl</Kbd>
+                  <Kbd>K</Kbd>
+                </KbdGroup>
+              </span>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
       </CardContent>
     </Card>
   );
@@ -117,6 +186,7 @@ export function SettingsPage() {
     <div className="grid max-w-2xl gap-6">
       <GeneralCard />
       <DeploysCard />
+      <HelpCard />
       <DangerCard />
     </div>
   );

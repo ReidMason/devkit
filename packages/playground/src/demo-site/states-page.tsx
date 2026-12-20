@@ -7,12 +7,23 @@ import {
   CardHeader,
   CardTitle,
   EmptyState,
+  SelectAllCheckbox,
   Skeleton,
   SkeletonAvatar,
   SkeletonText,
   Spinner,
+  Table,
+  TableBody,
+  TableCaption,
+  TableEmpty,
+  TableFooter,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
   Toaster,
   toast,
+  useBulkSelection,
 } from "@reidmason/ui";
 import { deploys } from "./data";
 
@@ -47,6 +58,32 @@ function LoadingDeploys() {
   );
 }
 
+function NoResultsTable() {
+  const selection = useBulkSelection<string>([]);
+  return (
+    <Table>
+      <TableCaption>Filtered by author Grace, last 7 days.</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead className="w-10">
+            <SelectAllCheckbox selection={selection} />
+          </TableHead>
+          <TableHead>Service</TableHead>
+          <TableHead>Version</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableEmpty colSpan={3}>No deploys match these filters.</TableEmpty>
+      </TableBody>
+      <TableFooter>
+        <TableRow>
+          <TableCell colSpan={3}>0 of {deploys.length} deploys</TableCell>
+        </TableRow>
+      </TableFooter>
+    </Table>
+  );
+}
+
 export function StatesPage() {
   const failed = deploys.find((deploy) => deploy.state === "failed");
   return (
@@ -60,6 +97,9 @@ export function StatesPage() {
           description="Deploys for this service will show up here once the first one runs."
           action={<Button size="sm">Trigger deploy</Button>}
         />
+      </StateCard>
+      <StateCard title="No results" description="A filtered table with nothing to show.">
+        <NoResultsTable />
       </StateCard>
       <StateCard title="Error" description="Something went wrong and the user needs to act.">
         <div className="grid gap-3">

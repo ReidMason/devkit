@@ -1,12 +1,18 @@
 import {
+  Avatar,
+  AvatarGroup,
   Badge,
   Banner,
   Button,
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
+  Progress,
+  SegmentedControl,
+  SortableHead,
   StatusDot,
   Table,
   TableBody,
@@ -14,7 +20,14 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Text,
+  Tooltip,
 } from "@reidmason/ui";
+import { useState } from "react";
 import { deploys, services, type Deploy, type Service } from "./data";
 
 const serviceTone = { healthy: "success", degraded: "warning", down: "destructive" } as const;
@@ -45,12 +58,42 @@ function DeployRow({ deploy }: { deploy: Deploy }) {
   );
 }
 
+function DeploysTable({ rows }: { rows: Deploy[] }) {
+  const [sort, setSort] = useState<"ascending" | "descending">("descending");
+  const sorted = [...rows].sort((a, b) => (sort === "ascending" ? a.at.localeCompare(b.at) : b.at.localeCompare(a.at)));
+  return (
+    <Table aria-label="Recent deploys">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Service</TableHead>
+          <TableHead>Version</TableHead>
+          <TableHead>Author</TableHead>
+          <TableHead>State</TableHead>
+          <SortableHead numeric sort={sort} onSort={() => setSort(sort === "ascending" ? "descending" : "ascending")}>
+            When
+          </SortableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {sorted.map((deploy) => (
+          <DeployRow key={deploy.id} deploy={deploy} />
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+
 export function Dashboard() {
   const down = services.filter((s) => s.status === "down");
+  const failedDeploys = deploys.filter((d) => d.state === "failed");
   return (
     <>
       {down.length > 0 && (
-        <Banner variant="destructive" title="Incident in progress" action={<Button size="sm" variant="outline">View runbook</Button>}>
+        <Banner variant="destructive" title="Incident in progress" action={
+            <Tooltip content="Opens the incident runbook">
+              <Button size="sm" variant="outline">View runbook</Button>
+            </Tooltip>
+          }>
           {down.map((s) => s.name).join(", ")} is not responding.
         </Banner>
       )}
@@ -70,26 +113,35 @@ export function Dashboard() {
           <CardHeader>
             <CardTitle>Recent deploys</CardTitle>
             <CardDescription>Latest releases across all services.</CardDescription>
+            <CardAction>
+              <SegmentedControl
+                aria-label="Time range"
+                size="sm"
+                defaultValue="24h"
+                options={[
+                  { value: "24h", label: "24h" },
+                  { value: "7d", label: "7d" },
+                  { value: "30d", label: "30d" },
+                ]}
+              />
+            </CardAction>
           </CardHeader>
           <CardContent>
-            <Table aria-label="Recent deploys">
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Service</TableHead>
-                  <TableHead>Version</TableHead>
-                  <TableHead>Author</TableHead>
-                  <TableHead>State</TableHead>
-                  <TableHead numeric>When</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {deploys.map((deploy) => (
-                  <DeployRow key={deploy.id} deploy={deploy} />
-                ))}
-              </TableBody>
-            </Table>
+            <Tabs defaultValue="all">
+              <TabsList aria-label="Deploy filter">
+                <TabsTrigger value="all" count={deploys.length}>All</TabsTrigger>
+                <TabsTrigger value="failed" count={failedDeploys.length}>Failed</TabsTrigger>
+              </TabsList>
+              <TabsContent value="all">
+                <DeploysTable rows={deploys} />
+              </TabsContent>
+              <TabsContent value="failed">
+                <Text tone="muted">{failedDeploys.map((d) => `${d.service} ${d.version}`).join(", ")}</Text>
+              </TabsContent>
+            </Tabs>
           </CardContent>
         </Card>
+        <div className="grid content-start gap-4">
         <Card>
           <CardHeader>
             <CardTitle>Service health</CardTitle>
@@ -109,6 +161,30 @@ export function Dashboard() {
             </ul>
           </CardContent>
         </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle>Deploy capacity</CardTitle>
+            <CardDescription>Share of the weekly deploy budget used.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Progress label="Weekly budget" showValue value={62} />
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle>On call</CardTitle>
+            <CardDescription>Reachable right now.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex items-center gap-3">
+            <Avatar name="Grace Hopper" />
+            <AvatarGroup size="sm">
+              <Avatar name="Ada Lovelace" />
+              <Avatar name="Linus Torvalds" />
+              <Avatar name="Alan Turing" />
+            </AvatarGroup>
+          </CardContent>
+        </Card>
+        </div>
       </div>
     </>
   );

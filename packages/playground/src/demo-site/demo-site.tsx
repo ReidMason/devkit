@@ -1,4 +1,4 @@
-import { BreadcrumbLink, BreadcrumbPage, Breadcrumbs, NavItem, PageHeader, Sidebar, SidebarBrand, SidebarNav } from "@reidmason/ui";
+import { Avatar, BreadcrumbLink, BreadcrumbPage, Breadcrumbs, NavItem, PageHeader, Sidebar, SidebarBrand, SidebarFooter, SidebarNav, TooltipProvider } from "@reidmason/ui";
 import { pages } from "./pages";
 import { routes } from "./routes";
 import { ThemeControls } from "./theme-controls";
@@ -9,6 +9,7 @@ export function DemoSite() {
   const page = pages[current];
 
   return (
+    <TooltipProvider>
     <div className="min-h-screen bg-background text-foreground md:flex">
       <Sidebar>
         <SidebarBrand>Deckhand</SidebarBrand>
@@ -19,6 +20,9 @@ export function DemoSite() {
             </NavItem>
           ))}
         </SidebarNav>
+        <SidebarFooter>
+          <Avatar name="Ada Lovelace" size="sm" />
+        </SidebarFooter>
       </Sidebar>
       <main className="grid min-w-0 flex-1 content-start gap-6 p-4 sm:p-8">
         <div className="flex justify-end">
@@ -37,5 +41,6 @@ export function DemoSite() {
         {page.render()}
       </main>
     </div>
+    </TooltipProvider>
   );
 }
