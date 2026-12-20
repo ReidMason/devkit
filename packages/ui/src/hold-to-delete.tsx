@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ComponentProps, type CSSProperties } from "react";
+import { buttonVariants } from "./button";
 import { cn } from "./cn";
-import { focusRing } from "./focus-ring";
 
 const slideIn = "translate-x-0 duration-(--hold-duration) ease-linear";
 const slideOutBase = "duration-300 ease-out motion-reduce:duration-0";
@@ -8,7 +8,7 @@ const slideOut = `-translate-x-full ${slideOutBase}`;
 // counter-translates the fill so the inverted label stays put while the fill slides
 const slideOutCounter = `translate-x-full ${slideOutBase}`;
 
-type Phase ="idle" | "holding" | "done";
+type Phase = "idle" | "holding" | "done";
 
 type OwnedProps =
   | "onClick"
@@ -26,12 +26,14 @@ export type HoldToDeleteProps = Omit<ComponentProps<"button">, OwnedProps> & {
   onComplete: () => void;
   holdDuration?: number;
   tremor?: boolean;
+  size?: "sm" | "md" | "lg";
 };
 
 export function HoldToDelete({
   onComplete,
   holdDuration = 1500,
   tremor = false,
+  size = "md",
   disabled,
   className,
   children,
@@ -71,8 +73,8 @@ export function HoldToDelete({
       aria-disabled={phase === "done" || undefined}
       style={{ "--hold-duration": `${holdDuration}ms` } as CSSProperties}
       className={cn(
-        "relative inline-flex cursor-pointer h-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-destructive/15 px-4 py-2 text-sm font-medium whitespace-nowrap text-destructive select-none touch-none disabled:cursor-not-allowed aria-disabled:cursor-not-allowed",
-        focusRing,
+        buttonVariants({ variant: null, size }),
+        "relative cursor-pointer overflow-hidden bg-destructive/15 text-destructive select-none touch-none aria-disabled:cursor-not-allowed",
         "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)]",
         phase === "holding" &&
           "motion-safe:scale-[0.97] motion-safe:duration-100 motion-safe:ease-out",
@@ -80,7 +82,6 @@ export function HoldToDelete({
           tremor &&
           "motion-safe:animate-[hold-tremor_70ms_linear_calc(var(--hold-duration)*0.6)_infinite]",
         phase === "done" && "motion-safe:animate-[hold-pop_450ms_ease-out]",
-        phase !== "done" && "disabled:opacity-50",
         className,
       )}
       onPointerDown={(e) => {

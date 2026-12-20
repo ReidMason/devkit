@@ -118,6 +118,14 @@ describe("HoldToDelete", () => {
     expect(button).toHaveClass("cursor-pointer");
   });
 
+  it("matches the Button size scale, md by default", () => {
+    expect(setup().button).toHaveClass("h-9");
+    cleanup();
+    expect(setup({ size: "sm" }).button).toHaveClass("h-8");
+    cleanup();
+    expect(setup({ size: "lg" }).button).toHaveClass("h-10");
+  });
+
   it("trembles while held only when tremor is on", async () => {
     const on = setup({ tremor: true });
     await on.user.pointer({ keys: "[MouseLeft>]", target: on.button });
