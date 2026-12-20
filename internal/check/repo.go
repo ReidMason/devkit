@@ -1,6 +1,7 @@
 package check
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -19,6 +20,22 @@ type Repo struct {
 
 // IsAPI reports whether the repo is an API project: a Go module serving an embedded web app.
 func (r Repo) IsAPI() bool { return r.HasGo && r.HasWeb }
+
+// HasWebScript reports whether web/package.json defines the named script.
+func (r Repo) HasWebScript(name string) bool {
+	b, err := os.ReadFile(filepath.Join(r.Root, "web", "package.json"))
+	if err != nil {
+		return false
+	}
+	var pkg struct {
+		Scripts map[string]string `json:"scripts"`
+	}
+	if json.Unmarshal(b, &pkg) != nil {
+		return false
+	}
+	_, ok := pkg.Scripts[name]
+	return ok
+}
 
 // Detect walks up from dir to the nearest directory holding a go.mod or web/.
 func Detect(dir string) (Repo, error) {

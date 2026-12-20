@@ -36,6 +36,11 @@ func webCheck(name, hint string, args ...string) Check {
 	return commandCheck(name, hint, func(r Repo, _ Flags) bool { return r.HasWeb }, "web", "pnpm", args...)
 }
 
+func webTestCheck() Check {
+	return commandCheck("web test", "fix the failing tests, then re-run pnpm test in web/; see "+testingStandard,
+		func(r Repo, f Flags) bool { return r.HasWeb && !f.Fast && r.HasWebScript("test") }, "web", "pnpm", "test")
+}
+
 // Checks lists every Check in run order.
 func Checks() []Check {
 	checks := []Check{
@@ -45,6 +50,7 @@ func Checks() []Check {
 			func(r Repo, f Flags) bool { return r.HasGo && !f.Fast }, "", "go", "test", "./..."),
 		webCheck("web install", "fix the dependency errors, then re-run pnpm install --frozen-lockfile in web/; see "+reactStandard, "install", "--frozen-lockfile"),
 		webCheck("web build", "fix the reported errors, then re-run pnpm build in web/; see "+reactStandard, "build"),
+		webTestCheck(),
 		webCheck("web lint", "fix the reported issues, then re-run pnpm lint in web/; see "+reactStandard, "lint"),
 		configSyncCheck(),
 	}
