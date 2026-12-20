@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ComponentProps, type CSSProperties } from "react";
 import { cn } from "./cn";
+import { focusRing } from "./focus-ring";
 
 const slideIn = "translate-x-0 duration-(--hold-duration) ease-linear";
 const slideOutBase = "duration-300 ease-out motion-reduce:duration-0";
@@ -70,7 +71,8 @@ export function HoldToDelete({
       aria-disabled={phase === "done" || undefined}
       style={{ "--hold-duration": `${holdDuration}ms` } as CSSProperties}
       className={cn(
-        "relative inline-flex cursor-pointer h-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-destructive/15 px-4 py-2 text-sm font-medium whitespace-nowrap text-destructive outline-none select-none touch-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed aria-disabled:cursor-not-allowed",
+        "relative inline-flex cursor-pointer h-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-destructive/15 px-4 py-2 text-sm font-medium whitespace-nowrap text-destructive select-none touch-none disabled:cursor-not-allowed aria-disabled:cursor-not-allowed",
+        focusRing,
         "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)]",
         phase === "holding" &&
           "motion-safe:scale-[0.97] motion-safe:duration-100 motion-safe:ease-out",
