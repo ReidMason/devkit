@@ -85,7 +85,7 @@ describe("Toggle", () => {
 
   it("keeps the secondary on track distinct from the page background", () => {
     const { toggle } = setup(<Toggle aria-label="Notifications" color="secondary" defaultChecked />);
-    expect(toggle.className).toContain("data-[state=checked]:bg-secondary-foreground");
+    expect(toggle.className).toContain("data-[state=checked]:bg-muted-foreground");
   });
 
   it("draws the thumb with the thumb token so it stays light in dark mode", () => {
