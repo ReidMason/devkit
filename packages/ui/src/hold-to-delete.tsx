@@ -35,6 +35,7 @@ export type HoldToDeleteProps = Omit<ComponentProps<"button">, OwnedProps> & {
   tremor?: boolean;
   size?: "sm" | "md" | "lg";
   hint?: string;
+  holdingLabel?: string;
 };
 
 export function HoldToDelete({
@@ -43,6 +44,7 @@ export function HoldToDelete({
   tremor = false,
   size = "md",
   hint = "Hold to confirm",
+  holdingLabel = "Release to cancel",
   disabled,
   className,
   children,
@@ -73,6 +75,13 @@ export function HoldToDelete({
   };
 
   const filled = phase !== "idle";
+  const holding = phase === "holding";
+  const labels = (
+    <>
+      <span className={cn("col-start-1 row-start-1", holding && "opacity-0")}>{children}</span>
+      <span aria-hidden className={cn("col-start-1 row-start-1", !holding && "opacity-0")}>{holdingLabel}</span>
+    </>
+  );
 
   return (
     <>
@@ -117,7 +126,9 @@ export function HoldToDelete({
         }}
         onBlur={cancel}
       >
-        <span className="relative">{children}</span>
+        <span className="relative grid justify-items-center">
+          {labels}
+        </span>
         <span
           aria-hidden
           className={cn(
@@ -127,11 +138,11 @@ export function HoldToDelete({
         >
           <span
             className={cn(
-              "absolute inset-0 flex items-center justify-center text-destructive-foreground transition-transform",
+              "absolute inset-0 grid place-items-center text-destructive-foreground transition-transform",
               filled ? slideIn : slideOutCounter,
             )}
           >
-            {children}
+            <span className="grid justify-items-center">{labels}</span>
           </span>
         </span>
       </button>

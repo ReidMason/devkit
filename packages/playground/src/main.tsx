@@ -26,6 +26,27 @@ function Matrix() {
   );
 }
 
+function StateDemo() {
+  const [loading, setLoading] = useState(false);
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      {variants.map((variant) => (
+        <Button key={variant} variant={variant}>
+          press {variant}
+        </Button>
+      ))}
+      {variants.map((variant) => (
+        <Button key={`l-${variant}`} variant={variant} loading>
+          loading {variant}
+        </Button>
+      ))}
+      <Button loading={loading} onClick={() => { setLoading(true); setTimeout(() => setLoading(false), 1500); }}>
+        Click to load
+      </Button>
+    </div>
+  );
+}
+
 const forcedFocus = "ring-2 ring-ring ring-offset-2 ring-offset-background";
 
 function FocusMatrix() {
@@ -130,6 +151,9 @@ function App() {
             <HoldDemo tremor label="Hold to delete (tremor)" />
             <HoldSizes />
           </div>
+        </Section>
+        <Section title="Pressed and loading">
+          <StateDemo />
         </Section>
         <Section title="Toggle">
           <ToggleDemo />

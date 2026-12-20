@@ -35,6 +35,7 @@ import { Button } from "@reidmason/ui";
 
 - `variant`: `primary` (default), `secondary`, `tertiary`, `destructive`, `outline`, `ghost`, `link`.
 - `size`: `sm` (32px), `md` (40px, default), `lg` (48px, larger text), `icon` (40px square).
+- `loading`: shows an inline spinner in place of the label (width stays fixed), disables the button and sets `aria-busy`. Not allowed with `asChild`.
 - `asChild`: render the child element (link, router link) with button styling.
 - `type` defaults to `"button"` so it never submits a form by accident; pass `type="submit"` to submit.
 - All native `<button>` props, including `ref` as a plain prop.
@@ -45,6 +46,7 @@ import { Button } from "@reidmason/ui";
 - `holdDuration`: milliseconds to hold (default `1500`).
 - `size`: `sm`, `md` (default) or `lg`, matching `Button` heights (32, 40, 48px).
 - `hint`: screen-reader-only text announced as the button's description, so assistive tech knows it must be held (default `"Hold to confirm"`). Pass a translation for other languages.
+- `holdingLabel`: visual-only text shown in place of the label while held, by pointer or keyboard (default `"Release to cancel"`). It shares a grid cell with the label so the button width does not change, and is hidden from assistive tech; `hint` still carries the screen-reader instruction.
 - `tremor`: set `true` to shake the button through the last 40% of the hold (default `false`).
 - `children`: the label. Native `<button>` props are accepted except the pointer, key, blur, click and `style` handlers, which the component owns.
 

@@ -26,7 +26,7 @@ describe("HoldToDelete", () => {
 
   it("parks the idle fill past the edge so fractional pixel widths leave no sliver", () => {
     const { button } = setup();
-    const fill = button.querySelector<HTMLElement>("[aria-hidden]")!;
+    const fill = button.querySelector<HTMLElement>("[aria-hidden].absolute")!;
     expect(fill.className).toContain("-translate-x-[101%]");
   });
 
@@ -169,5 +169,63 @@ describe("HoldToDelete hint", () => {
       </>,
     );
     expect(screen.getByRole("button", { name: "Delete" })).toHaveAccessibleDescription("Cannot be undone Hold to confirm");
+  });
+});
+
+describe("HoldToDelete holdingLabel", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.stubGlobal("jest", { advanceTimersByTime: vi.advanceTimersByTime });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  const shown = (els: HTMLElement[]) => els.every((el) => !el.className.includes("opacity-0"));
+  const hidden = (els: HTMLElement[]) => els.every((el) => el.className.includes("opacity-0"));
+
+  it("keeps the holding label hidden at rest and the resting label shown", () => {
+    setup();
+    expect(hidden(screen.getAllByText("Release to cancel"))).toBe(true);
+    expect(shown(screen.getAllByText("Delete"))).toBe(true);
+  });
+
+  it("swaps to the holding label in both the base and inverted layers during a pointer hold", async () => {
+    const { user, button } = setup({ holdDuration: 1000 });
+    await user.pointer({ keys: "[MouseLeft>]", target: button });
+    const holding = screen.getAllByText("Release to cancel");
+    expect(holding).toHaveLength(2);
+    expect(shown(holding)).toBe(true);
+    const resting = screen.getAllByText("Delete").filter((el) => !el.closest("[aria-hidden]"));
+    expect(hidden(resting)).toBe(true);
+  });
+
+  it("swaps to the holding label during a keyboard hold and back on release", async () => {
+    const { user, button } = setup({ holdDuration: 1000 });
+    button.focus();
+    await user.keyboard("[Space>]");
+    expect(shown(screen.getAllByText("Release to cancel"))).toBe(true);
+    await user.keyboard("[/Space]");
+    expect(hidden(screen.getAllByText("Release to cancel"))).toBe(true);
+  });
+
+  it("returns to the resting label once completed", async () => {
+    const { user, button } = setup({ holdDuration: 1000 });
+    await user.pointer({ keys: "[MouseLeft>]", target: button });
+    act(() => vi.advanceTimersByTime(1000));
+    expect(hidden(screen.getAllByText("Release to cancel"))).toBe(true);
+  });
+
+  it("uses a custom holding label", async () => {
+    const { user, button } = setup({ holdingLabel: "Suelta para cancelar" });
+    await user.pointer({ keys: "[MouseLeft>]", target: button });
+    expect(shown(screen.getAllByText("Suelta para cancelar"))).toBe(true);
+  });
+
+  it("keeps the accessible name and hint stable while holding", async () => {
+    const { user, button } = setup();
+    await user.pointer({ keys: "[MouseLeft>]", target: button });
+    expect(screen.getByRole("button", { name: "Delete" })).toHaveAccessibleDescription("Hold to confirm");
   });
 });

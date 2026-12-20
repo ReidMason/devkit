@@ -122,16 +122,16 @@ A single `--radius` of 0.5rem drives the scale: sm 4px, md 6px, lg 8px, xl 12px.
 
 ## Components
 ### Buttons
-Compact and solid. Seven variants: primary, secondary, tertiary, destructive (filled), outline, ghost, link. Secondary carries a 1px border (secondary-foreground at 50%) so it reads on the page. Hover shifts the fill to 90% (secondary 80%) opacity, or to the accent tone for outline and ghost. Focus shows a 2px ring in the ring colour. Disabled drops to 60% opacity with a not-allowed cursor. Sizes: sm, md, lg, icon. Defaults to `type="button"`.
+Compact and solid. Seven variants: primary, secondary, tertiary, destructive (filled), outline, ghost, link. Secondary carries a 1px border (secondary-foreground at 50%) so it reads on the page. Hover shifts the fill to 90% (secondary 80%) opacity, or to the accent tone for outline and ghost. Pressed goes one step deeper (primary, tertiary, destructive 80%; secondary 70%; outline and ghost a 15% accent-foreground wash), with no scale. `loading` swaps the label for an inline spinner at the same width, disables the button and sets `aria-busy`; it cannot combine with `asChild`. Focus shows a 2px ring in the ring colour. Disabled drops to 60% opacity with a not-allowed cursor. Sizes: sm, md, lg, icon. Defaults to `type="button"`.
 
 ### Toggle
 A Radix Switch (`role="switch"`) pill, fixed at 48×28px; `className` cannot resize it, and thumb offsets come from CSS variables (`--toggle-inset`, `--toggle-travel`, `--toggle-squeeze`). It submits `name`/`value` in native forms. The checked track takes the chosen colour (primary, secondary, tertiary, destructive). The thumb stretches while pressed and flips with a 350ms leading edge and 200ms trailing edge, using an ease-out curve. Focus shows a 2px ring with a background offset.
 
 ### HoldToDelete (signature)
-A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm, md, lg). A fill slides across while held, an optional tremor adds a 0.5px shake, and completion plays a pop (scale 0.97 to 1.06 to 1) with a ring pulse. A visually hidden `hint` (default "Hold to confirm") is linked with `aria-describedby`.
+A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm, md, lg). A fill slides across while held, an optional tremor adds a 0.5px shake, and completion plays a pop (scale 0.97 to 1.06 to 1) with a ring pulse. A visually hidden `hint` (default "Hold to confirm") is linked with `aria-describedby`. While held, by pointer or keyboard, the label swaps to `holdingLabel` (default "Release to cancel"), stacked with the resting label in one grid cell so width never changes, and mirrored in the inverted fill layer. It is visual only (`aria-hidden`), so the accessible name and hint stay stable.
 
 ## Accessibility
-Targets WCAG 2.1 AA, enforced by computed-contrast tests in `src/contrast.test.tsx` for light and dark: 4.5:1 for text (rest and hover, resting and filled HoldToDelete), 3:1 for control boundaries and Toggle tracks and thumb. Disabled controls are WCAG-exempt but must keep at least 2:1. Dark destructive uses dark text, like the other dark fills.
+Targets WCAG 2.1 AA, enforced by computed-contrast tests in `src/contrast.test.tsx` for light and dark: 4.5:1 for text (rest, hover and pressed, resting and filled HoldToDelete), 3:1 for control boundaries and Toggle tracks and thumb. Disabled controls are WCAG-exempt but must keep at least 2:1; the loading spinner must keep 3:1 against its fill. Pressed fills darken the page-blended colour, so primary, tertiary and destructive tokens sit far enough from their foregrounds to hold 4.5:1 at 80%; dark foregrounds on those fills are pure black. Dark destructive uses dark text, like the other dark fills.
 
 ## Do's and Don'ts
 ### Do:
