@@ -16,5 +16,6 @@ export {
   type CardTitleProps,
 } from "./card";
 export { HoldToDelete, type HoldToDeleteProps } from "./hold-to-delete";
+export { Slider, type SliderProps } from "./slider";
 export { StatusDot, type StatusDotProps } from "./status-dot";
 export { Toggle, type ToggleProps } from "./toggle";
