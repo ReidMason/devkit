@@ -87,4 +87,20 @@ describe("HoldToDelete", () => {
     act(() => vi.advanceTimersByTime(5000));
     expect(onComplete).not.toHaveBeenCalled();
   });
+
+  it("ignores non-primary mouse buttons", async () => {
+    const { onComplete, user, button } = setup({ holdDuration: 1000 });
+    await user.pointer({ keys: "[MouseRight>]", target: button });
+    act(() => vi.advanceTimersByTime(5000));
+    expect(onComplete).not.toHaveBeenCalled();
+  });
+
+  it("keeps holding when an unrelated key is released", async () => {
+    const { onComplete, user, button } = setup({ holdDuration: 1000 });
+    button.focus();
+    await user.keyboard("[Enter>]");
+    await user.keyboard("[ShiftLeft]");
+    act(() => vi.advanceTimersByTime(1000));
+    expect(onComplete).toHaveBeenCalledOnce();
+  });
 });

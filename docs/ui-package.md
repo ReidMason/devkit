@@ -1,6 +1,6 @@
 # Using the UI package
 
-`@reidmason/ui` is the **UI package**: shared React components and a base theme, published to npmjs.com (public, no auth). It needs React 19 and Tailwind 4. v1 ships one component, `Button`.
+`@reidmason/ui` is the **UI package**: shared React components and a base theme, published to npmjs.com (public, no auth). It needs React 19 and Tailwind 4. v1 ships `Button` and `HoldToDelete`.
 
 ## Install
 
@@ -37,6 +37,16 @@ import { Button } from "@reidmason/ui";
 - `size`: `sm`, `md` (default), `lg`, `icon`.
 - `asChild`: render the child element (link, router link) with button styling.
 - All native `<button>` props, including `ref` as a plain prop.
+
+`HoldToDelete` is a destructive control that completes only after being held down (mouse, touch, or Space/Enter). Releasing early slides the fill back. Props:
+
+- `onComplete`: called once when the fill completes. The button then stays full and disabled; remount it with a new `key` to reset.
+- `holdDuration`: milliseconds to hold (default `1500`).
+- `children`: the label. Native `<button>` props are accepted except the pointer, key, blur, click and `style` handlers, which the component owns.
+
+```tsx
+<HoldToDelete onComplete={remove}>Hold to delete</HoldToDelete>
+```
 
 Import only from `@reidmason/ui`. Do not add a local copy of a component the package provides.
 
