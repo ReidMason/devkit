@@ -145,6 +145,33 @@
   to { opacity: 0; translate: 0 1rem; }
 }
 
+@keyframes toast-in {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes toast-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes toast-swipe-out {
+  from { translate: var(--radix-toast-swipe-end-x) 0; opacity: 1; }
+  to { translate: calc(var(--radix-toast-swipe-end-x) + 40%) 0; opacity: 0; }
+}
+
+@keyframes toast-countdown {
+  from { scale: 1 1; }
+  to { scale: 0 1; }
+}
+@keyframes disclosure-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+
+@keyframes disclosure-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
 @keyframes skeleton-shimmer {
   from { translate: -100% 0; }
   to { translate: 100% 0; }
