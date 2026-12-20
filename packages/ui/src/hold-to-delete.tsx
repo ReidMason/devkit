@@ -4,9 +4,9 @@ import { cn } from "./cn";
 
 const slideIn = "translate-x-0 duration-(--hold-duration) ease-linear";
 const slideOutBase = "duration-300 ease-out motion-reduce:duration-0";
-const slideOut = `-translate-x-full ${slideOutBase}`;
+const slideOut = `-translate-x-[101%] ${slideOutBase}`;
 // counter-translates the fill so the inverted label stays put while the fill slides
-const slideOutCounter = `translate-x-full ${slideOutBase}`;
+const slideOutCounter = `translate-x-[101%] ${slideOutBase}`;
 
 type Phase = "idle" | "holding" | "done";
 

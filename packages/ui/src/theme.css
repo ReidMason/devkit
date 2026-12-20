@@ -10,7 +10,7 @@
   --secondary-foreground: oklch(0.25 0.02 265);
   --tertiary: oklch(0.6 0.17 300);
   --tertiary-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.577 0.245 27);
+  --destructive: oklch(0.577 0.21 27);
   --destructive-foreground: oklch(0.985 0 0);
   --success: oklch(0.6 0.17 150);
   --success-foreground: oklch(0.985 0 0);

@@ -69,10 +69,17 @@ describe("Button", () => {
 
   const sizeCases: [Size, string][] = [
     ["sm", "h-8"],
-    ["md", "h-9"],
-    ["lg", "h-10"],
-    ["icon", "size-9"],
+    ["md", "h-10"],
+    ["lg", "h-12"],
+    ["icon", "size-10"],
   ];
+
+  it("uses larger text on lg only", () => {
+    const { rerender } = render(<Button size="lg">Go</Button>);
+    expect(screen.getByRole("button")).toHaveClass("text-base");
+    rerender(<Button size="md">Go</Button>);
+    expect(screen.getByRole("button")).not.toHaveClass("text-base");
+  });
 
   it.each(sizeCases)("renders the %s size", (size, expected) => {
     render(<Button size={size}>Go</Button>);
@@ -81,7 +88,7 @@ describe("Button", () => {
 
   it("defaults to primary and md", () => {
     render(<Button>Go</Button>);
-    expect(screen.getByRole("button")).toHaveClass("bg-primary", "h-9");
+    expect(screen.getByRole("button")).toHaveClass("bg-primary", "h-10");
   });
 
   it("renders the child element with button styling when asChild", () => {

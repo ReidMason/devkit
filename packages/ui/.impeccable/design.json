@@ -7,7 +7,7 @@
       "primary": { "role": "primary", "displayName": "Bench Indigo", "canonical": "oklch(0.55 0.2 265)" },
       "secondary": { "role": "secondary", "displayName": "Soft Slate", "canonical": "oklch(0.96 0.005 265)" },
       "tertiary": { "role": "tertiary", "displayName": "Plum Signal", "canonical": "oklch(0.6 0.17 300)" },
-      "destructive": { "role": "status", "displayName": "Alarm Red", "canonical": "oklch(0.577 0.245 27)" }
+      "destructive": { "role": "status", "displayName": "Alarm Red", "canonical": "oklch(0.577 0.21 27)" }
     },
     "typographyMeta": { "label": { "displayName": "Label", "purpose": "All button and control text." } },
     "shadows": [
@@ -25,7 +25,7 @@
       "refersTo": "button-primary",
       "description": "Main action.",
       "html": "<button class=\"ds-btn\">Save</button>",
-      "css": ".ds-btn{background:oklch(0.55 0.2 265);color:oklch(0.985 0 0);height:36px;padding:8px 16px;border:0;border-radius:6px;font:500 14px/20px inherit;cursor:pointer}.ds-btn:hover{background:oklch(0.55 0.2 265 / 0.9)}.ds-btn:focus-visible{outline:2px solid oklch(0.55 0.2 265);outline-offset:2px}"
+      "css": ".ds-btn{background:oklch(0.55 0.2 265);color:oklch(0.985 0 0);height:40px;padding:8px 16px;border:0;border-radius:6px;font:500 14px/20px inherit;cursor:pointer}.ds-btn:hover{background:oklch(0.55 0.2 265 / 0.9)}.ds-btn:focus-visible{outline:2px solid oklch(0.55 0.2 265);outline-offset:2px}"
     },
     {
       "name": "Toggle",

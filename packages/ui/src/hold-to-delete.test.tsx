@@ -24,6 +24,12 @@ describe("HoldToDelete", () => {
     vi.unstubAllGlobals();
   });
 
+  it("parks the idle fill past the edge so fractional pixel widths leave no sliver", () => {
+    const { button } = setup();
+    const fill = button.querySelector<HTMLElement>("[aria-hidden]")!;
+    expect(fill.className).toContain("-translate-x-[101%]");
+  });
+
   it("completes once the pointer is held for the full duration", async () => {
     const { onComplete, user, button } = setup({ holdDuration: 1000 });
     await user.pointer({ keys: "[MouseLeft>]", target: button });
@@ -119,11 +125,11 @@ describe("HoldToDelete", () => {
   });
 
   it("matches the Button size scale, md by default", () => {
-    expect(setup().button).toHaveClass("h-9");
+    expect(setup().button).toHaveClass("h-10");
     cleanup();
     expect(setup({ size: "sm" }).button).toHaveClass("h-8");
     cleanup();
-    expect(setup({ size: "lg" }).button).toHaveClass("h-10");
+    expect(setup({ size: "lg" }).button).toHaveClass("h-12");
   });
 
   it("trembles while held only when tremor is on", async () => {
