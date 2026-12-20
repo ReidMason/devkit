@@ -1,4 +1,4 @@
-import { services } from "./data";
+import { Dashboard } from "./dashboard";
 import type { RoutePath } from "./routes";
 
 type Page = { title: string; description: string; render: () => React.ReactNode };
@@ -11,7 +11,7 @@ export const pages: Record<RoutePath, Page> = {
   dashboard: {
     title: "Dashboard",
     description: "Deploys and service health at a glance.",
-    render: () => <Placeholder text={`${services.length} services tracked.`} />,
+    render: () => <Dashboard />,
   },
   settings: {
     title: "Settings",
