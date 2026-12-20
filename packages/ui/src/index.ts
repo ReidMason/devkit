@@ -64,5 +64,14 @@ export { Input, type InputProps } from "./input";
 export { Textarea, type TextareaProps } from "./textarea";
 export { StatusDot, type StatusDotProps } from "./status-dot";
 export { Toggle, type ToggleProps } from "./toggle";
+export {
+  Popover,
+  PopoverAnchor,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger,
+  type PopoverContentProps,
+} from "./popover";
+export { Tooltip, TooltipProvider, type TooltipProps } from "./tooltip";
 export { Skeleton, SkeletonAvatar, type SkeletonAvatarProps, SkeletonText, type SkeletonTextProps } from "./skeleton";
 export { Spinner, type SpinnerProps } from "./spinner";
