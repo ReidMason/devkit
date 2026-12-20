@@ -19,7 +19,7 @@ export function Toggle({ color = "primary", className, ...props }: ToggleProps) 
     <Switch.Root
       {...props}
       className={cn(
-        "group relative inline-flex shrink-0 cursor-pointer items-center rounded-full bg-input shadow-[inset_0_1px_3px_color-mix(in_oklab,var(--foreground)_35%,transparent)] disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-colors motion-safe:duration-300",
+        "group relative inline-flex shrink-0 cursor-pointer items-center rounded-full bg-input shadow-[inset_0_1px_3px_color-mix(in_oklab,var(--foreground)_35%,transparent)] disabled:cursor-not-allowed disabled:opacity-60 motion-safe:transition-colors motion-safe:duration-300",
         focusRing,
         trackColor[color],
         className,

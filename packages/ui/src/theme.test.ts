@@ -43,6 +43,11 @@ describe("theme", () => {
     expect(css).toContain("@custom-variant dark (&:is(.dark *));");
   });
 
+  it("keeps the dark focus ring on the dark primary", () => {
+    const value = (body: string, token: string) => new RegExp(`--${token}: (oklch\\([^;]+\\));`).exec(body)![1];
+    expect(value(dark, "ring")).toBe(value(dark, "primary"));
+  });
+
   it("defines the radius token", () => {
     expect(root).toMatch(/--radius: [\d.]+rem;/);
     expect(inline).toContain("--radius-md:");

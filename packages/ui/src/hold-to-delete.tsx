@@ -6,7 +6,7 @@ import {
   type ComponentProps,
   type CSSProperties,
 } from "react";
-import { buttonVariants } from "./button";
+import { buttonVariants, type ButtonProps } from "./button";
 import { cn } from "./cn";
 
 const slideIn = "translate-x-0 duration-(--hold-duration) ease-linear";
@@ -33,7 +33,7 @@ export type HoldToDeleteProps = Omit<ComponentProps<"button">, OwnedProps> & {
   onComplete: () => void;
   holdDuration?: number;
   tremor?: boolean;
-  size?: "sm" | "md" | "lg";
+  size?: Exclude<ButtonProps["size"], "icon" | null | undefined>;
   hint?: string;
   holdingLabel?: string;
 };

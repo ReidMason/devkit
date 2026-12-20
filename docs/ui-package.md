@@ -46,7 +46,7 @@ import { Button } from "@reidmason/ui";
 - `holdDuration`: milliseconds to hold (default `1500`).
 - `size`: `sm`, `md` (default) or `lg`, matching `Button` heights (32, 40, 48px).
 - `hint`: screen-reader-only text announced as the button's description, so assistive tech knows it must be held (default `"Hold to confirm"`). Pass a translation for other languages.
-- `holdingLabel`: visual-only text shown in place of the label while held, by pointer or keyboard (default `"Release to cancel"`). It shares a grid cell with the label so the button width does not change, and is hidden from assistive tech; `hint` still carries the screen-reader instruction.
+- `holdingLabel`: visual-only text shown in place of the label while held, by pointer or keyboard (default `"Release to cancel"`). It shares a grid cell with the label so the button width does not change, and is hidden from assistive tech; `hint` still carries the screen-reader instruction. The hint is rendered as a sibling `sr-only` `<span>` next to the button (the component returns a fragment), so mind `:first-child`/flex-gap wrappers.
 - `tremor`: set `true` to shake the button through the last 40% of the hold (default `false`).
 - `children`: the label. Native `<button>` props are accepted except the pointer, key, blur, click and `style` handlers, which the component owns.
 
@@ -58,7 +58,7 @@ import { Button } from "@reidmason/ui";
 
 - `checked` / `onCheckedChange`: controlled use. Omit `checked` for uncontrolled use.
 - `defaultChecked`: initial state when uncontrolled (default `false`).
-- `color`: Theme token for the on track: `primary` (default), `secondary`, `tertiary` or `destructive`.
+- `color`: Theme token for the on track: `primary` (default), `secondary`, `tertiary` or `destructive`. `secondary` paints the track with `muted-foreground` so it stays visible on the page. Disabled toggles drop to 60% opacity, like `Button`.
 - `name` / `value`: submit with a native form (a hidden input is rendered inside a `<form>`; sent only when on, `value` defaults to `"on"`). Also `required` and `form`.
 - It has no label; wrap it in a `<label>` or pass `aria-label`. Other native `<button>` props are accepted.
 

@@ -4,10 +4,10 @@
   "title": "Design System: @reidmason/ui",
   "extensions": {
     "colorMeta": {
-      "primary": { "role": "primary", "displayName": "Bench Indigo", "canonical": "oklch(0.55 0.2 265)" },
+      "primary": { "role": "primary", "displayName": "Bench Indigo", "canonical": "oklch(0.46 0.2 265)" },
       "secondary": { "role": "secondary", "displayName": "Soft Slate", "canonical": "oklch(0.96 0.005 265)" },
-      "tertiary": { "role": "tertiary", "displayName": "Plum Signal", "canonical": "oklch(0.6 0.17 300)" },
-      "destructive": { "role": "status", "displayName": "Alarm Red", "canonical": "oklch(0.577 0.21 27)" }
+      "tertiary": { "role": "tertiary", "displayName": "Plum Signal", "canonical": "oklch(0.46 0.17 300)" },
+      "destructive": { "role": "status", "displayName": "Alarm Red", "canonical": "oklch(0.52 0.21 27)" }
     },
     "typographyMeta": { "label": { "displayName": "Label", "purpose": "All button and control text." } },
     "shadows": [
@@ -25,7 +25,7 @@
       "refersTo": "button-primary",
       "description": "Main action.",
       "html": "<button class=\"ds-btn\">Save</button>",
-      "css": ".ds-btn{background:oklch(0.55 0.2 265);color:oklch(0.985 0 0);height:40px;padding:8px 16px;border:0;border-radius:6px;font:500 14px/20px inherit;cursor:pointer}.ds-btn:hover{background:oklch(0.55 0.2 265 / 0.9)}.ds-btn:focus-visible{outline:2px solid oklch(0.55 0.2 265);outline-offset:2px}"
+      "css": ".ds-btn{background:oklch(0.46 0.2 265);color:oklch(0.985 0 0);height:40px;padding:8px 16px;border:0;border-radius:6px;font:500 14px/20px inherit;cursor:pointer}.ds-btn:hover{background:oklch(0.55 0.2 265 / 0.9)}.ds-btn:focus-visible{outline:2px solid oklch(0.46 0.2 265);outline-offset:2px}"
     },
     {
       "name": "Toggle",
@@ -33,7 +33,7 @@
       "refersTo": "toggle",
       "description": "Switch with a stretching thumb.",
       "html": "<button class=\"ds-toggle\" role=\"switch\" aria-checked=\"true\"><span></span></button>",
-      "css": ".ds-toggle{position:relative;width:48px;height:28px;border:0;border-radius:9999px;background:oklch(0.55 0.2 265);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}.ds-toggle span{position:absolute;top:2px;bottom:2px;left:22px;right:2px;border-radius:9999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}"
+      "css": ".ds-toggle{position:relative;width:48px;height:28px;border:0;border-radius:9999px;background:oklch(0.46 0.2 265);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}.ds-toggle span{position:absolute;top:2px;bottom:2px;left:22px;right:2px;border-radius:9999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}"
     }
   ],
   "narrative": {

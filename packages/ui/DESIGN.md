@@ -2,13 +2,13 @@
 name: "@reidmason/ui"
 description: "A sturdy, tactile shared component set for Reid's apps, driven by one token palette."
 colors:
-  primary: "oklch(0.52 0.2 265)"
+  primary: "oklch(0.46 0.2 265)"
   primary-foreground: "oklch(0.985 0 0)"
   secondary: "oklch(0.96 0.005 265)"
   secondary-foreground: "oklch(0.25 0.02 265)"
-  tertiary: "oklch(0.52 0.17 300)"
+  tertiary: "oklch(0.46 0.17 300)"
   tertiary-foreground: "oklch(0.985 0 0)"
-  destructive: "oklch(0.53 0.21 27)"
+  destructive: "oklch(0.52 0.21 27)"
   destructive-foreground: "oklch(0.985 0 0)"
   success: "oklch(0.6 0.17 150)"
   warning: "oklch(0.8 0.16 80)"
@@ -82,13 +82,13 @@ The character is confident and tactile. It rejects a flat, generic look, decorat
 A cool neutral base with a blue-violet primary. Status colours (destructive, success, warning) sit alongside and are not decoration.
 
 ### Primary
-- **Bench Indigo** (oklch(0.52 0.2 265); dark oklch(0.65 0.18 265)): primary actions, links, focus ring, checked Toggle.
+- **Bench Indigo** (oklch(0.46 0.2 265); dark oklch(0.665 0.18 265)): primary actions, links, checked Toggle. The focus ring is oklch(0.52 0.2 265) in light and matches primary in dark.
 
 ### Secondary
 - **Soft Slate** (oklch(0.96 0.005 265)): secondary buttons and quiet fills.
 
 ### Tertiary
-- **Plum Signal** (oklch(0.52 0.17 300)): a second emphasis action.
+- **Plum Signal** (oklch(0.46 0.17 300); dark oklch(0.67 0.15 300)): a second emphasis action.
 
 ### Neutral
 - **Paper** (oklch(1 0 0)) and **Graphite** (oklch(0.145 0 0)): background and foreground, swapped in dark mode.
@@ -96,7 +96,7 @@ A cool neutral base with a blue-violet primary. Status colours (destructive, suc
 - **Hairline** (oklch(0.9 0 0); dark white at 12%): decorative borders. Control boundaries use **Input Edge** (oklch(0.66 0 0); dark white at 35%), the Toggle off track and outline border, at 3:1 or better against the page.
 
 ### Status
-- **Alarm Red** (oklch(0.53 0.21 27)): destructive actions. **Go Green** (oklch(0.6 0.17 150)): success. **Caution Amber** (oklch(0.8 0.16 80)): warning.
+- **Alarm Red** (oklch(0.52 0.21 27); dark oklch(0.68 0.2 25)): destructive actions. **Go Green** (oklch(0.6 0.17 150)): success. **Caution Amber** (oklch(0.8 0.16 80)): warning.
 
 ### Named Rules
 **The Token Only Rule.** Components never hard-code a colour; they use a theme token.
@@ -125,10 +125,10 @@ A single `--radius` of 0.5rem drives the scale: sm 4px, md 6px, lg 8px, xl 12px.
 Compact and solid. Seven variants: primary, secondary, tertiary, destructive (filled), outline, ghost, link. Secondary carries a 1px border (secondary-foreground at 50%) so it reads on the page. Hover shifts the fill to 90% (secondary 80%) opacity, or to the accent tone for outline and ghost. Pressed goes one step deeper (primary, tertiary, destructive 80%; secondary 70%; outline and ghost a 15% accent-foreground wash), with no scale. `loading` swaps the label for an inline spinner at the same width, disables the button and sets `aria-busy`; it cannot combine with `asChild`. Focus shows a 2px ring in the ring colour. Disabled drops to 60% opacity with a not-allowed cursor. Sizes: sm, md, lg, icon. Defaults to `type="button"`.
 
 ### Toggle
-A Radix Switch (`role="switch"`) pill, fixed at 48×28px; `className` cannot resize it, and thumb offsets come from CSS variables (`--toggle-inset`, `--toggle-travel`, `--toggle-squeeze`). It submits `name`/`value` in native forms. The checked track takes the chosen colour (primary, secondary, tertiary, destructive). The thumb stretches while pressed and flips with a 350ms leading edge and 200ms trailing edge, using an ease-out curve. Focus shows a 2px ring with a background offset.
+A Radix Switch (`role="switch"`) pill, fixed at 48×28px; `className` cannot resize it, and thumb offsets come from CSS variables (`--toggle-inset`, `--toggle-travel`, `--toggle-squeeze`). It submits `name`/`value` in native forms. The checked track takes the chosen colour (primary, secondary, tertiary, destructive); `secondary` uses `muted-foreground` so the on track stays visible against the page. Disabled drops to 60% opacity, matching Button. The thumb stretches while pressed and flips with a 350ms leading edge and 200ms trailing edge, using an ease-out curve. Focus shows a 2px ring with a background offset.
 
 ### HoldToDelete (signature)
-A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm, md, lg). A fill slides across while held, an optional tremor adds a 0.5px shake, and completion plays a pop (scale 0.97 to 1.06 to 1) with a ring pulse. A visually hidden `hint` (default "Hold to confirm") is linked with `aria-describedby`. While held, by pointer or keyboard, the label swaps to `holdingLabel` (default "Release to cancel"), stacked with the resting label in one grid cell so width never changes, and mirrored in the inverted fill layer. It is visual only (`aria-hidden`), so the accessible name and hint stay stable.
+A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm, md, lg). A fill slides across while held, an optional tremor adds a 0.5px shake, and completion plays a pop (scale 0.97 to 1.06 to 1) with a ring pulse. A visually hidden `hint` (default "Hold to confirm") is linked with `aria-describedby`. While held, by pointer or keyboard, the label swaps to `holdingLabel` (default "Release to cancel"), stacked with the resting label in one grid cell so width never changes, and mirrored in the inverted fill layer. It is visual only (`aria-hidden`), so the accessible name and hint stay stable. The hint renders as a sibling `sr-only` span after the button, so it adds a node next to the button in layout wrappers.
 
 ## Accessibility
 Targets WCAG 2.1 AA, enforced by computed-contrast tests in `src/contrast.test.tsx` for light and dark: 4.5:1 for text (rest, hover and pressed, resting and filled HoldToDelete), 3:1 for control boundaries and Toggle tracks and thumb. Disabled controls are WCAG-exempt but must keep at least 2:1; the loading spinner must keep 3:1 against its fill. Pressed fills darken the page-blended colour, so primary, tertiary and destructive tokens sit far enough from their foregrounds to hold 4.5:1 at 80%; dark foregrounds on those fills are pure black. Dark destructive uses dark text, like the other dark fills.

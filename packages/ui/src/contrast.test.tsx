@@ -156,6 +156,23 @@ describe.each(themes)("button contrast in %s mode", (_mode, theme) => {
   });
 });
 
+describe.each(themes)("theme contrast in %s mode", (_mode, theme) => {
+  const page = parse(theme.background).rgb;
+
+  it("has a focus ring that stands apart from the page", () => {
+    expect(ratio(colour(theme, "ring", undefined, page), page)).toBeGreaterThanOrEqual(control);
+  });
+
+  it("has muted text that is legible on the page", () => {
+    expect(ratio(colour(theme, "muted-foreground", undefined, page), page)).toBeGreaterThanOrEqual(text);
+  });
+
+  it("has muted text that is legible on the muted fill", () => {
+    const muted = colour(theme, "muted", undefined, page);
+    expect(ratio(colour(theme, "muted-foreground", undefined, muted), muted)).toBeGreaterThanOrEqual(text);
+  });
+});
+
 describe.each(themes)("HoldToDelete contrast in %s mode", (_mode, theme) => {
   const page = parse(theme.background).rgb;
 
@@ -165,6 +182,16 @@ describe.each(themes)("HoldToDelete contrast in %s mode", (_mode, theme) => {
     const bg = paint(theme, cls, "bg-", page)!;
     const fg = paint(theme, cls, "text-", bg)!;
     expect(ratio(fg, bg)).toBeGreaterThanOrEqual(text);
+  });
+
+  it("keeps resting text legible when disabled", () => {
+    render(<HoldToDelete onComplete={() => {}} disabled>Delete</HoldToDelete>);
+    const cls = screen.getByRole("button").className;
+    const bg = paint(theme, cls, "bg-", page)!;
+    const fg = paint(theme, cls, "text-", bg)!;
+    const opacity = Number(/disabled:opacity-(\d+)/.exec(cls)![1]) / 100;
+    const faded = (c: Rgb) => blend(c, opacity, page);
+    expect(ratio(faded(fg), faded(bg))).toBeGreaterThanOrEqual(disabled);
   });
 
   it("has legible text once filled", () => {
