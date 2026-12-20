@@ -169,10 +169,10 @@ export {
   type ListProps,
 } from "./list";
 export {
-  BulkActionBar,
+  BulkHeader,
   SelectAllCheckbox,
   useBulkSelection,
-  type BulkActionBarProps,
+  type BulkHeaderProps,
   type BulkSelection,
   type SelectAllCheckboxProps,
 } from "./bulk-select";
