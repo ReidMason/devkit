@@ -12,6 +12,17 @@ describe("Button", () => {
     expect(screen.getByRole("button", { name: "Save" })).toBeInTheDocument();
   });
 
+  it("does not submit a surrounding form by default", async () => {
+    const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <Button>Save</Button>
+      </form>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   it("passes native props through", async () => {
     const onClick = vi.fn();
     render(<Button onClick={onClick} type="submit">Save</Button>);

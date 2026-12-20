@@ -36,5 +36,6 @@ export type ButtonProps = ComponentProps<"button"> &
 
 export function Button({ variant, size, className, asChild = false, ...props }: ButtonProps) {
   const Comp = asChild ? Slot : "button";
-  return <Comp className={cn(buttonVariants({ variant, size }), className)} {...props} />;
+  const defaultType = asChild ? undefined : "button";
+  return <Comp type={defaultType} className={cn(buttonVariants({ variant, size }), className)} {...props} />;
 }
