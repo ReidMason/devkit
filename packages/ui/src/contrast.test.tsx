@@ -99,6 +99,34 @@ describe.each(themes)("button contrast in %s mode", (_mode, theme) => {
       expect(ratio(fg, bg)).toBeGreaterThanOrEqual(text);
     });
 
+    it("has legible text when pressed", () => {
+      const cls = className();
+      const rest = paint(theme, cls, "bg-", page) ?? page;
+      const bg = paint(theme, cls, "active:bg-", page) ?? rest;
+      const fg =
+        paint(theme, cls, "active:text-", bg) ??
+        paint(theme, cls, "hover:text-", bg) ??
+        paint(theme, cls, "text-", bg) ??
+        colour(theme, "foreground", undefined, bg);
+      expect(ratio(fg, bg)).toBeGreaterThanOrEqual(text);
+    });
+
+    it("shifts the fill when pressed", () => {
+      if (variant === "link") return;
+      const cls = className();
+      expect(cls).toMatch(/(?:^|\s)active:bg-/);
+    });
+
+    it("keeps the loading spinner distinguishable from the fill", () => {
+      render(<Button variant={variant} loading>Go</Button>);
+      const cls = screen.getByRole("button").className;
+      const bg = paint(theme, cls, "bg-", page) ?? page;
+      const fg = paint(theme, cls, "text-", bg) ?? colour(theme, "foreground", undefined, bg);
+      const opacity = Number(/disabled:opacity-(\d+)/.exec(cls)![1]) / 100;
+      const faded = (c: Rgb) => blend(c, opacity, page);
+      expect(ratio(faded(fg), faded(bg))).toBeGreaterThanOrEqual(control);
+    });
+
     it("keeps disabled text legible", () => {
       const cls = className();
       const bg = paint(theme, cls, "bg-", page) ?? page;
