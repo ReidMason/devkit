@@ -31,6 +31,7 @@ export {
 } from "./dialog";
 export { Field, type FieldProps } from "./field";
 export { HoldToDelete, type HoldToDeleteProps } from "./hold-to-delete";
+export { Slider, type SliderProps } from "./slider";
 export {
   Select,
   SelectContent,
