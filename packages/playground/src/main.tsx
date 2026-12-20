@@ -26,12 +26,12 @@ function Matrix() {
   );
 }
 
-function HoldDemo() {
+function HoldDemo({ tremor, label }: { tremor?: boolean; label: string }) {
   const [deleted, setDeleted] = useState(0);
   return (
     <div className="flex items-center gap-4">
-      <HoldToDelete key={deleted} onComplete={() => setTimeout(() => setDeleted(deleted + 1), 400)}>
-        Hold to delete
+      <HoldToDelete key={deleted} tremor={tremor} onComplete={() => setTimeout(() => setDeleted(deleted + 1), 400)}>
+        {label}
       </HoldToDelete>
       <span className="text-sm text-muted-foreground">deleted {deleted} times</span>
     </div>
@@ -62,7 +62,10 @@ function App() {
           <Matrix />
         </Section>
         <Section title="Hold to delete">
-          <HoldDemo />
+          <div className="grid gap-4">
+            <HoldDemo label="Hold to delete" />
+            <HoldDemo tremor label="Hold to delete (tremor)" />
+          </div>
         </Section>
         <Section title="Custom theme (tokens overridden in app CSS)" className="custom-theme">
           <Matrix />
