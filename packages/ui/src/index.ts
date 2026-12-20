@@ -18,6 +18,7 @@ export {
   CardDescription,
   CardFooter,
   CardHeader,
+  CardRow,
   CardTitle,
   cardVariants,
   type CardFooterProps,
@@ -79,8 +80,10 @@ export {
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from "./segmented-control";
 export { Tabs, TabsContent, type TabsContentProps, TabsList, type TabsListProps, type TabsProps, TabsTrigger, type TabsTriggerProps } from "./tabs";
 export { Input, type InputProps } from "./input";
+export { SearchInput, type SearchInputProps } from "./search-input";
 export { Textarea, type TextareaProps } from "./textarea";
 export { StatusDot, type StatusDotProps } from "./status-dot";
+export { Chip, ChipGroup, type ChipGroupProps, type ChipProps } from "./chip";
 export { Toggle, type ToggleProps } from "./toggle";
 export { Toaster, toast, type ToasterProps } from "./toast";
 export type { ToastAction, ToastOptions, ToastVariant } from "./toast-store";
@@ -148,3 +151,28 @@ export {
   type HeadingProps,
   type TextProps,
 } from "./typography";
+export {
+  NavItem,
+  Sidebar,
+  SidebarBrand,
+  SidebarFooter,
+  SidebarNav,
+  type NavItemProps,
+} from "./sidebar";
+export {
+  List,
+  ListItem,
+  ListItemBody,
+  ListItemLeading,
+  ListItemTrailing,
+  type ListItemProps,
+  type ListProps,
+} from "./list";
+export {
+  BulkHeader,
+  SelectAllCheckbox,
+  useBulkSelection,
+  type BulkHeaderProps,
+  type BulkSelection,
+  type SelectAllCheckboxProps,
+} from "./bulk-select";

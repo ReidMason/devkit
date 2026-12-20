@@ -77,6 +77,16 @@ describe("RadioGroup", () => {
     expect(screen.getByRole("radio", { name: "Light" })).toBeChecked();
   });
 
+  it("marks selection on the whole card without a side stripe", () => {
+    setup(<Fixture variant="card" />);
+    const cls = (screen.getByText("Light").closest("label") as HTMLElement).className;
+    expect(cls).not.toMatch(/inset_[\d.]+rem_0/);
+    expect(cls).toContain("has-[[data-state=checked]]:ring-1");
+    expect(cls).toContain("has-[[data-state=checked]]:ring-primary");
+    expect(cls).toContain("has-[[aria-invalid=true]]:has-[[data-state=checked]]:ring-destructive");
+    expect(cls).toContain("has-[:focus-visible]:ring-2");
+  });
+
   it("ignores clicks on disabled items", async () => {
     const user = setup(<Fixture disabledValue="dark" />);
     await user.click(screen.getByText("Dark"));

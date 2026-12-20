@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Alert } from "./alert";
 import { Button } from "./button";
+import { cardVariants } from "./card";
+import { RadioGroup, RadioItem } from "./radio-group";
 import { HoldToDelete } from "./hold-to-delete";
 import { Toggle } from "./toggle";
 
@@ -68,7 +70,7 @@ function colour(theme: Theme, token: string, opacity: string | undefined, under:
 }
 
 function paint(theme: Theme, className: string, prefix: string, under: Rgb): Rgb | undefined {
-  const m = new RegExp(`(?:^|\\s)${prefix}(?!sm\\b|base\\b|\\[)([\\w-]+)(?:/(\\d+))?(?=\\s|$)`).exec(className);
+  const m = new RegExp(`(?:^|\\s)${prefix}(?!sm\\b|base\\b|[xy]\\b|\\[)([\\w-]+)(?:/(\\d+))?(?=\\s|$)`).exec(className);
   return m ? colour(theme, m[1], m[2], under) : undefined;
 }
 
@@ -242,5 +244,49 @@ describe.each(themes)("alert contrast in %s mode", (_mode, theme) => {
     it("keeps the icon distinguishable from the tint", () => {
       expect(ratio(blend(tone, 0.55, fg), tint)).toBeGreaterThanOrEqual(control);
     });
+  });
+});
+
+describe.each(themes)("danger card contrast in %s mode", (_mode, theme) => {
+  const page = parse(theme.background).rgb;
+  const cls = cardVariants({ variant: "danger" });
+
+  it("has a border that stands apart from the page", () => {
+    expect(ratio(paint(theme, cls, "border-", page)!, page)).toBeGreaterThanOrEqual(control);
+  });
+
+  it("has row dividers that stay visible on the page", () => {
+    expect(ratio(paint(theme, cls, "divide-", page)!, page)).toBeGreaterThanOrEqual(1.5);
+  });
+});
+
+describe.each(themes)("radio card contrast in %s mode", (_mode, theme) => {
+  const page = parse(theme.background).rgb;
+  const checked = "has-\\[\\[data-state=checked\\]\\]:";
+  const invalid = "has-\\[\\[aria-invalid=true\\]\\]:";
+
+  function cardClass() {
+    const { unmount } = render(
+      <RadioGroup aria-label="Theme">
+        <RadioItem variant="card" value="a" label="A" />
+      </RadioGroup>,
+    );
+    const cls = (screen.getByText("A").closest("label") as HTMLElement).className;
+    unmount();
+    return cls;
+  }
+
+  it("has a selected border that stands apart from the page", () => {
+    expect(ratio(paint(theme, cardClass(), `${checked}border-`, page)!, page)).toBeGreaterThanOrEqual(control);
+  });
+
+  it("has an invalid border that stands apart from the page", () => {
+    expect(ratio(paint(theme, cardClass(), `${invalid}border-`, page)!, page)).toBeGreaterThanOrEqual(control);
+  });
+
+  it("keeps label and description readable on the selected tint", () => {
+    const tint = paint(theme, cardClass(), `${checked}bg-`, page)!;
+    expect(ratio(parse(theme.foreground).rgb, tint)).toBeGreaterThanOrEqual(text);
+    expect(ratio(parse(theme["muted-foreground"]).rgb, tint)).toBeGreaterThanOrEqual(text);
   });
 });

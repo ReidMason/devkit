@@ -68,6 +68,15 @@ function CardRows() {
   );
 }
 
+function CardInvalid() {
+  return (
+    <RadioGroup aria-label="Plan" defaultValue="team">
+      <RadioItem variant="card" value="solo" label="Solo" description="One seat." aria-invalid />
+      <RadioItem variant="card" value="team" label="Team" description="Plan needs an admin approval." aria-invalid />
+    </RadioGroup>
+  );
+}
+
 function FormDemo() {
   const [submitted, setSubmitted] = useState("");
   return (
@@ -98,6 +107,7 @@ export default function CheckboxRadioDemo() {
       <Themed title="Checkbox: select all"><SelectAll /></Themed>
       <Themed title="RadioGroup: states"><RadioStates /></Themed>
       <Themed title="RadioGroup: card rows"><CardRows /></Themed>
+      <Themed title="RadioGroup: card rows, invalid"><CardInvalid /></Themed>
       <Themed title="Native form"><FormDemo /></Themed>
     </>
   );
