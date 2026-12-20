@@ -3,7 +3,7 @@ import { cn } from "./cn";
 
 const trackColor = {
   primary: "data-[state=checked]:bg-primary",
-  secondary: "data-[state=checked]:bg-secondary",
+  secondary: "data-[state=checked]:bg-secondary-foreground",
   tertiary: "data-[state=checked]:bg-tertiary",
   destructive: "data-[state=checked]:bg-destructive",
 } as const;

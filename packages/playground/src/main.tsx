@@ -43,6 +43,8 @@ function ToggleDemo() {
   return (
     <div className="flex flex-wrap items-center gap-6">
       <Toggle aria-label="Primary" checked={on} onCheckedChange={setOn} />
+      <Toggle aria-label="Secondary on" color="secondary" defaultChecked />
+      <Toggle aria-label="Secondary off" color="secondary" />
       <Toggle aria-label="Tertiary" color="tertiary" defaultChecked />
       <Toggle aria-label="Destructive" color="destructive" />
       <Toggle aria-label="Disabled" disabled defaultChecked />
