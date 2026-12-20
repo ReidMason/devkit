@@ -34,6 +34,18 @@ export {
   DialogTrigger,
   type DialogContentProps,
 } from "./dialog";
+export {
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  type SheetContentProps,
+} from "./sheet";
 export { Slider, type SliderProps } from "./slider";
 export {
   Select,
