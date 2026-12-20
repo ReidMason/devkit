@@ -49,7 +49,7 @@ export function Toggle({
       <span
         aria-hidden
         className={cn(
-          "pointer-events-none absolute inset-y-0.5 rounded-full bg-background shadow-[0_1px_3px_color-mix(in_oklab,var(--foreground)_40%,transparent)]",
+          "pointer-events-none absolute inset-y-0.5 rounded-full bg-thumb shadow-[0_1px_3px_color-mix(in_oklab,var(--foreground)_40%,transparent)]",
           // the leading edge moves faster than the trailing one, which stretches the thumb mid-flip without leaving the track
           "motion-safe:[transition-property:left,right] motion-safe:ease-[cubic-bezier(0.25,1,0.5,1)]",
           checked

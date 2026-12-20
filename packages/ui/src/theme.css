@@ -21,6 +21,7 @@
   --border: oklch(0.9 0 0);
   --input: oklch(0.9 0 0);
   --ring: oklch(0.55 0.2 265);
+  --thumb: oklch(1 0 0);
 }
 
 .dark {
@@ -45,6 +46,7 @@
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 16%);
   --ring: oklch(0.65 0.18 265);
+  --thumb: oklch(0.985 0 0);
 }
 
 @theme inline {
@@ -73,6 +75,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-thumb: var(--thumb);
 }
 
 @keyframes hold-tremor {
