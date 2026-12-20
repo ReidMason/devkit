@@ -40,13 +40,14 @@ export function useBulkSelection<Id extends string | number = string>(ids: reado
 }
 
 export type SelectAllCheckboxProps = Omit<CheckboxProps, "checked" | "onCheckedChange" | "defaultChecked"> & {
-  selection: Pick<BulkSelection<never>, "allSelected" | "someSelected" | "toggleAll" | "total">;
+  selection: Pick<BulkSelection, "allSelected" | "someSelected" | "toggleAll" | "total">;
 };
 
-export function SelectAllCheckbox({ selection, disabled, ...props }: SelectAllCheckboxProps) {
+export function SelectAllCheckbox({ selection, disabled, "aria-label": ariaLabel = "Select all", ...props }: SelectAllCheckboxProps) {
   return (
     <Checkbox
       {...props}
+      aria-label={ariaLabel}
       disabled={disabled ?? selection.total === 0}
       checked={selection.someSelected ? "indeterminate" : selection.allSelected}
       onCheckedChange={selection.toggleAll}
@@ -60,10 +61,12 @@ export type BulkActionBarProps = Omit<ComponentProps<"div">, "children"> & {
   children?: ReactNode;
 };
 
-export function BulkActionBar({ count, onClear, className, children, ...props }: BulkActionBarProps) {
+export function BulkActionBar({ count, onClear, className, children, "aria-label": ariaLabel = "Bulk actions", ...props }: BulkActionBarProps) {
   if (count === 0) return null;
   return (
     <div
+      role="region"
+      aria-label={ariaLabel}
       data-slot="bulk-action-bar"
       className={cn("flex items-center gap-3 rounded-lg border border-border bg-muted px-4 py-2 text-sm text-foreground", className)}
       {...props}

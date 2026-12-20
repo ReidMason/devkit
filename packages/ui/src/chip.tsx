@@ -52,9 +52,7 @@ export function Chip({
         onPressedChange?.(!isPressed);
       }}
       className={cn(chipClass, focusRing, className)}
-    >
-      {props.children}
-    </button>
+    />
   );
 }
 
@@ -77,31 +75,39 @@ export type ChipGroupProps = ChipGroupBase &
   );
 
 export function ChipGroup(props: ChipGroupProps) {
-  const { type, value, defaultValue, onValueChange, disabled = false, className, onKeyDown, ...rest } = props;
+  const { type, value, defaultValue, disabled = false, className, onKeyDown, ...rest } = props;
   const [uncontrolled, setUncontrolled] = useState<readonly string[]>(toList(defaultValue));
   const selected = value !== undefined ? toList(value) : uncontrolled;
 
-  function toggle(chip: string) {
-    const on = selected.includes(chip);
-    let next: string[];
-    if (type === "single") next = on ? [] : [chip];
-    else next = on ? selected.filter((v) => v !== chip) : [...selected, chip];
+  function commit(next: string[]) {
     if (value === undefined) setUncontrolled(next);
-    if (type === "single") (onValueChange as ((v: string | undefined) => void) | undefined)?.(next[0]);
-    else (onValueChange as ((v: string[]) => void) | undefined)?.(next);
+    return next;
   }
 
-  function move(event: KeyboardEvent<HTMLDivElement>) {
+  function toggleSingle(chip: string) {
+    const next = commit(selected.includes(chip) ? [] : [chip]);
+    if (props.type === "single") props.onValueChange?.(next[0]);
+  }
+
+  function toggleMultiple(chip: string) {
+    const next = commit(selected.includes(chip) ? selected.filter((v) => v !== chip) : [...selected, chip]);
+    if (props.type === "multiple") props.onValueChange?.(next);
+  }
+
+  const toggle = type === "single" ? toggleSingle : toggleMultiple;
+
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     onKeyDown?.(event);
     if (event.defaultPrevented) return;
     const chips = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"));
     const index = chips.indexOf(document.activeElement as HTMLButtonElement);
     if (index === -1) return;
+    const step = (delta: number) => (index + delta + chips.length) % chips.length;
     const targets: Record<string, number> = {
-      ArrowRight: (index + 1) % chips.length,
-      ArrowDown: (index + 1) % chips.length,
-      ArrowLeft: (index - 1 + chips.length) % chips.length,
-      ArrowUp: (index - 1 + chips.length) % chips.length,
+      ArrowRight: step(1),
+      ArrowDown: step(1),
+      ArrowLeft: step(-1),
+      ArrowUp: step(-1),
       Home: 0,
       End: chips.length - 1,
     };
@@ -113,7 +119,7 @@ export function ChipGroup(props: ChipGroupProps) {
 
   return (
     <ChipGroupContext value={{ isPressed: (v) => selected.includes(v), toggle, disabled }}>
-      <div {...rest} role="group" onKeyDown={move} className={cn("flex flex-wrap gap-2", className)} />
+      <div {...rest} role="group" onKeyDown={handleKeyDown} className={cn("flex flex-wrap gap-2", className)} />
     </ChipGroupContext>
   );
 }

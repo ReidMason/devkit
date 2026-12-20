@@ -114,9 +114,9 @@ function Selectable() {
 
 function DangerZone() {
   const actions = [
-    { title: "Reset sync state", note: "Forget all matches and start over." },
-    { title: "Purge cache", note: "Remove cached metadata." },
-    { title: "Delete server", note: "Remove this server and its history." },
+    { title: "Reset sync state", label: "Reset", note: "Forget all matches and start over." },
+    { title: "Purge cache", label: "Purge", note: "Remove cached metadata." },
+    { title: "Delete server", label: "Delete", note: "Remove this server and its history." },
   ];
   return (
     <Card variant="danger">
@@ -126,7 +126,7 @@ function DangerZone() {
             <span className="font-semibold">{a.title}</span>
             <span className="text-muted-foreground">{a.note}</span>
           </div>
-          <Button size="sm" variant="destructive">{a.title.split(" ")[0]}</Button>
+          <Button size="sm" variant="destructive">{a.label}</Button>
         </CardRow>
       ))}
     </Card>

@@ -3,6 +3,8 @@ import { useState } from "react";
 import { Themed } from "../themed";
 export const title = "Chip";
 
+// ChipGroup renders role="group", so always pass an aria-label (or aria-labelledby) to name it.
+
 function SingleChip() {
   const [pressed, setPressed] = useState(false);
   return (

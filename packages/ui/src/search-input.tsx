@@ -6,27 +6,34 @@ export type SearchInputProps = Omit<InputProps, "leading" | "trailing" | "type">
   clearLabel?: string;
 };
 
-function SearchIcon(props: ComponentProps<"svg">) {
+function Icon(props: ComponentProps<"svg">) {
+  return <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true" {...props} />;
+}
+
+function SearchIcon() {
   return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true" {...props}>
+    <Icon>
       <circle cx="7" cy="7" r="4.5" />
       <path d="m10.5 10.5 3 3" />
-    </svg>
+    </Icon>
   );
 }
 
-function ClearIcon(props: ComponentProps<"svg">) {
+function ClearIcon() {
   return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true" {...props}>
+    <Icon>
       <path d="m4 4 8 8M12 4l-8 8" />
-    </svg>
+    </Icon>
   );
 }
+
+// React ignores assigning .value directly; the prototype setter bypasses its tracker so the input event fires onChange.
+const hideNativeClear = "[&_input::-webkit-search-cancel-button]:appearance-none";
 
 const valueSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
 
 /** Search variant of Input with a leading icon, a clear button, and Escape to clear. */
-export function SearchInput({ clearLabel = "Clear search", value, defaultValue, onChange, onKeyDown, ref, ...props }: SearchInputProps) {
+export function SearchInput({ clearLabel = "Clear search", className, value, defaultValue, onChange, onKeyDown, ref, ...props }: SearchInputProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [inner, setInner] = useState(String(defaultValue ?? ""));
   const current = value === undefined ? inner : String(value);
@@ -51,6 +58,7 @@ export function SearchInput({ clearLabel = "Clear search", value, defaultValue, 
       {...props}
       ref={setRef}
       type="search"
+      className={cn(hideNativeClear, className)}
       value={value}
       defaultValue={value === undefined ? defaultValue : undefined}
       leading={<SearchIcon />}
@@ -60,7 +68,7 @@ export function SearchInput({ clearLabel = "Clear search", value, defaultValue, 
             type="button"
             aria-label={clearLabel}
             onClick={clear}
-            className={cn("-mr-1 flex size-6 items-center justify-center rounded-sm hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring")}
+            className="-mr-1 flex size-6 items-center justify-center rounded-sm hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <ClearIcon />
           </button>

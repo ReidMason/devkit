@@ -69,7 +69,7 @@ function colour(theme: Theme, token: string, opacity: string | undefined, under:
 }
 
 function paint(theme: Theme, className: string, prefix: string, under: Rgb): Rgb | undefined {
-  const m = new RegExp(`(?:^|\\s)${prefix}(?!sm\\b|base\\b|\\[)([\\w-]+)(?:/(\\d+))?(?=\\s|$)`).exec(className);
+  const m = new RegExp(`(?:^|\\s)${prefix}(?!sm\\b|base\\b|[xy]\\b|\\[)([\\w-]+)(?:/(\\d+))?(?=\\s|$)`).exec(className);
   return m ? colour(theme, m[1], m[2], under) : undefined;
 }
 
@@ -255,6 +255,6 @@ describe.each(themes)("danger card contrast in %s mode", (_mode, theme) => {
   });
 
   it("has row dividers that stay visible on the page", () => {
-    expect(ratio(paint(theme, cls.replace("divide-y", ""), "divide-", page)!, page)).toBeGreaterThanOrEqual(1.5);
+    expect(ratio(paint(theme, cls, "divide-", page)!, page)).toBeGreaterThanOrEqual(1.5);
   });
 });

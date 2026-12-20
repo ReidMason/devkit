@@ -144,3 +144,27 @@ describe("useBulkSelection", () => {
     expect(screen.getByRole("status")).toHaveTextContent("0");
   });
 });
+
+describe("bulk select accessible names", () => {
+  function Defaults({ label }: { label?: string }) {
+    const sel = useBulkSelection(ids);
+    return (
+      <>
+        <SelectAllCheckbox selection={sel} aria-label={label} />
+        <BulkActionBar count={1} aria-label={label} />
+      </>
+    );
+  }
+
+  it("names the select-all checkbox and action bar by default", () => {
+    render(<Defaults />);
+    expect(screen.getByRole("checkbox", { name: "Select all" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Bulk actions" })).toBeInTheDocument();
+  });
+
+  it("lets callers override both names", () => {
+    render(<Defaults label="Custom" />);
+    expect(screen.getByRole("checkbox", { name: "Custom" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Custom" })).toBeInTheDocument();
+  });
+});

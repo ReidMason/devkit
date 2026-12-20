@@ -114,7 +114,7 @@ export function CardRow({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="card-row"
-      className={cn("flex items-center justify-between gap-3 px-(--card-pad) py-(--card-pad) text-sm", className)}
+      className={cn("flex items-center justify-between gap-3 p-(--card-pad) text-sm", className)}
       {...props}
     />
   );
