@@ -161,6 +161,8 @@
 @keyframes progress-indeterminate {
   from { translate: -100% 0; }
   to { translate: 250% 0; }
+}
+
 @keyframes sheet-in {
   from { translate: var(--sheet-from-x, 0) var(--sheet-from-y, 0); }
   to { translate: 0 0; }
