@@ -1,4 +1,4 @@
-import { Button } from "@reidmason/ui";
+import { Button, HoldToDelete } from "@reidmason/ui";
 import { StrictMode, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
@@ -26,6 +26,18 @@ function Matrix() {
   );
 }
 
+function HoldDemo() {
+  const [deleted, setDeleted] = useState(0);
+  return (
+    <div className="flex items-center gap-4">
+      <HoldToDelete key={deleted} onComplete={() => setTimeout(() => setDeleted(deleted + 1), 1200)}>
+        Hold to delete
+      </HoldToDelete>
+      <span className="text-sm text-muted-foreground">deleted {deleted} times</span>
+    </div>
+  );
+}
+
 function Section({ title, className, children }: { title: string; className?: string; children: ReactNode }) {
   return (
     <section className={`rounded-lg border border-border bg-background p-6 text-foreground ${className ?? ""}`}>
@@ -48,6 +60,9 @@ function App() {
         </header>
         <Section title="Default theme">
           <Matrix />
+        </Section>
+        <Section title="Hold to delete">
+          <HoldDemo />
         </Section>
         <Section title="Custom theme (tokens overridden in app CSS)" className="custom-theme">
           <Matrix />

@@ -28,6 +28,10 @@ _Avoid_: Component library, design system, registry
 A named semantic colour role (primary, secondary, tertiary, destructive) that components style against and apps may override to build their own theme. Token names are public; token values are not.
 _Avoid_: Palette, theme variable, brand colour
 
+**Hold to delete**:
+A destructive control that completes its action only after being held down for a set duration.
+_Avoid_: Press-and-hold button, confirm button
+
 **Release**:
 A devkit tag. One Release versions the pipelines, `check`, the configs and the Standards together.
 _Avoid_: Version, bump

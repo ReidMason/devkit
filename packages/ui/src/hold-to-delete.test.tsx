@@ -1,0 +1,90 @@
+import { act, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { HoldToDelete } from "./index";
+
+function setup(props: Partial<React.ComponentProps<typeof HoldToDelete>> = {}) {
+  const onComplete = vi.fn();
+  const user = userEvent.setup({ delay: null });
+  render(
+    <HoldToDelete onComplete={onComplete} {...props}>
+      Delete
+    </HoldToDelete>,
+  );
+  return { onComplete, user, button: screen.getByRole("button", { name: "Delete" }) };
+}
+
+describe("HoldToDelete", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    // lets Testing Library's async wrapper detect fake timers under vitest
+    vi.stubGlobal("jest", { advanceTimersByTime: vi.advanceTimersByTime });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it("completes once the pointer is held for the full duration", async () => {
+    const { onComplete, user, button } = setup({ holdDuration: 1000 });
+    await user.pointer({ keys: "[MouseLeft>]", target: button });
+    act(() => vi.advanceTimersByTime(999));
+    expect(onComplete).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(1));
+    expect(onComplete).toHaveBeenCalledOnce();
+  });
+
+  it("does not complete when released before the duration", async () => {
+    const { onComplete, user, button } = setup({ holdDuration: 1000 });
+    await user.pointer({ keys: "[MouseLeft>]", target: button });
+    act(() => vi.advanceTimersByTime(500));
+    await user.pointer({ keys: "[/MouseLeft]" });
+    act(() => vi.advanceTimersByTime(5000));
+    expect(onComplete).not.toHaveBeenCalled();
+  });
+
+  it.each(["Space", "Enter"])("completes when %s is held for the full duration", async (key) => {
+    const { onComplete, user, button } = setup({ holdDuration: 1000 });
+    button.focus();
+    await user.keyboard(`[${key}>]`);
+    act(() => vi.advanceTimersByTime(1000));
+    expect(onComplete).toHaveBeenCalledOnce();
+  });
+
+  it("does not complete when the key is released early", async () => {
+    const { onComplete, user, button } = setup({ holdDuration: 1000 });
+    button.focus();
+    await user.keyboard("{Enter>}");
+    act(() => vi.advanceTimersByTime(500));
+    await user.keyboard("{/Enter}");
+    act(() => vi.advanceTimersByTime(5000));
+    expect(onComplete).not.toHaveBeenCalled();
+  });
+
+  it("does not complete when focus is lost mid-hold", async () => {
+    const { onComplete, user, button } = setup({ holdDuration: 1000 });
+    button.focus();
+    await user.keyboard("{Enter>}");
+    act(() => vi.advanceTimersByTime(500));
+    act(() => button.blur());
+    act(() => vi.advanceTimersByTime(5000));
+    expect(onComplete).not.toHaveBeenCalled();
+  });
+
+  it("is disabled after completing and cannot complete again", async () => {
+    const { onComplete, user, button } = setup({ holdDuration: 1000 });
+    await user.pointer({ keys: "[MouseLeft>]", target: button });
+    act(() => vi.advanceTimersByTime(1000));
+    await user.pointer({ keys: "[/MouseLeft]" });
+    expect(button).toBeDisabled();
+    await user.pointer({ keys: "[MouseLeft>]", target: button });
+    act(() => vi.advanceTimersByTime(5000));
+    expect(onComplete).toHaveBeenCalledOnce();
+  });
+
+  it("does not start when disabled", async () => {
+    const { onComplete, user, button } = setup({ holdDuration: 1000, disabled: true });
+    await user.pointer({ keys: "[MouseLeft>]", target: button });
+    act(() => vi.advanceTimersByTime(5000));
+    expect(onComplete).not.toHaveBeenCalled();
+  });
+});
