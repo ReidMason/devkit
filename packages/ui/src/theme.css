@@ -144,3 +144,31 @@
   from { opacity: 1; translate: 0 0; }
   to { opacity: 0; translate: 0 1rem; }
 }
+
+@keyframes skeleton-shimmer {
+  from { translate: -100% 0; }
+  to { translate: 100% 0; }
+}
+
+@keyframes progress-indeterminate {
+  from { translate: -100% 0; }
+  to { translate: 250% 0; }
+@keyframes sheet-in {
+  from { translate: var(--sheet-from-x, 0) var(--sheet-from-y, 0); }
+  to { translate: 0 0; }
+}
+
+@keyframes sheet-out {
+  from { translate: 0 0; }
+  to { translate: var(--sheet-from-x, 0) var(--sheet-from-y, 0); }
+}
+
+@keyframes scrim-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scrim-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

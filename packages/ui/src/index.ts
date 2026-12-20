@@ -18,6 +18,7 @@ export {
 export { Checkbox, type CheckboxProps } from "./checkbox";
 export { Field, type FieldProps } from "./field";
 export { HoldToDelete, type HoldToDeleteProps } from "./hold-to-delete";
+export { Progress, type ProgressProps } from "./progress";
 export { RadioGroup, type RadioGroupProps, RadioItem, type RadioItemProps } from "./radio-group";
 export { ConfirmDialog, type ConfirmDialogProps } from "./confirm-dialog";
 export {
@@ -33,6 +34,18 @@ export {
   DialogTrigger,
   type DialogContentProps,
 } from "./dialog";
+export {
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  type SheetContentProps,
+} from "./sheet";
 export { Slider, type SliderProps } from "./slider";
 export {
   Select,
@@ -60,3 +73,5 @@ export {
   type PopoverContentProps,
 } from "./popover";
 export { Tooltip, TooltipProvider, type TooltipProps } from "./tooltip";
+export { Skeleton, SkeletonAvatar, type SkeletonAvatarProps, SkeletonText, type SkeletonTextProps } from "./skeleton";
+export { Spinner, type SpinnerProps } from "./spinner";
