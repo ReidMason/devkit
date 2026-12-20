@@ -156,3 +156,12 @@ export {
   SidebarNav,
   type NavItemProps,
 } from "./sidebar";
+export {
+  List,
+  ListItem,
+  ListItemBody,
+  ListItemLeading,
+  ListItemTrailing,
+  type ListItemProps,
+  type ListProps,
+} from "./list";
