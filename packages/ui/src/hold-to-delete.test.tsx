@@ -70,12 +70,21 @@ describe("HoldToDelete", () => {
     expect(onComplete).not.toHaveBeenCalled();
   });
 
-  it("is disabled after completing and cannot complete again", async () => {
+  it("keeps keyboard focus after completing", async () => {
+    const { user, button } = setup({ holdDuration: 1000 });
+    button.focus();
+    await user.keyboard("[Enter>]");
+    act(() => vi.advanceTimersByTime(1000));
+    await user.keyboard("[/Enter]");
+    expect(button).toHaveFocus();
+    expect(button).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("cannot complete again after completing", async () => {
     const { onComplete, user, button } = setup({ holdDuration: 1000 });
     await user.pointer({ keys: "[MouseLeft>]", target: button });
     act(() => vi.advanceTimersByTime(1000));
     await user.pointer({ keys: "[/MouseLeft]" });
-    expect(button).toBeDisabled();
     await user.pointer({ keys: "[MouseLeft>]", target: button });
     act(() => vi.advanceTimersByTime(5000));
     expect(onComplete).toHaveBeenCalledOnce();
