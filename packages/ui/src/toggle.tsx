@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentProps } from "react";
+import { useState, type ComponentProps } from "react";
 import { cn } from "./cn";
 
 const trackColor = {
@@ -27,14 +27,6 @@ export function Toggle({
   const [internal, setInternal] = useState(defaultChecked);
   const checked = controlled ?? internal;
 
-  // stretch only after a change, never on mount
-  const [flipped, setFlipped] = useState(false);
-  const mounted = useRef(false);
-  useEffect(() => {
-    if (mounted.current) setFlipped(true);
-    mounted.current = true;
-  }, [checked]);
-
   return (
     <button
       type="button"
@@ -57,14 +49,12 @@ export function Toggle({
       <span
         aria-hidden
         className={cn(
-          "pointer-events-none absolute top-0.5 left-0.5 h-6 w-6 rounded-full bg-background shadow-[0_1px_3px_color-mix(in_oklab,var(--foreground)_40%,transparent)]",
-          "motion-safe:transition-[translate,width] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.4,0.64,1)]",
-          checked ? "translate-x-5" : "translate-x-0",
-          // stretches toward the thumb's resting edge so it stays inside the track
-          "motion-safe:group-active:not-group-disabled:w-7",
-          checked && "motion-safe:group-active:not-group-disabled:translate-x-4",
-          // alternating keyframe names restart the animation on every flip
-          flipped && (checked ? "motion-safe:animate-[toggle-stretch-a_350ms_ease-in-out]" : "motion-safe:animate-[toggle-stretch-b_350ms_ease-in-out]"),
+          "pointer-events-none absolute inset-y-0.5 rounded-full bg-background shadow-[0_1px_3px_color-mix(in_oklab,var(--foreground)_40%,transparent)]",
+          // the leading edge moves faster than the trailing one, which stretches the thumb mid-flip without leaving the track
+          "motion-safe:[transition-property:left,right] motion-safe:ease-[cubic-bezier(0.25,1,0.5,1)]",
+          checked
+            ? "left-[1.375rem] right-0.5 motion-safe:[transition-duration:350ms,200ms] motion-safe:group-active:not-group-disabled:left-[1.125rem]"
+            : "left-0.5 right-[1.375rem] motion-safe:[transition-duration:200ms,350ms] motion-safe:group-active:not-group-disabled:right-[1.125rem]",
         )}
       />
     </button>
