@@ -95,3 +95,22 @@ export {
 export { Tooltip, TooltipProvider, type TooltipProps } from "./tooltip";
 export { Skeleton, SkeletonAvatar, type SkeletonAvatarProps, SkeletonText, type SkeletonTextProps } from "./skeleton";
 export { Spinner, type SpinnerProps } from "./spinner";
+export {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableEmpty,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+  SortableHead,
+  type SortDirection,
+  type SortableHeadProps,
+  type TableCellProps,
+  type TableEmptyProps,
+  type TableHeadProps,
+  type TableProps,
+  type TableRowProps,
+} from "./table";
