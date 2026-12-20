@@ -30,7 +30,7 @@ function HoldDemo() {
   const [deleted, setDeleted] = useState(0);
   return (
     <div className="flex items-center gap-4">
-      <HoldToDelete key={deleted} onComplete={() => setTimeout(() => setDeleted(deleted + 1), 1200)}>
+      <HoldToDelete key={deleted} onComplete={() => setTimeout(() => setDeleted(deleted + 1), 400)}>
         Hold to delete
       </HoldToDelete>
       <span className="text-sm text-muted-foreground">deleted {deleted} times</span>
