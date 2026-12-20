@@ -148,3 +148,11 @@ export {
   type HeadingProps,
   type TextProps,
 } from "./typography";
+export {
+  NavItem,
+  Sidebar,
+  SidebarBrand,
+  SidebarFooter,
+  SidebarNav,
+  type NavItemProps,
+} from "./sidebar";
