@@ -38,6 +38,10 @@ describe("theme", () => {
     expect(inline).toContain(`--color-${token}: var(--${token});`);
   });
 
+  it("makes the dark: variant follow the .dark class", () => {
+    expect(css).toContain("@custom-variant dark (&:is(.dark *));");
+  });
+
   it("defines the radius token", () => {
     expect(root).toMatch(/--radius: [\d.]+rem;/);
     expect(inline).toContain("--radius-md:");

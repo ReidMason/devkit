@@ -18,7 +18,7 @@ One opinionated, small, themeable look shared across all of Reid's apps. Not a g
 ## Operating Context
 - pnpm monorepo: `packages/ui` (the library) and `packages/playground` (Vite app for viewing components).
 - React 19, Tailwind 4, cva, Radix Slot, clsx, tailwind-merge.
-- Theming through CSS variable tokens in `theme.css` (oklch, `.dark` class override). Components use tokens only.
+- Theming through CSS variable tokens in `theme.css` (oklch, `.dark` class override; `theme.css` also declares `@custom-variant dark` so consumer `dark:` utilities follow the `.dark` class). Components use tokens only.
 - Rationale recorded in `docs/adr/0003-shared-ui-package.md` and `docs/ui-package.md`.
 
 ## Capabilities and Constraints
