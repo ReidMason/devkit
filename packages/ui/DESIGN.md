@@ -116,7 +116,17 @@ Tinted surfaces (subtle badges, alerts, banners, toast icons) never put status-c
 **Font:** inherits the app's font; the package ships none. Labels use 14px at weight 500, with 20px line height.
 
 ### Hierarchy
+Use `Heading`, `Text`, `Eyebrow`, `InlineCode`, `TextLink` and `Prose` rather than ad hoc classes. `Heading` separates outline `level` from visual `size`.
+- **Display** (600, 2.25rem, 2.5rem, tight tracking): hero titles.
+- **Heading 1** (600, 1.5rem, 2rem, tight): page titles.
+- **Heading 2** (600, 1.25rem, 1.75rem, tight): sections.
+- **Heading 3** (600, 1rem, 1.5rem): card, dialog and sheet titles.
+- **Heading 4** (600, 0.875rem, 1.25rem): group labels.
+- **Lead** (1.125rem, 1.75rem, muted): page intro, capped at `max-w-prose`.
+- **Body** (0.875rem, 1.25rem): default interface copy. Base (1rem, 1.5rem) for long-form.
+- **Caption** (0.75rem, 1rem, muted): meta text.
 - **Label** (500, 0.875rem, 1.25rem): all button and control text.
+- **Eyebrow** (600, 0.75rem, uppercase, wide tracking, muted): section labels and table headers.
 
 ## Layout
 Controls use fixed heights: sm 32px, md 40px, lg 48px (16px text, others 14px), icon 40px square. Spacing follows the Tailwind 4px scale (horizontal padding 12, 16 and 24px). Components size themselves and leave page layout to the consuming app.
