@@ -30,4 +30,13 @@ describe("DemoSite", () => {
     window.location.hash = "#/settings";
     expect(await screen.findByRole("heading", { level: 1, name: "Settings" })).toBeInTheDocument();
   });
+
+  it("shows loading, empty and error states on the states route", () => {
+    window.location.hash = "#/states";
+    render(<DemoSite />);
+    expect(screen.getByRole("status", { name: "Loading deploys" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "No deploys yet" })).toBeInTheDocument();
+    expect(screen.getAllByRole("alert")[0]).toHaveTextContent("Deploy failed");
+    expect(screen.getByRole("button", { name: "Trigger toast" })).toBeInTheDocument();
+  });
 });
