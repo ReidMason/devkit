@@ -12,10 +12,14 @@
   --tertiary-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.52 0.21 27);
   --destructive-foreground: oklch(0.985 0 0);
-  --success: oklch(0.6 0.17 150);
+  --success: oklch(0.52 0.14 150);
   --success-foreground: oklch(0.985 0 0);
   --warning: oklch(0.8 0.16 80);
   --warning-foreground: oklch(0.25 0.05 80);
+  --info: oklch(0.5 0.13 230);
+  --info-foreground: oklch(0.985 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
   --muted: oklch(0.96 0 0);
   --muted-foreground: oklch(0.5 0 0);
   --accent: oklch(0.94 0.02 265);
@@ -41,6 +45,10 @@
   --success-foreground: oklch(0.145 0 0);
   --warning: oklch(0.82 0.15 80);
   --warning-foreground: oklch(0.145 0 0);
+  --info: oklch(0.72 0.12 230);
+  --info-foreground: oklch(0 0 0);
+  --popover: oklch(0.21 0 0);
+  --popover-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
   --muted-foreground: oklch(0.65 0 0);
   --accent: oklch(0.3 0.03 265);
@@ -70,6 +78,10 @@
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -91,4 +103,103 @@
   0% { scale: 0.97; box-shadow: 0 0 0 0 var(--destructive); }
   40% { scale: 1.06; }
   100% { scale: 1; box-shadow: 0 0 0 10px transparent; }
+}
+
+@keyframes overlay-in {
+  from { opacity: 0; scale: 0.97; translate: 0 4px; }
+  to { opacity: 1; scale: 1; translate: 0 0; }
+}
+
+@keyframes overlay-out {
+  from { opacity: 1; scale: 1; }
+  to { opacity: 0; scale: 0.97; }
+}
+
+@keyframes dialog-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dialog-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; scale: 0.96; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes dialog-out {
+  from { opacity: 1; scale: 1; }
+  to { opacity: 0; scale: 0.98; }
+}
+
+@keyframes dialog-sheet-in {
+  from { opacity: 0; translate: 0 2rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes dialog-sheet-out {
+  from { opacity: 1; translate: 0 0; }
+  to { opacity: 0; translate: 0 1rem; }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes toast-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes toast-swipe-out {
+  from { translate: var(--radix-toast-swipe-end-x) 0; opacity: 1; }
+  to { translate: calc(var(--radix-toast-swipe-end-x) + 40%) 0; opacity: 0; }
+}
+
+@keyframes toast-countdown {
+  from { scale: 1 1; }
+  to { scale: 0 1; }
+}
+@keyframes disclosure-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+
+@keyframes disclosure-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+
+@keyframes skeleton-shimmer {
+  from { translate: -100% 0; }
+  to { translate: 100% 0; }
+}
+
+@keyframes progress-indeterminate {
+  from { translate: -100% 0; }
+  to { translate: 250% 0; }
+}
+
+@keyframes sheet-in {
+  from { translate: var(--sheet-from-x, 0) var(--sheet-from-y, 0); }
+  to { translate: 0 0; }
+}
+
+@keyframes sheet-out {
+  from { translate: 0 0; }
+  to { translate: var(--sheet-from-x, 0) var(--sheet-from-y, 0); }
+}
+
+@keyframes scrim-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scrim-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
