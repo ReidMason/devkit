@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./index";
+import { Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardRow, CardTitle } from "./index";
 
 describe("Card", () => {
   it("composes header, content and footer", () => {
@@ -91,6 +91,26 @@ describe("Card", () => {
         </Card>,
       );
       expect(screen.getByRole("button", { name: "Pick" })).toHaveAttribute("aria-pressed", "true");
+    });
+  });
+
+  describe("danger", () => {
+    it("tints the border and divides its rows in the destructive colour", () => {
+      render(
+        <Card variant="danger" data-testid="card">
+          <CardRow>
+            <CardTitle>Reset sync state</CardTitle>
+            <Button size="sm" variant="destructive">Reset</Button>
+          </CardRow>
+          <CardRow>Purge cache</CardRow>
+        </Card>,
+      );
+      const card = screen.getByTestId("card");
+      expect(card).toHaveClass("border-destructive", "divide-y", "divide-destructive/40");
+      expect(card).toHaveAttribute("data-variant", "danger");
+      expect(screen.getByRole("heading", { name: "Reset sync state" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Reset" })).toBeInTheDocument();
+      expect(screen.getByText("Purge cache")).toHaveAttribute("data-slot", "card-row");
     });
   });
 

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Alert } from "./alert";
 import { Button } from "./button";
+import { cardVariants } from "./card";
 import { HoldToDelete } from "./hold-to-delete";
 import { Toggle } from "./toggle";
 
@@ -242,5 +243,18 @@ describe.each(themes)("alert contrast in %s mode", (_mode, theme) => {
     it("keeps the icon distinguishable from the tint", () => {
       expect(ratio(blend(tone, 0.55, fg), tint)).toBeGreaterThanOrEqual(control);
     });
+  });
+});
+
+describe.each(themes)("danger card contrast in %s mode", (_mode, theme) => {
+  const page = parse(theme.background).rgb;
+  const cls = cardVariants({ variant: "danger" });
+
+  it("has a border that stands apart from the page", () => {
+    expect(ratio(paint(theme, cls, "border-", page)!, page)).toBeGreaterThanOrEqual(control);
+  });
+
+  it("has row dividers that stay visible on the page", () => {
+    expect(ratio(paint(theme, cls.replace("divide-y", ""), "divide-", page)!, page)).toBeGreaterThanOrEqual(1.5);
   });
 });
