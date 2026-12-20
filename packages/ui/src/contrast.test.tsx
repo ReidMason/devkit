@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { Alert } from "./alert";
 import { Button } from "./button";
 import { HoldToDelete } from "./hold-to-delete";
 import { Toggle } from "./toggle";
@@ -218,5 +219,28 @@ describe.each(themes)("toggle contrast in %s mode", (_mode, theme) => {
     const on = colour(theme, m[1], undefined, page);
     expect(ratio(on, page)).toBeGreaterThanOrEqual(control);
     expect(ratio(on, thumb)).toBeGreaterThanOrEqual(control);
+  });
+});
+
+describe.each(themes)("alert contrast in %s mode", (_mode, theme) => {
+  const page = parse(theme.background).rgb;
+  const fg = parse(theme.foreground).rgb;
+
+  describe.each(["info", "success", "warning", "destructive"] as const)("%s", (variant) => {
+    const tone = parse(theme[variant]).rgb;
+    const tint = blend(tone, 0.1, page);
+
+    it("keeps title and description text legible on the tint", () => {
+      render(<Alert variant={variant}>Body</Alert>);
+      expect(screen.getByRole(variant === "warning" || variant === "destructive" ? "alert" : "status").className).toContain(
+        "color-mix(in_oklab,var(--tone)_10%,var(--background))",
+      );
+      expect(ratio(fg, tint)).toBeGreaterThanOrEqual(text);
+      expect(ratio(blend(fg, 0.8, tint), tint)).toBeGreaterThanOrEqual(text);
+    });
+
+    it("keeps the icon distinguishable from the tint", () => {
+      expect(ratio(blend(tone, 0.55, fg), tint)).toBeGreaterThanOrEqual(control);
+    });
   });
 });
