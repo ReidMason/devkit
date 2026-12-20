@@ -53,3 +53,5 @@ export { Input, type InputProps } from "./input";
 export { Textarea, type TextareaProps } from "./textarea";
 export { StatusDot, type StatusDotProps } from "./status-dot";
 export { Toggle, type ToggleProps } from "./toggle";
+export { Toaster, toast, type ToasterProps } from "./toast";
+export type { ToastAction, ToastOptions, ToastVariant } from "./toast-store";
