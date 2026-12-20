@@ -42,6 +42,7 @@ import { Button } from "@reidmason/ui";
 
 - `onComplete`: called once when the fill completes. The button then stays full and disabled; remount it with a new `key` to reset.
 - `holdDuration`: milliseconds to hold (default `1500`).
+- `tremor`: set `false` to turn off the shake near the end of the hold (default `true`).
 - `children`: the label. Native `<button>` props are accepted except the pointer, key, blur, click and `style` handlers, which the component owns.
 
 ```tsx

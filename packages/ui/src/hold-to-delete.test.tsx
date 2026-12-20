@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { HoldToDelete } from "./index";
 
@@ -102,5 +102,20 @@ describe("HoldToDelete", () => {
     await user.keyboard("[ShiftLeft]");
     act(() => vi.advanceTimersByTime(1000));
     expect(onComplete).toHaveBeenCalledOnce();
+  });
+
+  it("shows a pointer cursor", () => {
+    const { button } = setup();
+    expect(button).toHaveClass("cursor-pointer");
+  });
+
+  it("trembles while held by default and not when tremor is off", async () => {
+    const on = setup();
+    await on.user.pointer({ keys: "[MouseLeft>]", target: on.button });
+    expect(on.button.className).toContain("hold-tremor");
+    cleanup();
+    const off = setup({ tremor: false });
+    await off.user.pointer({ keys: "[MouseLeft>]", target: off.button });
+    expect(off.button.className).not.toContain("hold-tremor");
   });
 });

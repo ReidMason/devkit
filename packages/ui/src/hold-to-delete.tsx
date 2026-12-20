@@ -24,11 +24,13 @@ type OwnedProps =
 export type HoldToDeleteProps = Omit<ComponentProps<"button">, OwnedProps> & {
   onComplete: () => void;
   holdDuration?: number;
+  tremor?: boolean;
 };
 
 export function HoldToDelete({
   onComplete,
   holdDuration = 1500,
+  tremor = true,
   disabled,
   className,
   children,
@@ -67,10 +69,13 @@ export function HoldToDelete({
       disabled={disabled || phase === "done"}
       style={{ "--hold-duration": `${holdDuration}ms` } as CSSProperties}
       className={cn(
-        "relative inline-flex h-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-destructive/15 px-4 py-2 text-sm font-medium whitespace-nowrap text-destructive outline-none select-none touch-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed",
+        "relative inline-flex cursor-pointer h-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-destructive/15 px-4 py-2 text-sm font-medium whitespace-nowrap text-destructive outline-none select-none touch-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed",
         "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)]",
         phase === "holding" &&
-          "motion-safe:scale-[0.97] motion-safe:duration-100 motion-safe:ease-out motion-safe:animate-[hold-tremor_70ms_linear_calc(var(--hold-duration)*0.6)_infinite]",
+          "motion-safe:scale-[0.97] motion-safe:duration-100 motion-safe:ease-out",
+        phase === "holding" &&
+          tremor &&
+          "motion-safe:animate-[hold-tremor_70ms_linear_calc(var(--hold-duration)*0.6)_infinite]",
         phase === "done" && "motion-safe:animate-[hold-pop_450ms_ease-out]",
         phase !== "done" && "disabled:opacity-50",
         className,
