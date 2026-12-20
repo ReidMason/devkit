@@ -1,4 +1,4 @@
-import { Button, HoldToDelete } from "@reidmason/ui";
+import { Button, HoldToDelete, Toggle } from "@reidmason/ui";
 import { StrictMode, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
@@ -38,6 +38,19 @@ function HoldDemo({ tremor, label }: { tremor?: boolean; label: string }) {
   );
 }
 
+function ToggleDemo() {
+  const [on, setOn] = useState(true);
+  return (
+    <div className="flex flex-wrap items-center gap-6">
+      <Toggle aria-label="Primary" checked={on} onCheckedChange={setOn} />
+      <Toggle aria-label="Tertiary" color="tertiary" defaultChecked />
+      <Toggle aria-label="Destructive" color="destructive" />
+      <Toggle aria-label="Disabled" disabled defaultChecked />
+      <span className="text-sm text-muted-foreground">{on ? "on" : "off"}</span>
+    </div>
+  );
+}
+
 function Section({ title, className, children }: { title: string; className?: string; children: ReactNode }) {
   return (
     <section className={`rounded-lg border border-border bg-background p-6 text-foreground ${className ?? ""}`}>
@@ -66,6 +79,9 @@ function App() {
             <HoldDemo label="Hold to delete" />
             <HoldDemo tremor label="Hold to delete (tremor)" />
           </div>
+        </Section>
+        <Section title="Toggle">
+          <ToggleDemo />
         </Section>
         <Section title="Custom theme (tokens overridden in app CSS)" className="custom-theme">
           <Matrix />

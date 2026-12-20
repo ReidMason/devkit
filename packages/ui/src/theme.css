@@ -87,3 +87,11 @@
   40% { scale: 1.06; }
   100% { scale: 1; box-shadow: 0 0 0 10px transparent; }
 }
+
+@keyframes toggle-stretch-a {
+  50% { width: 2.1rem; }
+}
+
+@keyframes toggle-stretch-b {
+  50% { width: 2.1rem; }
+}
