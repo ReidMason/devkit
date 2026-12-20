@@ -15,6 +15,20 @@ export {
   type CardProps,
   type CardTitleProps,
 } from "./card";
+export { ConfirmDialog, type ConfirmDialogProps } from "./confirm-dialog";
+export {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogCloseButton,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  type DialogContentProps,
+} from "./dialog";
 export { Field, type FieldProps } from "./field";
 export { HoldToDelete, type HoldToDeleteProps } from "./hold-to-delete";
 export {
