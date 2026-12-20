@@ -9,6 +9,7 @@ const colorTokens = [
   "border",
   "input",
   "ring",
+  "thumb",
   ...pairNames.flatMap((name) => [name, `${name}-foreground`]),
 ];
 

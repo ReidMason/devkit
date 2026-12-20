@@ -87,4 +87,11 @@ describe("Toggle", () => {
     const { toggle } = setup(<Toggle aria-label="Notifications" color="secondary" defaultChecked />);
     expect(toggle.className).toContain("data-[state=checked]:bg-secondary-foreground");
   });
+
+  it("draws the thumb with the thumb token so it stays light in dark mode", () => {
+    const { toggle } = setup();
+    const thumb = toggle.querySelector("span")!;
+    expect(thumb.className).toContain("bg-thumb");
+    expect(thumb.className).not.toContain("bg-background");
+  });
 });
