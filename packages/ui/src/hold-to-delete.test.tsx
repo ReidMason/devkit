@@ -109,12 +109,12 @@ describe("HoldToDelete", () => {
     expect(button).toHaveClass("cursor-pointer");
   });
 
-  it("trembles while held by default and not when tremor is off", async () => {
-    const on = setup();
+  it("trembles while held only when tremor is on", async () => {
+    const on = setup({ tremor: true });
     await on.user.pointer({ keys: "[MouseLeft>]", target: on.button });
     expect(on.button.className).toContain("hold-tremor");
     cleanup();
-    const off = setup({ tremor: false });
+    const off = setup();
     await off.user.pointer({ keys: "[MouseLeft>]", target: off.button });
     expect(off.button.className).not.toContain("hold-tremor");
   });

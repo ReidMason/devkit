@@ -30,7 +30,7 @@ export type HoldToDeleteProps = Omit<ComponentProps<"button">, OwnedProps> & {
 export function HoldToDelete({
   onComplete,
   holdDuration = 1500,
-  tremor = true,
+  tremor = false,
   disabled,
   className,
   children,
