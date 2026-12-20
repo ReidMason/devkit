@@ -15,4 +15,15 @@ export {
   type CardTitleProps,
 } from "./card";
 export { HoldToDelete, type HoldToDeleteProps } from "./hold-to-delete";
+export {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+  type SelectTriggerProps,
+} from "./select";
 export { Toggle, type ToggleProps } from "./toggle";
