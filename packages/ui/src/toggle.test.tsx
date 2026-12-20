@@ -82,4 +82,9 @@ describe("Toggle", () => {
     const { toggle } = setup(<Toggle aria-label="Notifications" color="destructive" />);
     expect(toggle.className).toContain("data-[state=checked]:bg-destructive");
   });
+
+  it("keeps the secondary on track distinct from the page background", () => {
+    const { toggle } = setup(<Toggle aria-label="Notifications" color="secondary" defaultChecked />);
+    expect(toggle.className).toContain("data-[state=checked]:bg-secondary-foreground");
+  });
 });
