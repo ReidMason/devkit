@@ -33,8 +33,24 @@ export {
   DialogTrigger,
   type DialogContentProps,
 } from "./dialog";
-export { Field, type FieldProps } from "./field";
-export { HoldToDelete, type HoldToDeleteProps } from "./hold-to-delete";
+export {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuItemIcon,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+  type DropdownMenuItemProps,
+} from "./dropdown-menu";
 export { Slider, type SliderProps } from "./slider";
 export {
   Select,
