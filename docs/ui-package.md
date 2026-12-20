@@ -36,12 +36,14 @@ import { Button } from "@reidmason/ui";
 - `variant`: `primary` (default), `secondary`, `tertiary`, `destructive`, `outline`, `ghost`, `link`.
 - `size`: `sm`, `md` (default), `lg`, `icon`.
 - `asChild`: render the child element (link, router link) with button styling.
+- `type` defaults to `"button"` so it never submits a form by accident; pass `type="submit"` to submit.
 - All native `<button>` props, including `ref` as a plain prop.
 
 `HoldToDelete` is a destructive control that completes only after being held down (mouse, touch, or Space/Enter). Releasing early slides the fill back. Props:
 
 - `onComplete`: called once when the fill completes. The button then stays full and disabled; remount it with a new `key` to reset.
 - `holdDuration`: milliseconds to hold (default `1500`).
+- `size`: `sm`, `md` (default) or `lg`, matching `Button` heights.
 - `tremor`: set `true` to shake the button through the last 40% of the hold (default `false`).
 - `children`: the label. Native `<button>` props are accepted except the pointer, key, blur, click and `style` handlers, which the component owns.
 
@@ -49,11 +51,12 @@ import { Button } from "@reidmason/ui";
 <HoldToDelete onComplete={remove}>Hold to delete</HoldToDelete>
 ```
 
-`Toggle` is an iOS-style on/off switch (`role="switch"`) whose thumb stretches as it slides. Props:
+`Toggle` is an iOS-style on/off switch (Radix Switch, `role="switch"`) whose thumb stretches as it slides. It is a fixed 48x28px; `className` cannot resize it. Props:
 
 - `checked` / `onCheckedChange`: controlled use. Omit `checked` for uncontrolled use.
 - `defaultChecked`: initial state when uncontrolled (default `false`).
 - `color`: Theme token for the on track: `primary` (default), `secondary`, `tertiary` or `destructive`.
+- `name` / `value`: submit with a native form (a hidden input is rendered inside a `<form>`; sent only when on, `value` defaults to `"on"`). Also `required` and `form`.
 - It has no label; wrap it in a `<label>` or pass `aria-label`. Other native `<button>` props are accepted.
 
 ```tsx
@@ -78,7 +81,7 @@ From least to most invasive:
 2. Pass `className`. It is merged last and wins over built-in classes.
 3. Use `asChild` to change the rendered element.
 
-Tokens: `background`, `foreground`, `primary`, `secondary`, `tertiary`, `destructive`, `success`, `warning`, `muted`, `accent` (each colour with a `-foreground` partner except `background`/`foreground`), plus `border`, `input`, `ring` and `radius`. Token names are public API; values are not. Components use tokens only, so do not hardcode colours in their place.
+Tokens: `background`, `foreground`, `primary`, `secondary`, `tertiary`, `destructive`, `success`, `warning`, `muted`, `accent` (each colour with a `-foreground` partner except `background`/`foreground`), plus `border`, `input`, `ring` and `radius`. There are no `card`, `popover` or `sidebar` tokens; apps that need them define their own. Token names are public API; values are not. Components use tokens only, so do not hardcode colours in their place.
 
 ## Dark mode
 

@@ -56,6 +56,36 @@ function HoldDemo({ tremor, label }: { tremor?: boolean; label: string }) {
   );
 }
 
+function HoldSizes() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <HoldToDelete key={size} size={size} onComplete={() => {}}>
+          Hold ({size})
+        </HoldToDelete>
+      ))}
+    </div>
+  );
+}
+
+function FormDemo() {
+  const [submitted, setSubmitted] = useState("");
+  return (
+    <form
+      className="flex flex-wrap items-center gap-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        setSubmitted(new URLSearchParams(new FormData(e.currentTarget) as unknown as Record<string, string>).toString());
+      }}
+    >
+      <Toggle aria-label="Notifications" name="notify" value="yes" />
+      <Button variant="outline">Does not submit</Button>
+      <Button type="submit">Submit</Button>
+      <span className="text-sm text-muted-foreground">submitted: {submitted || "nothing"}</span>
+    </form>
+  );
+}
+
 function ToggleDemo() {
   const [on, setOn] = useState(true);
   return (
@@ -98,10 +128,14 @@ function App() {
           <div className="grid gap-4">
             <HoldDemo label="Hold to delete" />
             <HoldDemo tremor label="Hold to delete (tremor)" />
+            <HoldSizes />
           </div>
         </Section>
         <Section title="Toggle">
           <ToggleDemo />
+        </Section>
+        <Section title="Native form">
+          <FormDemo />
         </Section>
         <Section title="Focus ring (forced)">
           <FocusMatrix />

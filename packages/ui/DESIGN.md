@@ -122,13 +122,13 @@ A single `--radius` of 0.5rem drives the scale: sm 4px, md 6px, lg 8px, xl 12px.
 
 ## Components
 ### Buttons
-Compact and solid. Seven variants: primary, secondary, tertiary, destructive (filled), outline, ghost, link. Hover shifts the fill to 90% (secondary 80%) opacity, or to the accent tone for outline and ghost. Focus shows a 2px ring in the ring colour. Disabled drops to 50% opacity with a not-allowed cursor. Sizes: sm, md, lg, icon.
+Compact and solid. Seven variants: primary, secondary, tertiary, destructive (filled), outline, ghost, link. Hover shifts the fill to 90% (secondary 80%) opacity, or to the accent tone for outline and ghost. Focus shows a 2px ring in the ring colour. Disabled drops to 50% opacity with a not-allowed cursor. Sizes: sm, md, lg, icon. Defaults to `type="button"`.
 
 ### Toggle
-A `role="switch"` pill, 48×28px. The checked track takes the chosen colour (primary, secondary, tertiary, destructive). The thumb stretches while pressed and flips with a 350ms leading edge and 200ms trailing edge, using an ease-out curve. Focus shows a 2px ring with a background offset.
+A Radix Switch (`role="switch"`) pill, fixed at 48×28px; `className` cannot resize it, and thumb offsets come from CSS variables (`--toggle-inset`, `--toggle-travel`, `--toggle-squeeze`). It submits `name`/`value` in native forms. The checked track takes the chosen colour (primary, secondary, tertiary, destructive). The thumb stretches while pressed and flips with a 350ms leading edge and 200ms trailing edge, using an ease-out curve. Focus shows a 2px ring with a background offset.
 
 ### HoldToDelete (signature)
-A destructive hold-to-confirm button that shares Button sizing. A fill slides across while held, an optional tremor adds a 0.5px shake, and completion plays a pop (scale 0.97 to 1.06 to 1) with a ring pulse.
+A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm, md, lg). A fill slides across while held, an optional tremor adds a 0.5px shake, and completion plays a pop (scale 0.97 to 1.06 to 1) with a ring pulse.
 
 ## Do's and Don'ts
 ### Do:
