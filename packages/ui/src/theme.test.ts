@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 const css = readFileSync("src/theme.css", "utf8");
 
-const pairNames = ["primary", "secondary", "tertiary", "destructive", "success", "warning", "muted", "accent"];
+const pairNames = ["primary", "secondary", "tertiary", "destructive", "success", "warning", "info", "popover", "muted", "accent"];
 const colorTokens = [
   "background",
   "foreground",
