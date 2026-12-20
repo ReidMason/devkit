@@ -1,12 +1,13 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
-  BulkActionBar,
+  BulkHeader,
   Button,
   Checkbox,
   List,
   ListItem,
-  SelectAllCheckbox,
+  ListItemBody,
+  ListItemTrailing,
   Table,
   TableBody,
   TableCell,
@@ -21,74 +22,100 @@ const ids = ["a", "b", "c"];
 function ListHarness({ onSync = () => {} }: { onSync?: (selected: string[]) => void }) {
   const sel = useBulkSelection(ids);
   return (
-    <>
-      <SelectAllCheckbox selection={sel} aria-label="Select all" />
-      <BulkActionBar count={sel.count} onClear={sel.clear}>
-        <Button onClick={() => onSync([...sel.selected])}>Sync selected</Button>
-      </BulkActionBar>
-      <List>
-        {ids.map((id) => (
-          <ListItem key={id} selected={sel.isSelected(id)}>
-            <Checkbox aria-label={`Select ${id}`} checked={sel.isSelected(id)} onCheckedChange={() => sel.toggle(id)} />
-          </ListItem>
-        ))}
-      </List>
-    </>
+    <List
+      aria-label="Items"
+      header={
+        <BulkHeader selection={sel}>
+          <Button size="sm" onClick={() => onSync([...sel.selected])}>
+            Sync selected
+          </Button>
+        </BulkHeader>
+      }
+    >
+      {ids.map((id) => (
+        <ListItem key={id} selected={sel.isSelected(id)} onSelectedChange={() => sel.toggle(id)} selectLabel={`Select ${id}`}>
+          <ListItemBody>Item {id}</ListItemBody>
+          <ListItemTrailing>
+            <Button size="sm" variant="ghost">
+              Skip {id}
+            </Button>
+          </ListItemTrailing>
+        </ListItem>
+      ))}
+    </List>
   );
 }
 
 function TableHarness() {
   const sel = useBulkSelection(ids);
   return (
-    <>
-      <BulkActionBar count={sel.count} onClear={sel.clear}>
-        <Button>Sync selected</Button>
-      </BulkActionBar>
-      <Table aria-label="Items">
-        <TableHeader>
-          <TableRow>
-            <TableHead>
-              <SelectAllCheckbox selection={sel} aria-label="Select all" />
-            </TableHead>
+    <Table aria-label="Items">
+      <TableHeader>
+        <TableRow>
+          <TableHead colSpan={2} className="p-0">
+            <BulkHeader selection={sel}>
+              <Button size="sm">Sync selected</Button>
+            </BulkHeader>
+          </TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {ids.map((id) => (
+          <TableRow key={id} selected={sel.isSelected(id)}>
+            <TableCell>
+              <Checkbox aria-label={`Select ${id}`} checked={sel.isSelected(id)} onCheckedChange={() => sel.toggle(id)} />
+            </TableCell>
+            <TableCell>Item {id}</TableCell>
           </TableRow>
-        </TableHeader>
-        <TableBody>
-          {ids.map((id) => (
-            <TableRow key={id} selected={sel.isSelected(id)}>
-              <TableCell>
-                <Checkbox aria-label={`Select ${id}`} checked={sel.isSelected(id)} onCheckedChange={() => sel.toggle(id)} />
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </>
+        ))}
+      </TableBody>
+    </Table>
   );
 }
 
 describe("bulk select with List", () => {
-  it("shows no action bar until something is selected", () => {
+  it("keeps select-all in a header attached to the list, with no actions until something is selected", () => {
     render(<ListHarness />);
-    expect(screen.queryByText(/selected$/)).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Select all");
     expect(screen.getByRole("checkbox", { name: "Select all" })).toHaveAttribute("aria-checked", "false");
+    expect(screen.queryByRole("button", { name: "Sync selected" })).not.toBeInTheDocument();
+    const header = screen.getByRole("region", { name: "Bulk actions" });
+    expect(header.closest("[data-slot=list-header]")).toBeInTheDocument();
   });
 
-  it("shows the count and an indeterminate select-all for a partial selection", async () => {
+  it("swaps the header in place to the count and an indeterminate select-all", async () => {
     render(<ListHarness />);
     await userEvent.click(screen.getByRole("checkbox", { name: "Select b" }));
     expect(screen.getByRole("status")).toHaveTextContent("1 selected");
     expect(screen.getByRole("checkbox", { name: "Select all" })).toHaveAttribute("aria-checked", "mixed");
+    expect(screen.getByRole("button", { name: "Sync selected" })).toBeInTheDocument();
   });
 
-  it("select all checks every row, and again clears them", async () => {
+  it("clicking anywhere on a row toggles it", async () => {
     render(<ListHarness />);
-    const all = screen.getByRole("checkbox", { name: "Select all" });
-    await userEvent.click(all);
+    await userEvent.click(screen.getByText("Item b"));
+    expect(screen.getByRole("checkbox", { name: "Select b" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getAllByRole("listitem")[1]).toHaveAttribute("data-selected", "true");
+    await userEvent.click(screen.getByText("Item b"));
+    expect(screen.getByRole("checkbox", { name: "Select b" })).toHaveAttribute("aria-checked", "false");
+  });
+
+  it("toggles a row from the keyboard", async () => {
+    render(<ListHarness />);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(screen.getByRole("checkbox", { name: "Select a" })).toHaveFocus();
+    await userEvent.keyboard(" ");
+    expect(screen.getByRole("checkbox", { name: "Select a" })).toHaveAttribute("aria-checked", "true");
+  });
+
+  it("clicking the select-all label toggles everything", async () => {
+    render(<ListHarness />);
+    await userEvent.click(screen.getByText("Select all"));
     expect(screen.getByRole("status")).toHaveTextContent("3 selected");
-    expect(all).toHaveAttribute("aria-checked", "true");
     expect(screen.getAllByRole("listitem").every((li) => li.dataset.selected === "true")).toBe(true);
-    await userEvent.click(all);
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByText("3 selected"));
+    expect(screen.getByRole("status")).toHaveTextContent("Select all");
   });
 
   it("completes a partial selection when select-all is clicked", async () => {
@@ -102,11 +129,17 @@ describe("bulk select with List", () => {
     const onSync = vi.fn();
     render(<ListHarness onSync={onSync} />);
     await userEvent.click(screen.getByRole("checkbox", { name: "Select a" }));
-    await userEvent.click(screen.getByRole("checkbox", { name: "Select c" }));
+    await userEvent.click(screen.getByText("Item c"));
     await userEvent.click(screen.getByRole("button", { name: "Sync selected" }));
     expect(onSync).toHaveBeenCalledWith(["a", "c"]);
     await userEvent.click(screen.getByRole("button", { name: "Clear selection" }));
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Select all");
+  });
+
+  it("does not toggle a row when its own action is used", async () => {
+    render(<ListHarness />);
+    await userEvent.click(screen.getByRole("button", { name: "Skip a" }));
+    expect(screen.getByRole("checkbox", { name: "Select a" })).toHaveAttribute("aria-checked", "false");
   });
 });
 
@@ -148,23 +181,17 @@ describe("useBulkSelection", () => {
 describe("bulk select accessible names", () => {
   function Defaults({ label }: { label?: string }) {
     const sel = useBulkSelection(ids);
-    return (
-      <>
-        <SelectAllCheckbox selection={sel} aria-label={label} />
-        <BulkActionBar count={1} aria-label={label} />
-      </>
-    );
+    return <BulkHeader selection={sel} aria-label={label} />;
   }
 
-  it("names the select-all checkbox and action bar by default", () => {
+  it("names the select-all checkbox and header region by default", () => {
     render(<Defaults />);
     expect(screen.getByRole("checkbox", { name: "Select all" })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Bulk actions" })).toBeInTheDocument();
   });
 
-  it("lets callers override both names", () => {
+  it("lets callers override the region name", () => {
     render(<Defaults label="Custom" />);
-    expect(screen.getByRole("checkbox", { name: "Custom" })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Custom" })).toBeInTheDocument();
   });
 });
