@@ -15,4 +15,6 @@ export {
   type CardTitleProps,
 } from "./card";
 export { HoldToDelete, type HoldToDeleteProps } from "./hold-to-delete";
+export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from "./segmented-control";
+export { Tabs, TabsContent, type TabsContentProps, TabsList, type TabsListProps, type TabsProps, TabsTrigger, type TabsTriggerProps } from "./tabs";
 export { Toggle, type ToggleProps } from "./toggle";
