@@ -94,4 +94,44 @@ describe("Toggle", () => {
     expect(thumb.className).toContain("bg-thumb");
     expect(thumb.className).not.toContain("bg-background");
   });
+
+  it("submits its name and value in a native form only when on", async () => {
+    const user = userEvent.setup({ delay: null });
+    let data = new FormData();
+    render(
+      <form onSubmit={(e) => { e.preventDefault(); data = new FormData(e.currentTarget); }}>
+        <Toggle aria-label="Notifications" name="notify" value="yes" />
+        <button type="submit">Send</button>
+      </form>,
+    );
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    expect(data.get("notify")).toBeNull();
+    await user.click(screen.getByRole("switch", { name: "Notifications" }));
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    expect(data.get("notify")).toBe("yes");
+  });
+
+  it("does not submit the surrounding form when toggled", async () => {
+    const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
+    const user = userEvent.setup({ delay: null });
+    render(
+      <form onSubmit={onSubmit}>
+        <Toggle aria-label="Notifications" />
+      </form>,
+    );
+    await user.click(screen.getByRole("switch"));
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("keeps its fixed size when a consumer className tries to resize it", () => {
+    const { toggle } = setup(<Toggle aria-label="Notifications" className="h-10 w-20" />);
+    expect(toggle).toHaveClass("h-7", "w-12");
+    expect(toggle).not.toHaveClass("h-10", "w-20");
+  });
+
+  it("positions the thumb from CSS variables rather than fixed offsets", () => {
+    const { toggle } = setup();
+    expect(toggle.className).toContain("[--toggle-inset:");
+    expect(toggle.querySelector("span")!.className).not.toMatch(/left-\[1\.375rem\]|right-\[1\.375rem\]/);
+  });
 });

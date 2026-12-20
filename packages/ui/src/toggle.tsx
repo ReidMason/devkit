@@ -1,4 +1,5 @@
-import { useState, type ComponentProps } from "react";
+import * as Switch from "@radix-ui/react-switch";
+import type { ComponentProps } from "react";
 import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
 
@@ -9,56 +10,31 @@ const trackColor = {
   destructive: "data-[state=checked]:bg-destructive",
 } as const;
 
-export type ToggleProps = Omit<ComponentProps<"button">, "color" | "children" | "type" | "role"> & {
-  checked?: boolean;
-  defaultChecked?: boolean;
-  onCheckedChange?: (checked: boolean) => void;
+export type ToggleProps = Omit<ComponentProps<typeof Switch.Root>, "color" | "children" | "asChild"> & {
   color?: keyof typeof trackColor;
 };
 
-export function Toggle({
-  checked: controlled,
-  defaultChecked = false,
-  onCheckedChange,
-  color = "primary",
-  className,
-  onClick,
-  ...props
-}: ToggleProps) {
-  const [internal, setInternal] = useState(defaultChecked);
-  const checked = controlled ?? internal;
-
+export function Toggle({ color = "primary", className, ...props }: ToggleProps) {
   return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      data-state={checked ? "checked" : "unchecked"}
+    <Switch.Root
       {...props}
       className={cn(
-        "group relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-input shadow-[inset_0_1px_3px_color-mix(in_oklab,var(--foreground)_35%,transparent)] disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-colors motion-safe:duration-300",
+        "group relative inline-flex shrink-0 cursor-pointer items-center rounded-full bg-input shadow-[inset_0_1px_3px_color-mix(in_oklab,var(--foreground)_35%,transparent)] disabled:cursor-not-allowed disabled:opacity-60 motion-safe:transition-colors motion-safe:duration-300",
         focusRing,
         trackColor[color],
         className,
+        "h-7 w-12 [--toggle-inset:0.125rem] [--toggle-travel:1.25rem] [--toggle-squeeze:0.25rem]",
       )}
-      onClick={(e) => {
-        onClick?.(e);
-        if (e.defaultPrevented) return;
-        if (controlled === undefined) setInternal(!checked);
-        onCheckedChange?.(!checked);
-      }}
     >
-      <span
-        aria-hidden
+      <Switch.Thumb
         className={cn(
-          "pointer-events-none absolute inset-y-0.5 rounded-full bg-thumb shadow-[0_1px_3px_color-mix(in_oklab,var(--foreground)_40%,transparent)]",
+          "pointer-events-none absolute inset-y-(--toggle-inset) rounded-full bg-thumb shadow-[0_1px_3px_color-mix(in_oklab,var(--foreground)_40%,transparent)]",
           // the leading edge moves faster than the trailing one, which stretches the thumb mid-flip without leaving the track
           "motion-safe:[transition-property:left,right] motion-safe:ease-[cubic-bezier(0.25,1,0.5,1)]",
-          checked
-            ? "left-[1.375rem] right-0.5 motion-safe:[transition-duration:350ms,200ms] motion-safe:group-active:not-group-disabled:left-[1.125rem]"
-            : "left-0.5 right-[1.375rem] motion-safe:[transition-duration:200ms,350ms] motion-safe:group-active:not-group-disabled:right-[1.125rem]",
+          "data-[state=checked]:left-[calc(var(--toggle-inset)+var(--toggle-travel))] data-[state=checked]:right-(--toggle-inset) motion-safe:data-[state=checked]:[transition-duration:350ms,200ms] motion-safe:group-active:not-group-disabled:data-[state=checked]:left-[calc(var(--toggle-inset)+var(--toggle-travel)-var(--toggle-squeeze))]",
+          "data-[state=unchecked]:left-(--toggle-inset) data-[state=unchecked]:right-[calc(var(--toggle-inset)+var(--toggle-travel))] motion-safe:data-[state=unchecked]:[transition-duration:200ms,350ms] motion-safe:group-active:not-group-disabled:data-[state=unchecked]:right-[calc(var(--toggle-inset)+var(--toggle-travel)-var(--toggle-squeeze))]",
         )}
       />
-    </button>
+    </Switch.Root>
   );
 }

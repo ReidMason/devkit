@@ -12,6 +12,17 @@ describe("Button", () => {
     expect(screen.getByRole("button", { name: "Save" })).toBeInTheDocument();
   });
 
+  it("does not submit a surrounding form by default", async () => {
+    const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <Button>Save</Button>
+      </form>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   it("passes native props through", async () => {
     const onClick = vi.fn();
     render(<Button onClick={onClick} type="submit">Save</Button>);
@@ -58,10 +69,17 @@ describe("Button", () => {
 
   const sizeCases: [Size, string][] = [
     ["sm", "h-8"],
-    ["md", "h-9"],
-    ["lg", "h-10"],
-    ["icon", "size-9"],
+    ["md", "h-10"],
+    ["lg", "h-12"],
+    ["icon", "size-10"],
   ];
+
+  it("uses larger text on lg only", () => {
+    const { rerender } = render(<Button size="lg">Go</Button>);
+    expect(screen.getByRole("button")).toHaveClass("text-base");
+    rerender(<Button size="md">Go</Button>);
+    expect(screen.getByRole("button")).not.toHaveClass("text-base");
+  });
 
   it.each(sizeCases)("renders the %s size", (size, expected) => {
     render(<Button size={size}>Go</Button>);
@@ -70,7 +88,7 @@ describe("Button", () => {
 
   it("defaults to primary and md", () => {
     render(<Button>Go</Button>);
-    expect(screen.getByRole("button")).toHaveClass("bg-primary", "h-9");
+    expect(screen.getByRole("button")).toHaveClass("bg-primary", "h-10");
   });
 
   it("renders the child element with button styling when asChild", () => {
@@ -88,5 +106,52 @@ describe("Button", () => {
   it("shows the not-allowed cursor when disabled", () => {
     render(<Button disabled>Go</Button>);
     expect(screen.getByRole("button")).toHaveClass("disabled:cursor-not-allowed");
+  });
+
+  const pressedCases: [Variant, string][] = [
+    ["primary", "active:bg-primary/80"],
+    ["secondary", "active:bg-secondary/70"],
+    ["tertiary", "active:bg-tertiary/80"],
+    ["destructive", "active:bg-destructive/80"],
+    ["outline", "active:bg-accent-foreground/15"],
+    ["ghost", "active:bg-accent-foreground/15"],
+  ];
+
+  it.each(pressedCases)("goes a step deeper than hover when pressed on %s", (variant, expected) => {
+    render(<Button variant={variant}>Go</Button>);
+    expect(screen.getByRole("button")).toHaveClass(expected);
+  });
+
+  describe("loading", () => {
+    it("disables the button and marks it busy", async () => {
+      const onClick = vi.fn();
+      render(<Button loading onClick={onClick}>Save</Button>);
+      const button = screen.getByRole("button", { name: "Save" });
+      expect(button).toBeDisabled();
+      expect(button).toHaveAttribute("aria-busy", "true");
+      await userEvent.click(button);
+      expect(onClick).not.toHaveBeenCalled();
+    });
+
+    it("shows a hidden spinner and keeps the label in place so width is stable", () => {
+      render(<Button loading>Save</Button>);
+      const button = screen.getByRole("button");
+      expect(button.querySelector("[data-spinner][aria-hidden]")).toBeInTheDocument();
+      expect(screen.getByText("Save")).toHaveClass("opacity-0");
+    });
+
+    it("shows no spinner and is not busy by default", () => {
+      render(<Button>Save</Button>);
+      const button = screen.getByRole("button");
+      expect(button.querySelector("[data-spinner]")).not.toBeInTheDocument();
+      expect(button).not.toHaveAttribute("aria-busy");
+      expect(button).toBeEnabled();
+    });
+
+    it("stays disabled when loading ends if disabled is set", () => {
+      const { rerender } = render(<Button loading disabled>Save</Button>);
+      rerender(<Button disabled>Save</Button>);
+      expect(screen.getByRole("button")).toBeDisabled();
+    });
   });
 });

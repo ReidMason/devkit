@@ -40,4 +40,11 @@ describe("Button types", () => {
     expectTypeOf<ButtonProps["variant"]>().not.toBeAny();
     expectTypeOf<ButtonProps["size"]>().not.toBeAny();
   });
+
+  it("forbids loading with asChild", () => {
+    expectTypeOf<ButtonProps["loading"]>().toEqualTypeOf<boolean | undefined>();
+    // @ts-expect-error loading cannot combine with asChild
+    <Button asChild loading><a href="/">x</a></Button>;
+    <Button loading>x</Button>;
+  });
 });
