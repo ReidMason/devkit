@@ -119,3 +119,22 @@ export {
   DropdownMenuTrigger,
   type DropdownMenuItemProps,
 } from "./dropdown-menu";
+export {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableEmpty,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+  SortableHead,
+  type SortDirection,
+  type SortableHeadProps,
+  type TableCellProps,
+  type TableEmptyProps,
+  type TableHeadProps,
+  type TableProps,
+  type TableRowProps,
+} from "./table";
