@@ -1,4 +1,5 @@
 import { Dashboard } from "./dashboard";
+import { ListPage } from "./list-page";
 import type { RoutePath } from "./routes";
 import { SettingsPage } from "./settings-page";
 
@@ -22,7 +23,7 @@ export const pages: Record<RoutePath, Page> = {
   list: {
     title: "Services",
     description: "Browse and manage services.",
-    render: () => <Placeholder text="List and detail placeholder." />,
+    render: () => <ListPage />,
   },
   states: {
     title: "States",
