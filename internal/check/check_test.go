@@ -158,6 +158,43 @@ func TestWebOnlyRepoRunsInstallBuildLintInWebDir(t *testing.T) {
 	}
 }
 
+func webTestRepo(t *testing.T, packageJSON string) string {
+	t.Helper()
+	root := repo(t, "web/package.json")
+	if err := os.WriteFile(filepath.Join(root, "web", "package.json"), []byte(packageJSON), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return root
+}
+
+func TestWebTestRunsWhenScriptDefined(t *testing.T) {
+	root := webTestRepo(t, `{"scripts":{"test":"vitest run"}}`)
+	r := &fakeRunner{}
+	code, _ := run(t, root, r)
+
+	if code != 0 || !slices.Contains(r.calls, call{filepath.Join(root, "web"), "pnpm test"}) {
+		t.Errorf("code=%d calls=%v", code, r.calls)
+	}
+}
+
+func TestWebTestSkippedWithoutScript(t *testing.T) {
+	r := &fakeRunner{}
+	run(t, webTestRepo(t, `{"scripts":{"build":"vite build"}}`), r)
+
+	if r.ran("pnpm test") {
+		t.Errorf("unexpected pnpm test: %v", r.calls)
+	}
+}
+
+func TestWebTestSkippedUnderFast(t *testing.T) {
+	r := &fakeRunner{}
+	run(t, webTestRepo(t, `{"scripts":{"test":"vitest run"}}`), r, "--fast")
+
+	if r.ran("pnpm test") {
+		t.Errorf("unexpected pnpm test: %v", r.calls)
+	}
+}
+
 func TestGoOnlyRepoSkipsWebChecks(t *testing.T) {
 	r := &fakeRunner{}
 	run(t, repo(t, "go.mod"), r)

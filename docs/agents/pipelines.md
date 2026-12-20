@@ -22,7 +22,7 @@ Shared CI and publish pipelines live in this repo as reusable workflows: `.githu
 
 `publish.yml` always passes `VERSION` (the git tag, else `edge-<sha7>`). The Dockerfile must declare `ARG VERSION`.
 
-`ci.yml` sets up Go, Node and pnpm, then runs `go run github.com/ReidMason/devkit/cmd/check@${{ job.workflow_sha }}` with no flags (never `--fix`). `job.workflow_sha` is the commit of the called workflow file, so `check` always matches the workflow's own ref, whatever tag the caller pinned. `github.sha` and `github.workflow_sha` describe the caller and must not be used. `check` detects the web app at `web/`, so a `web-directory` other than `web` or empty is not honoured by `check`.
+`ci.yml` sets up Go, Node and pnpm, then runs `go run github.com/ReidMason/devkit/cmd/check@${{ job.workflow_sha }}` with no flags (never `--fix`), so it also runs `pnpm test` in `web/` when `web/package.json` defines a `test` script. `job.workflow_sha` is the commit of the called workflow file, so `check` always matches the workflow's own ref, whatever tag the caller pinned. `github.sha` and `github.workflow_sha` describe the caller and must not be used. `check` detects the web app at `web/`, so a `web-directory` other than `web` or empty is not honoured by `check`.
 
 ## Caller example
 
