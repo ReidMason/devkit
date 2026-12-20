@@ -1,0 +1,37 @@
+import { BreadcrumbLink, BreadcrumbPage, Breadcrumbs, NavItem, PageHeader, Sidebar, SidebarBrand, SidebarNav } from "@reidmason/ui";
+import { pages } from "./pages";
+import { routes } from "./routes";
+import { useHashRoute } from "./use-hash-route";
+
+export function DemoSite() {
+  const current = useHashRoute();
+  const page = pages[current];
+
+  return (
+    <div className="min-h-screen bg-background text-foreground md:flex">
+      <Sidebar>
+        <SidebarBrand>Deckhand</SidebarBrand>
+        <SidebarNav aria-label="Main">
+          {routes.map((route) => (
+            <NavItem key={route.path} href={`#/${route.path}`} active={route.path === current}>
+              {route.label}
+            </NavItem>
+          ))}
+        </SidebarNav>
+      </Sidebar>
+      <main className="grid min-w-0 flex-1 content-start gap-6 p-4 sm:p-8">
+        <PageHeader
+          breadcrumbs={
+            <Breadcrumbs>
+              <BreadcrumbLink href="#/dashboard">Deckhand</BreadcrumbLink>
+              <BreadcrumbPage>{page.title}</BreadcrumbPage>
+            </Breadcrumbs>
+          }
+          title={page.title}
+          description={page.description}
+        />
+        {page.render()}
+      </main>
+    </div>
+  );
+}
