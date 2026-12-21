@@ -26,7 +26,7 @@ const icon = (d: string) => (
   </svg>
 );
 
-function RowActions({ defaultOpen }: { defaultOpen?: boolean }) {
+function RowActions({ defaultOpen, container }: { defaultOpen?: boolean; container?: HTMLElement | null }) {
   return (
     <DropdownMenu defaultOpen={defaultOpen} modal={!defaultOpen}>
       <DropdownMenuTrigger asChild>
@@ -38,7 +38,12 @@ function RowActions({ defaultOpen }: { defaultOpen?: boolean }) {
           </svg>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start">
+      <DropdownMenuContent
+        align="start"
+        container={container}
+        onFocusOutside={defaultOpen ? (e) => e.preventDefault() : undefined}
+        onInteractOutside={defaultOpen ? (e) => e.preventDefault() : undefined}
+      >
         <DropdownMenuItem>
           <DropdownMenuItemIcon>{icon("M2 14l1-4 8-8 3 3-8 8-4 1z")}</DropdownMenuItemIcon>
           Edit
@@ -124,6 +129,15 @@ function Submenu() {
   );
 }
 
+function ForcedOpen() {
+  const [host, setHost] = useState<HTMLDivElement | null>(null);
+  return (
+    <div ref={setHost} className="relative min-h-64">
+      {host && <RowActions defaultOpen container={host} />}
+    </div>
+  );
+}
+
 export default function DropdownMenuDemoPage() {
   return (
     <>
@@ -131,9 +145,7 @@ export default function DropdownMenuDemoPage() {
         <RowActions />
       </Themed>
       <Themed title="Dropdown menu: forced open">
-        <div className="min-h-64">
-          <RowActions defaultOpen />
-        </div>
+        <ForcedOpen />
       </Themed>
       <Themed title="Dropdown menu: checkbox and radio items">
         <Options />

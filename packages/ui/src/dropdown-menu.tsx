@@ -36,14 +36,19 @@ function Svg({ className, children }: { className?: string; children: React.Reac
 
 const indicator = "absolute left-2 inline-flex size-4 items-center justify-center";
 
+export type DropdownMenuContentProps = ComponentProps<typeof MenuPrimitive.Content> & {
+  container?: HTMLElement | null;
+};
+
 export function DropdownMenuContent({
   className,
   sideOffset = 6,
   collisionPadding = 8,
+  container,
   ...props
-}: ComponentProps<typeof MenuPrimitive.Content>) {
+}: DropdownMenuContentProps) {
   return (
-    <MenuPrimitive.Portal>
+    <MenuPrimitive.Portal container={container}>
       <MenuPrimitive.Content
         sideOffset={sideOffset}
         collisionPadding={collisionPadding}

@@ -37,7 +37,7 @@ export function Input({ size = "md", invalid, leading, trailing, className, ...p
   return (
     <div
       data-invalid={isInvalid || undefined}
-      className={cn(adornedShell, controlSize[size], "has-read-only:bg-muted has-read-only:shadow-none", className)}
+      className={cn(adornedShell, controlSize[size], "has-[input:read-only]:bg-muted has-[input:read-only]:shadow-none", className)}
     >
       {leading != null && <span className={cn(adornment, "-ml-0.5")}>{leading}</span>}
       <input {...props} {...controlProps} className={bareField} />
