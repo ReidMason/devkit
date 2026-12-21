@@ -10,8 +10,8 @@ export function List({ empty, header, className, children, ...props }: ListProps
     <ul
       data-slot="list"
       className={cn(
-        "divide-y divide-border overflow-hidden bg-background text-foreground",
-        header ? "rounded-b-lg" : "rounded-lg border border-border",
+        "divide-y divide-border overflow-hidden bg-card text-foreground",
+        header ? "rounded-b-xl" : "rounded-xl border border-border",
         className,
       )}
       {...props}
@@ -21,8 +21,8 @@ export function List({ empty, header, className, children, ...props }: ListProps
   );
   if (!header) return list;
   return (
-    <div data-slot="list-frame" className="rounded-lg border border-border bg-background">
-      <div data-slot="list-header" className="sticky top-0 z-10 rounded-t-lg border-b border-border bg-muted">
+    <div data-slot="list-frame" className="rounded-xl border border-border bg-card">
+      <div data-slot="list-header" className="sticky top-0 z-10 rounded-t-xl border-b border-border bg-muted">
         {header}
       </div>
       {list}

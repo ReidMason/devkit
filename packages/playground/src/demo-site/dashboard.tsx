@@ -14,6 +14,7 @@ import {
   SegmentedControl,
   SortableHead,
   StatusDot,
+  SwapFade,
   Table,
   TableBody,
   TableCell,
@@ -168,14 +169,18 @@ export function Dashboard() {
                 </TabsTrigger>
               </TabsList>
               <TabsContent value="all">
-                <DeploysTable rows={deploys} />
+                <SwapFade swapKey="all">
+                  <DeploysTable rows={deploys} />
+                </SwapFade>
               </TabsContent>
               <TabsContent value="failed">
-                <Text tone="muted">
-                  {failedDeploys
-                    .map((d) => `${d.service} ${d.version}`)
-                    .join(", ")}
-                </Text>
+                <SwapFade swapKey="failed">
+                  <Text tone="muted">
+                    {failedDeploys
+                      .map((d) => `${d.service} ${d.version}`)
+                      .join(", ")}
+                  </Text>
+                </SwapFade>
               </TabsContent>
             </Tabs>
           </CardContent>

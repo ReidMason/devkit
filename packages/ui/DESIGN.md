@@ -164,13 +164,15 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 **Slider.** Single or range. An 8px inset groove, a Toggle-style thumb that scales to 110% while pressed, a 44px touch height, optional value bubble and ticks, and `color` matching Toggle. Horizontal only.
 
 ### Feedback
-**Badge, StatusDot.** Flat chips with a 1px border, `rounded-md`, h-5 or h-6. `subtle` tints the status token and keeps 4.5:1 text; `solid` uses the token with its foreground. Removable badges carry a labelled X. StatusDot must be paired with text or an `aria-label`; the amber dot does not reach 3:1 on its own.
+**Badge, StatusDot.** Flat chips with a 1px border, `rounded-md`, h-5 or h-6. `subtle` tints the status token and keeps 4.5:1 text; `solid` uses the token with its foreground. Status is a simple dot (`dot`), never a glyph icon; the destructive dot pings via StatusDot `pulse`, motion-safe so reduced motion keeps it still. Removable badges carry a labelled X. StatusDot must be paired with text or an `aria-label`; the amber dot does not reach 3:1 on its own.
 
 **Alert, Banner.** Flat, with a 4px left edge in the status token and a 10% tint. Title and description stay in `foreground`; the icon is the token mixed 55% into foreground. Destructive and warning use `role="alert"`, others `role="status"`. Banner is the square, full-width compact form. No motion.
 
 **Toast.** `Toaster` is mounted once; `toast()` is imperative. Overlay surface with a tone icon and a 2px countdown bar that pauses on hover and focus. Bottom-center on mobile, bottom-right on `sm` and up. 250ms rise, swipe to dismiss, error and warning announced assertively.
 
 **Progress, Spinner, Skeleton.** Progress is a flat track with a pill fill and `tone` primary, success, warning or destructive; with no `value` it is an indeterminate sliding segment. Spinner is a `currentColor` ring (Button uses it). Skeleton is a muted block with a soft shimmer sweep that is functional, not decorative, and static under reduced motion.
+
+**SwapFade.** Wraps content that follows a selection (a detail panel, a tab body). When `swapKey` changes it remounts and fades in while rising 4px over 350ms; motion-safe only.
 
 ### Overlays
 **Dialog, ConfirmDialog.** Overlay surface over a 50% foreground scrim; hairline-separated header and footer, only the body scrolls. Sizes sm/md/lg; below `sm` it becomes a bottom-anchored sheet. 200ms scale and fade, no bounce. `dismissible={false}` disables Escape and outside click; ConfirmDialog sets it for destructive tone and while loading, supports async `onConfirm` with a loading button, and can swap the confirm button for HoldToDelete.
@@ -188,7 +190,7 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 
 **Accordion, Collapsible.** A divided list with hairlines and no boxes. Triggers are 44px with optional leading icon and trailing summary; the chevron rotates 180deg and content animates height over 200ms. Collapsible is the standalone version.
 
-**Table.** Flat scroll wrapper (focusable) with a muted uppercase header, hairline row dividers and `comfortable` or `compact` density. Rows highlight on hover; `selected` adds a 10% tint and a 2px inset bar. `numeric` cells are right-aligned with tabular numbers. `SortableHead` sets `aria-sort` and is controlled; there is no built-in sorting.
+**Table.** Flat scroll wrapper (focusable) on the card surface with the xl radius with a muted uppercase header, hairline row dividers and `comfortable` or `compact` density. Rows highlight on hover; `selected` adds a 10% tint and a 2px inset bar. `numeric` cells are right-aligned with tabular numbers. `SortableHead` sets `aria-sort` and is controlled; there is no built-in sorting.
 
 **EmptyState, PageHeader, Breadcrumbs.** EmptyState is a dashed outline (an empty slot on the bench) with an inset icon tile, full or compact. PageHeader has an `h1`, a prose-width description, wrapping actions and a breadcrumbs slot. Breadcrumbs take children so any router's link works through `asChild`, collapse the middle past `maxItems`, and mark the current page.
 
