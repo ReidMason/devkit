@@ -10,6 +10,7 @@ const colorTokens = [
   "input",
   "ring",
   "thumb",
+  "field",
   ...pairNames.flatMap((name) => [name, `${name}-foreground`]),
 ];
 

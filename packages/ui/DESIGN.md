@@ -101,7 +101,7 @@ A cool neutral base with a blue-violet primary. Status colours (destructive, suc
 - **Lilac Mist** (oklch(0.965 0.006 285); dark **Night Violet** oklch(0.15 0.02 285)): the page. Neutrals lean slightly violet.
 - **Card** (oklch(1 0 0); dark oklch(0.215 0.024 285)): raised surface for Card, one step off the page so tiles separate from it. **Ink** (oklch(0.2 0.02 285); dark oklch(0.95 0.01 290)): foreground.
 - **Muted Fog** (oklch(0.94 0.008 285)) and **Dim Text** (oklch(0.5 0.025 285); dark oklch(0.65 0.02 290)): quiet surfaces and secondary text.
-- **Hairline** (oklch(0.89 0.01 285); dark white at 11%): decorative borders. Control boundaries use **Input Edge** (oklch(0.6 0.02 285); dark white at 35%), the Toggle off track and outline border, at 3:1 or better against the page.
+- **Hairline** (oklch(0.89 0.01 285); dark white at 11%): decorative borders. Form control fills (inputs, checkbox, radio) use a `field` token: white in light, the page colour in dark, so they stay a clean well inside a Card and read as a lifted field on the page. Control boundaries use **Input Edge** (oklch(0.6 0.02 285); dark white at 35%), the Toggle off track and outline border, at 3:1 or better against the page.
 
 ### Status
 - **Alarm Red** (oklch(0.48 0.21 27); dark oklch(0.68 0.2 25)): destructive actions. **Go Green** (oklch(0.52 0.14 150); dark oklch(0.7 0.16 150)): success, deep enough for white text at 4.5:1. **Caution Amber** (oklch(0.8 0.16 80)): warning. **Signal Cyan** (oklch(0.5 0.13 230); dark oklch(0.72 0.12 230)): info.
