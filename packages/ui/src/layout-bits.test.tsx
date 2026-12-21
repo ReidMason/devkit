@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { BreadcrumbLink, BreadcrumbPage, Breadcrumbs, Button, EmptyState, PageHeader } from "./index";
+import { BreadcrumbLink, BreadcrumbPage, Breadcrumbs, Button, EmptyState, NavItem, PageHeader, SidebarNav } from "./index";
 
 describe("EmptyState", () => {
   it("renders title, description and action", async () => {
@@ -131,5 +131,19 @@ describe("Breadcrumbs", () => {
       </Breadcrumbs>,
     );
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+});
+
+describe("SidebarNav", () => {
+  it("renders a decorative indicator behind the nav items", () => {
+    const { container } = render(
+      <SidebarNav>
+        <NavItem href="#a" active>Overview</NavItem>
+        <NavItem href="#b">Sync</NavItem>
+      </SidebarNav>,
+    );
+    const indicator = container.querySelector('[data-slot="sidebar-indicator"]');
+    expect(indicator).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
   });
 });

@@ -2,6 +2,7 @@ import { Slot } from "@radix-ui/react-slot";
 import type { ComponentProps } from "react";
 import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
+import { useSlidingIndicator } from "./sliding-indicator";
 
 export type NavItemProps = ComponentProps<"a"> & { asChild?: boolean; active?: boolean };
 
@@ -12,7 +13,7 @@ export function NavItem({ asChild = false, active = false, className, ...props }
       data-slot="nav-item"
       aria-current={active ? "page" : undefined}
       className={cn(
-        "inline-flex h-10 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent-foreground/15 aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground motion-safe:transition-colors md:w-full",
+        "relative z-10 inline-flex h-10 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent-foreground/15 aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground in-data-[slot=sidebar-nav]:aria-[current=page]:bg-transparent motion-safe:transition-colors md:w-full",
         focusRing,
         className,
       )}
@@ -44,13 +45,26 @@ export function SidebarBrand({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
-export function SidebarNav({ className, ...props }: ComponentProps<"nav">) {
+export function SidebarNav({ className, children, ref, ...props }: ComponentProps<"nav">) {
+  const navRef = useSlidingIndicator<HTMLElement>('[aria-current="page"]');
   return (
     <nav
       data-slot="sidebar-nav"
-      className={cn("flex min-w-0 flex-1 flex-row items-center gap-1 overflow-x-auto md:flex-col md:items-stretch md:overflow-visible", className)}
+      ref={(node) => {
+        navRef.current = node;
+        if (typeof ref === "function") ref(node);
+        else if (ref) ref.current = node;
+      }}
+      className={cn("relative flex min-w-0 flex-1 flex-row items-center gap-1 overflow-x-auto md:flex-col md:items-stretch md:overflow-visible", className)}
       {...props}
-    />
+    >
+      <span
+        aria-hidden
+        data-slot="sidebar-indicator"
+        className="pointer-events-none absolute top-0 left-0 h-(--indicator-h) w-(--indicator-w) translate-x-(--indicator-x) translate-y-(--indicator-y) rounded-md bg-accent motion-safe:transition-[translate,width,height] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.25,1,0.5,1)]"
+      />
+      {children}
+    </nav>
   );
 }
 
