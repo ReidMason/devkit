@@ -5,17 +5,17 @@ import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
 
 export const cardVariants = cva(
-  "flex flex-col gap-(--card-pad) rounded-lg border py-(--card-pad) text-foreground",
+  "flex flex-col gap-(--card-pad) rounded-xl border py-(--card-pad) text-card-foreground",
   {
     variants: {
       variant: {
-        default: "border-border bg-background",
+        default: "border-border bg-card",
         muted: "border-border bg-muted",
         interactive: cn(
-          "cursor-pointer border-border bg-background hover:border-input hover:bg-accent/60 active:bg-accent motion-safe:transition-colors motion-safe:duration-200",
+          "cursor-pointer border-border bg-card hover:border-input hover:bg-accent/60 active:bg-accent motion-safe:transition-colors motion-safe:duration-200",
           focusRing,
         ),
-        danger: "gap-0 divide-y divide-destructive/40 border-destructive bg-background py-0",
+        danger: "gap-0 divide-y divide-destructive/40 border-destructive bg-card py-0",
         selected: "border-primary bg-primary/5 ring-1 ring-primary",
       },
       size: {

@@ -4,11 +4,11 @@ description: "A sturdy, tactile shared component set for Reid's apps, driven by 
 colors:
   primary: "oklch(0.46 0.2 265)"
   primary-foreground: "oklch(0.985 0 0)"
-  secondary: "oklch(0.96 0.005 265)"
+  secondary: "oklch(0.94 0.012 285)"
   secondary-foreground: "oklch(0.25 0.02 265)"
   tertiary: "oklch(0.46 0.17 300)"
   tertiary-foreground: "oklch(0.985 0 0)"
-  destructive: "oklch(0.52 0.21 27)"
+  destructive: "oklch(0.48 0.21 27)"
   destructive-foreground: "oklch(0.985 0 0)"
   success: "oklch(0.52 0.14 150)"
   success-foreground: "oklch(0.985 0 0)"
@@ -17,13 +17,15 @@ colors:
   info: "oklch(0.5 0.13 230)"
   info-foreground: "oklch(0.985 0 0)"
   popover: "oklch(1 0 0)"
-  popover-foreground: "oklch(0.145 0 0)"
-  background: "oklch(1 0 0)"
-  foreground: "oklch(0.145 0 0)"
-  muted: "oklch(0.96 0 0)"
-  muted-foreground: "oklch(0.5 0 0)"
+  popover-foreground: "oklch(0.2 0.02 285)"
+  card: "oklch(1 0 0)"
+  card-foreground: "oklch(0.2 0.02 285)"
+  background: "oklch(0.965 0.006 285)"
+  foreground: "oklch(0.2 0.02 285)"
+  muted: "oklch(0.94 0.008 285)"
+  muted-foreground: "oklch(0.5 0.025 285)"
   accent: "oklch(0.94 0.02 265)"
-  border: "oklch(0.9 0 0)"
+  border: "oklch(0.89 0.01 285)"
   ring: "oklch(0.52 0.2 265)"
 typography:
   label:
@@ -32,10 +34,10 @@ typography:
     fontWeight: 500
     lineHeight: "1.25rem"
 rounded:
-  sm: "4px"
-  md: "6px"
-  lg: "8px"
-  xl: "12px"
+  sm: "6px"
+  md: "8px"
+  lg: "10px"
+  xl: "14px"
   full: "9999px"
 spacing:
   sm: "12px"
@@ -90,21 +92,22 @@ A cool neutral base with a blue-violet primary. Status colours (destructive, suc
 - **Bench Indigo** (oklch(0.46 0.2 265); dark oklch(0.665 0.18 265)): primary actions, links, checked Toggle. The focus ring is oklch(0.52 0.2 265) in light and matches primary in dark.
 
 ### Secondary
-- **Soft Slate** (oklch(0.96 0.005 265)): secondary buttons and quiet fills.
+- **Soft Slate** (oklch(0.94 0.012 285); dark oklch(0.27 0.02 285)): secondary buttons and quiet fills.
 
 ### Tertiary
 - **Plum Signal** (oklch(0.46 0.17 300); dark oklch(0.67 0.15 300)): a second emphasis action.
 
 ### Neutral
-- **Paper** (oklch(1 0 0)) and **Graphite** (oklch(0.145 0 0)): background and foreground, swapped in dark mode.
-- **Muted Fog** (oklch(0.96 0 0)) and **Dim Text** (oklch(0.5 0 0)): quiet surfaces and secondary text.
-- **Hairline** (oklch(0.9 0 0); dark white at 12%): decorative borders. Control boundaries use **Input Edge** (oklch(0.66 0 0); dark white at 35%), the Toggle off track and outline border, at 3:1 or better against the page.
+- **Lilac Mist** (oklch(0.965 0.006 285); dark **Night Violet** oklch(0.15 0.02 285)): the page. Neutrals lean slightly violet.
+- **Card** (oklch(1 0 0); dark oklch(0.215 0.024 285)): raised surface for Card, one step off the page so tiles separate from it. **Ink** (oklch(0.2 0.02 285); dark oklch(0.95 0.01 290)): foreground.
+- **Muted Fog** (oklch(0.94 0.008 285)) and **Dim Text** (oklch(0.5 0.025 285); dark oklch(0.65 0.02 290)): quiet surfaces and secondary text.
+- **Hairline** (oklch(0.89 0.01 285); dark white at 11%): decorative borders. Control boundaries use **Input Edge** (oklch(0.6 0.02 285); dark white at 35%), the Toggle off track and outline border, at 3:1 or better against the page.
 
 ### Status
-- **Alarm Red** (oklch(0.52 0.21 27); dark oklch(0.68 0.2 25)): destructive actions. **Go Green** (oklch(0.52 0.14 150); dark oklch(0.7 0.16 150)): success, deep enough for white text at 4.5:1. **Caution Amber** (oklch(0.8 0.16 80)): warning. **Signal Cyan** (oklch(0.5 0.13 230); dark oklch(0.72 0.12 230)): info.
+- **Alarm Red** (oklch(0.48 0.21 27); dark oklch(0.68 0.2 25)): destructive actions. **Go Green** (oklch(0.52 0.14 150); dark oklch(0.7 0.16 150)): success, deep enough for white text at 4.5:1. **Caution Amber** (oklch(0.8 0.16 80)): warning. **Signal Cyan** (oklch(0.5 0.13 230); dark oklch(0.72 0.12 230)): info.
 
 ### Overlay
-- **Popover** (oklch(1 0 0); dark oklch(0.21 0 0), one step above the page) and **Popover Text** (oklch(0.145 0 0); dark oklch(0.985 0 0)): the surface of menus, selects, popovers, dialogs, sheets and toasts.
+- **Popover** (oklch(1 0 0); dark oklch(0.24 0.028 285), one step above the card) and **Popover Text** (oklch(0.2 0.02 285); dark oklch(0.95 0.01 290)): the surface of menus, selects, popovers, dialogs, sheets and toasts.
 
 Tinted surfaces (subtle badges, alerts, banners, toast icons) never put status-coloured text on a tint. They mix the status token 10-18% into the page for the fill and 35-55% into `foreground` for text and icons, so contrast holds in both themes.
 
@@ -139,7 +142,7 @@ Subtly lifted. Buttons are tonal and rely on colour and hover shifts. Overlays a
 **The Shared Surface Rule.** Overlays use `overlaySurface`, `overlayMotion` and `menuItem` from `overlay.ts`; form controls use `controlSurface` and `controlSize` from `control.ts`. New components reuse them rather than restyling.
 
 ## Shapes
-A single `--radius` of 0.5rem drives the scale: sm 4px, md 6px, lg 8px, xl 12px. Buttons use md. Toggle is a full pill. Outline buttons use a 1px input border.
+A single `--radius` of 0.625rem drives the scale: sm 6px, md 8px, lg 10px, xl 14px. Buttons use md; Card uses xl for a softer tile. Toggle is a full pill. Outline buttons use a 1px input border.
 
 ## Components
 ### Buttons
