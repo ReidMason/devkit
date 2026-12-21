@@ -2,12 +2,12 @@ import type { ComponentProps, ElementType } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "./cn";
 
-const headingVariants = cva("font-semibold text-foreground text-balance break-words", {
+const headingVariants = cva("font-medium text-foreground text-balance break-words", {
   variants: {
     size: {
-      display: "text-4xl leading-10 tracking-tight",
-      1: "text-2xl leading-8 tracking-tight",
-      2: "text-xl leading-7 tracking-tight",
+      display: "text-4xl leading-10",
+      1: "text-2xl leading-8",
+      2: "text-xl leading-7",
       3: "text-base leading-6",
       4: "text-sm leading-5",
     },
@@ -66,7 +66,7 @@ export function Eyebrow({ className, ...props }: ComponentProps<"p">) {
   return (
     <p
       data-slot="eyebrow"
-      className={cn("text-xs leading-4 font-semibold tracking-wide text-muted-foreground uppercase", className)}
+      className={cn("text-xs leading-4 font-medium text-muted-foreground", className)}
       {...props}
     />
   );
@@ -98,10 +98,10 @@ export function TextLink({ className, ...props }: ComponentProps<"a">) {
 const proseClasses = [
   "max-w-prose text-sm leading-6 text-foreground text-pretty",
   "[&>*+*]:mt-4",
-  "[&_h1]:text-2xl [&_h1]:leading-8 [&_h1]:font-semibold [&_h1]:tracking-tight",
-  "[&_h2]:text-xl [&_h2]:leading-7 [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:mt-8",
-  "[&_h3]:text-base [&_h3]:leading-6 [&_h3]:font-semibold [&_h3]:mt-6",
-  "[&_h4]:text-sm [&_h4]:font-semibold [&_h4]:mt-6",
+  "[&_h1]:text-2xl [&_h1]:leading-8 [&_h1]:font-medium [&_h1]:tracking-tight",
+  "[&_h2]:text-xl [&_h2]:leading-7 [&_h2]:font-medium [&_h2]:tracking-tight [&_h2]:mt-8",
+  "[&_h3]:text-base [&_h3]:leading-6 [&_h3]:font-medium [&_h3]:mt-6",
+  "[&_h4]:text-sm [&_h4]:font-medium [&_h4]:mt-6",
   "[&_a]:font-medium [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary/40 [&_a]:underline-offset-4 hover:[&_a]:decoration-primary",
   "[&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li+li]:mt-1.5 [&_li]:marker:text-muted-foreground",
   "[&_blockquote]:border-l-2 [&_blockquote]:border-border [&_blockquote]:pl-4 [&_blockquote]:text-muted-foreground",

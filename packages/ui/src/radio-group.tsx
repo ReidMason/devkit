@@ -59,7 +59,7 @@ export function RadioItem({ label, description, variant = "default", id, classNa
 
   const text = (
     <div className="grid gap-0.5">
-      <span id={labelId} className={cn("text-sm leading-5 font-medium", isCard && "font-semibold")}>{label}</span>
+      <span id={labelId} className={cn("text-sm leading-5 font-medium", isCard && "font-medium")}>{label}</span>
       {description ? (
         <span id={descriptionId} className={cn("text-sm text-muted-foreground", isCard && "leading-5")}>
           {description}

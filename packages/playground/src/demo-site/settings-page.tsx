@@ -147,8 +147,10 @@ function HelpCard() {
   return (
     <Card>
       <CardHeader>
-        <Eyebrow>Help</Eyebrow>
-        <Heading level={3}>Working with Deckhand</Heading>
+        <div className="grid gap-1">
+          <Eyebrow>Help</Eyebrow>
+          <Heading level={3}>Working with Deckhand</Heading>
+        </div>
       </CardHeader>
       <CardContent className="grid gap-4">
         <Prose>

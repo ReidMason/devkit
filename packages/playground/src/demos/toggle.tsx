@@ -16,7 +16,7 @@ function FormDemo() {
       <Toggle aria-label="Notifications" name="notify" value="yes" />
       <Button variant="outline">Does not submit</Button>
       <Button type="submit">Submit</Button>
-      <span className="text-sm text-muted-foreground">submitted: {submitted || "nothing"}</span>
+      <span className="font-mono text-xs text-muted-foreground">submitted: {submitted || "nothing"}</span>
     </form>
   );
 }

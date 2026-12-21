@@ -103,7 +103,7 @@ function FormDemo() {
         defaultValue="auto"
       />
       <button type="submit" className="text-sm underline">Submit</button>
-      <span className="text-sm text-muted-foreground">submitted: {submitted || "nothing"}</span>
+      <span className="font-mono text-xs text-muted-foreground">submitted: {submitted || "nothing"}</span>
     </form>
   );
 }

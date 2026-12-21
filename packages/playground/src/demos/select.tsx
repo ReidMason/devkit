@@ -134,7 +134,7 @@ function FormDemo() {
       <button type="submit" className="self-start rounded-md border border-input px-3 py-1.5 text-sm">
         Submit
       </button>
-      <span className="text-sm text-muted-foreground">submitted: {submitted || "nothing"}</span>
+      <span className="font-mono text-xs text-muted-foreground">submitted: {submitted || "nothing"}</span>
     </form>
   );
 }

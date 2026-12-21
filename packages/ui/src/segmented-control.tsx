@@ -41,14 +41,14 @@ export function SegmentedControl({
         else if (ref) ref.current = node;
       }}
       className={cn(
-        "group relative max-w-full gap-0 overflow-x-auto rounded-lg border border-input bg-secondary p-1 shadow-[inset_0_1px_3px_color-mix(in_oklab,var(--foreground)_25%,transparent)]",
+        "group relative max-w-full gap-0 overflow-x-auto rounded-lg border border-border bg-secondary p-1",
         fullWidth ? "flex w-full" : "inline-flex",
         className,
       )}
     >
       <span
         aria-hidden
-        className="pointer-events-none absolute top-1 bottom-1 left-1 w-(--indicator-w) translate-x-[calc(var(--indicator-x)-0.25rem)] rounded-md bg-primary shadow-[0_1px_3px_color-mix(in_oklab,var(--foreground)_40%,transparent)] motion-safe:transition-[translate,width,scale] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.25,1,0.5,1)] motion-safe:group-has-[[role=radio]:active:not(:disabled)]:scale-x-95"
+        className="pointer-events-none absolute top-1 bottom-1 left-1 w-(--indicator-w) translate-x-[calc(var(--indicator-x)-0.25rem)] rounded-md bg-primary shadow-[0_1px_2px_color-mix(in_oklab,var(--foreground)_20%,transparent)] motion-safe:transition-[translate,width,scale] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.25,1,0.5,1)] motion-safe:group-has-[[role=radio]:active:not(:disabled)]:scale-x-95"
       />
       {options.map((option) => (
         <RadioGroup.Item

@@ -96,7 +96,7 @@ type NumericProps = { numeric?: boolean };
 export type TableHeadProps = ComponentProps<"th"> & NumericProps;
 
 const headBase =
-  "h-10 whitespace-nowrap px-(--cell-px) text-left align-middle text-xs font-semibold tracking-wide text-muted-foreground uppercase";
+  "h-10 whitespace-nowrap px-(--cell-px) text-left align-middle text-xs font-medium text-muted-foreground";
 
 export function TableHead({ numeric = false, className, scope = "col", ...props }: TableHeadProps) {
   return (
@@ -156,7 +156,7 @@ export function SortableHead({ sort, onSort, numeric = false, className, childre
       scope="col"
       aria-sort={sort ?? "none"}
       className={cn(
-        "h-10 px-1 align-middle group-data-[sticky-header]/table:sticky group-data-[sticky-header]/table:top-0 group-data-[sticky-header]/table:z-10",
+        "h-10 px-1 text-left align-middle group-data-[sticky-header]/table:sticky group-data-[sticky-header]/table:top-0 group-data-[sticky-header]/table:z-10",
         numeric && "text-right",
         className,
       )}
@@ -166,7 +166,7 @@ export function SortableHead({ sort, onSort, numeric = false, className, childre
         type="button"
         onClick={onSort}
         className={cn(
-          "-my-1 inline-flex min-h-8 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-semibold tracking-wide whitespace-nowrap uppercase",
+          "-my-1 inline-flex min-h-8 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium whitespace-nowrap",
           "text-muted-foreground hover:bg-accent hover:text-foreground motion-safe:transition-colors motion-safe:duration-200",
           sort && "text-foreground",
           numeric && "flex-row-reverse",

@@ -94,7 +94,7 @@ function FormDemo() {
       </RadioGroup>
       <div className="flex flex-wrap items-center gap-4">
         <Button type="submit">Submit</Button>
-        <span className="text-sm text-muted-foreground">submitted: {submitted || "nothing"}</span>
+        <span className="font-mono text-xs text-muted-foreground">submitted: {submitted || "nothing"}</span>
       </div>
     </form>
   );

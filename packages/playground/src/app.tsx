@@ -15,7 +15,7 @@ const demos = Object.entries(
 function Components() {
   return (
     <div className="mx-auto grid max-w-6xl gap-8 p-4 sm:p-8">
-      <h1 className="text-2xl font-bold">UI playground</h1>
+      <h1 className="text-2xl font-medium">UI playground</h1>
       {demos.map(({ default: Demo, title }) => (
         <Demo key={title} />
       ))}
