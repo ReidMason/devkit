@@ -8,7 +8,7 @@ import {
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
-import { deploys, services } from "./data";
+import { deploys, recentChanges, services } from "./data";
 import { DemoSite } from "./demo-site";
 
 const { rendered, actual } = vi.hoisted(() => ({
@@ -170,6 +170,48 @@ describe("DemoSite list page", () => {
   });
 });
 
+describe("DemoSite overview page", () => {
+  function renderOverview() {
+    window.location.hash = "#/overview";
+    render(<DemoSite />);
+    return userEvent.setup();
+  }
+
+  it("marks Overview as the current nav item", () => {
+    renderOverview();
+    const nav = screen.getByRole("navigation", { name: "Main" });
+    expect(within(nav).getByRole("link", { name: "Overview" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  });
+
+  it("shows connection status, the server url and sync activity", () => {
+    renderOverview();
+    expect(screen.getByText("Connected")).toBeInTheDocument();
+    expect(screen.getByText("http://plex.internal:32400")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Sync activity" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Sync now" })).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem").length).toBeGreaterThanOrEqual(
+      recentChanges.length,
+    );
+  });
+
+  it("filters recent changes by kind", async () => {
+    const user = renderOverview();
+    const list = () => screen.getByRole("list", { name: "Recent changes" });
+    expect(within(list()).getAllByRole("listitem")).toHaveLength(
+      recentChanges.length,
+    );
+    await user.click(screen.getByRole("radio", { name: "New" }));
+    expect(within(list()).getAllByRole("listitem")).toHaveLength(
+      recentChanges.filter((c) => c.kind === "new").length,
+    );
+  });
+});
+
 describe("DemoSite states page", () => {
   it("shows loading, empty and error states on the states route", () => {
     window.location.hash = "#/states";
@@ -284,6 +326,7 @@ const revealHiddenContent: Record<string, (user: User) => Promise<void>> = {
       screen.getByRole("button", { name: "Keyboard shortcuts" }),
     );
   },
+  overview: async () => {},
   states: async (user) => {
     await user.click(screen.getByRole("button", { name: "Trigger toast" }));
   },
