@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { Chip, ChipGroup, type ChipGroupProps } from "./chip";
 
@@ -116,6 +117,26 @@ describe("ChipGroup", () => {
     await user.click(chip("Done"));
     expect(onValueChange).toHaveBeenCalledWith("done");
     expect(chip("New to list")).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("stays cleared when a controlled single group is deselected to undefined", async () => {
+    function Controlled() {
+      const [value, setValue] = useState<string | undefined>();
+      return (
+        <ChipGroup type="single" aria-label="Filter" value={value} onValueChange={setValue}>
+          <Chip value="a">A</Chip>
+          <Chip value="b">B</Chip>
+        </ChipGroup>
+      );
+    }
+    const user = userEvent.setup();
+    render(<Controlled />);
+    const a = screen.getByRole("button", { name: "A" });
+    await user.click(a);
+    await user.click(a);
+    expect(a).toHaveAttribute("aria-pressed", "false");
+    await user.click(a);
+    expect(a).toHaveAttribute("aria-pressed", "true");
   });
 
   it("moves focus with arrow keys, wrapping and skipping disabled chips", async () => {

@@ -77,10 +77,11 @@ export type ChipGroupProps = ChipGroupBase &
 export function ChipGroup(props: ChipGroupProps) {
   const { type, value, defaultValue, disabled = false, className, onKeyDown, ...rest } = props;
   const [uncontrolled, setUncontrolled] = useState<readonly string[]>(toList(defaultValue));
-  const selected = value !== undefined ? toList(value) : uncontrolled;
+  const isControlled = "value" in props;
+  const selected = isControlled ? toList(value) : uncontrolled;
 
   function commit(next: string[]) {
-    if (value === undefined) setUncontrolled(next);
+    if (!isControlled) setUncontrolled(next);
     return next;
   }
 
