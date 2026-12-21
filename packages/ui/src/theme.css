@@ -180,6 +180,10 @@
   to { height: 0; opacity: 0; }
 }
 
+@keyframes swap-in {
+  from { opacity: 0; translate: 0 4px; }
+}
+
 @keyframes skeleton-shimmer {
   from { translate: -100% 0; }
   to { translate: 100% 0; }
