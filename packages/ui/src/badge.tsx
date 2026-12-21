@@ -45,6 +45,7 @@ export const badgeVariants = cva(
 export type BadgeProps = ComponentProps<"span"> &
   VariantProps<typeof badgeVariants> & {
     dot?: boolean;
+    /** @deprecated Use `dot` for status. Will be removed in the next major. */
     icon?: ReactNode;
     onRemove?: () => void;
     removeLabel?: string;
@@ -64,7 +65,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span className={cn(badgeVariants({ variant, appearance, size }), onRemove && (size === "sm" ? "pr-0.5" : "pr-1"), className)} {...props}>
-      {dot && <StatusDot size="sm" className="bg-current" />}
+      {dot && <StatusDot size="sm" className="bg-current" pulse={variant === "destructive"} />}
       {icon && (
         <span aria-hidden className="inline-flex shrink-0 [&>svg]:size-3.5">
           {icon}

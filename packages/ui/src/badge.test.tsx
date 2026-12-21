@@ -17,10 +17,30 @@ describe("Badge", () => {
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
-  it("hides the leading dot and icon from assistive tech", () => {
-    render(<Badge dot icon={<svg data-testid="icon" />}>Live</Badge>);
+  it("hides the leading dot from assistive tech", () => {
+    const { container } = render(<Badge dot>Live</Badge>);
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
-    expect(screen.getByTestId("icon").closest("[aria-hidden]")).not.toBeNull();
+    expect(container.querySelector("[aria-hidden]")).not.toBeNull();
+  });
+
+  it("still renders the deprecated icon, hidden from assistive tech", () => {
+    render(<Badge icon={<svg data-testid="i" />}>Synced</Badge>);
+    expect(screen.getByTestId("i").parentElement).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("pulses the dot of a destructive badge, motion-safe", () => {
+    const { container } = render(<Badge dot variant="destructive">Down</Badge>);
+    expect(container.querySelector("[data-pulse]")).toHaveClass("motion-safe:animate-ping");
+  });
+
+  it("keeps the dot still for non-destructive badges", () => {
+    const { container } = render(<Badge dot variant="success">Up</Badge>);
+    expect(container.querySelector("[data-pulse]")).toBeNull();
+  });
+
+  it("does not pulse without a dot", () => {
+    const { container } = render(<Badge variant="destructive">Down</Badge>);
+    expect(container.querySelector("[data-pulse]")).toBeNull();
   });
 
   it("removes with a click on a named button", async () => {

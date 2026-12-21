@@ -101,7 +101,7 @@ A cool neutral base with a blue-violet primary. Status colours (destructive, suc
 - **Lilac Mist** (oklch(0.965 0.006 285); dark **Night Violet** oklch(0.15 0.02 285)): the page. Neutrals lean slightly violet.
 - **Card** (oklch(1 0 0); dark oklch(0.215 0.024 285)): raised surface for Card, one step off the page so tiles separate from it. **Ink** (oklch(0.2 0.02 285); dark oklch(0.95 0.01 290)): foreground.
 - **Muted Fog** (oklch(0.94 0.008 285)) and **Dim Text** (oklch(0.5 0.025 285); dark oklch(0.65 0.02 290)): quiet surfaces and secondary text.
-- **Hairline** (oklch(0.89 0.01 285); dark white at 11%): decorative borders. Control boundaries use **Input Edge** (oklch(0.6 0.02 285); dark white at 35%), the Toggle off track and outline border, at 3:1 or better against the page.
+- **Hairline** (oklch(0.89 0.01 285); dark white at 11%): decorative borders. Form control fills (inputs, checkbox, radio) use a `field` token: white in light, the page colour in dark, so they stay a clean well inside a Card and read as a lifted field on the page. Control boundaries use **Input Edge** (oklch(0.6 0.02 285); dark white at 35%), the Toggle off track and outline border, at 3:1 or better against the page.
 
 ### Status
 - **Alarm Red** (oklch(0.48 0.21 27); dark oklch(0.68 0.2 25)): destructive actions. **Go Green** (oklch(0.52 0.14 150); dark oklch(0.7 0.16 150)): success, deep enough for white text at 4.5:1. **Caution Amber** (oklch(0.8 0.16 80)): warning. **Signal Cyan** (oklch(0.5 0.13 230); dark oklch(0.72 0.12 230)): info.
@@ -135,7 +135,7 @@ Use `Heading`, `Text`, `Eyebrow`, `InlineCode`, `TextLink` and `Prose` rather th
 Controls use fixed heights: sm 32px, md 40px, lg 48px (16px text, others 14px), icon 40px square. Spacing follows the Tailwind 4px scale (horizontal padding 12, 16 and 24px). Components size themselves and leave page layout to the consuming app.
 
 ## Elevation & Depth
-Subtly lifted. Buttons are tonal and rely on colour and hover shifts. Overlays are the one other elevated layer: they use the shared overlay shadow (`0 10px 30px -8px` at 30% foreground) over the Popover surface and a hairline border. Physical controls carry depth: the Toggle track has an inset shadow (`inset 0 1px 3px` at 35% foreground) and its thumb a soft drop shadow (`0 1px 3px` at 40% foreground). HoldToDelete completion emits a 10px ring pulse in the destructive colour.
+Subtly lifted. Buttons are tonal and rely on colour and hover shifts. Overlays are the one other elevated layer: they use the shared overlay shadow (`0 10px 30px -8px` at 35% black) over the Popover surface and a hairline border. Physical controls carry depth: the Toggle track has an inset shadow (`inset 0 1px 3px` at 35% foreground) and its thumb a soft drop shadow (`0 1px 3px` at 40% foreground). HoldToDelete completion emits a 10px ring pulse in the destructive colour.
 
 ### Named Rules
 **The Physical Controls Rule.** Depth belongs to controls you press or drag, and to overlays that float above the page; static surfaces (Card, Alert, Table, Accordion) stay flat with a hairline border.
@@ -164,7 +164,7 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 **Slider.** Single or range. An 8px inset groove, a Toggle-style thumb that scales to 110% while pressed, a 44px touch height, optional value bubble and ticks, and `color` matching Toggle. Horizontal only.
 
 ### Feedback
-**Badge, StatusDot.** Flat chips with a 1px border, `rounded-md`, h-5 or h-6. `subtle` tints the status token and keeps 4.5:1 text; `solid` uses the token with its foreground. Removable badges carry a labelled X. StatusDot must be paired with text or an `aria-label`; the amber dot does not reach 3:1 on its own.
+**Badge, StatusDot.** Flat chips with a 1px border, `rounded-md`, h-5 or h-6. `subtle` tints the status token and keeps 4.5:1 text; `solid` uses the token with its foreground. Status is a simple dot (`dot`), never a glyph icon; the destructive dot pings via StatusDot `pulse`, motion-safe so reduced motion keeps it still. Removable badges carry a labelled X. StatusDot must be paired with text or an `aria-label`; the amber dot does not reach 3:1 on its own.
 
 **Alert, Banner.** Flat, with a 4px left edge in the status token and a 10% tint. Title and description stay in `foreground`; the icon is the token mixed 55% into foreground. Destructive and warning use `role="alert"`, others `role="status"`. Banner is the square, full-width compact form. No motion.
 
@@ -172,8 +172,10 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 
 **Progress, Spinner, Skeleton.** Progress is a flat track with a pill fill and `tone` primary, success, warning or destructive; with no `value` it is an indeterminate sliding segment. Spinner is a `currentColor` ring (Button uses it). Skeleton is a muted block with a soft shimmer sweep that is functional, not decorative, and static under reduced motion.
 
+**SwapFade.** Wraps content that follows a selection (a detail panel, a tab body). When `swapKey` changes it remounts and fades in while rising 4px over 350ms; motion-safe only.
+
 ### Overlays
-**Dialog, ConfirmDialog.** Overlay surface over a 50% foreground scrim; hairline-separated header and footer, only the body scrolls. Sizes sm/md/lg; below `sm` it becomes a bottom-anchored sheet. 200ms scale and fade, no bounce. `dismissible={false}` disables Escape and outside click; ConfirmDialog sets it for destructive tone and while loading, supports async `onConfirm` with a loading button, and can swap the confirm button for HoldToDelete.
+**Dialog, ConfirmDialog.** Overlay surface over a 55% black scrim; hairline-separated header and footer, only the body scrolls. Sizes sm/md/lg; below `sm` it becomes a bottom-anchored sheet. 200ms scale and fade, no bounce. `dismissible={false}` disables Escape and outside click; ConfirmDialog sets it for destructive tone and while loading, supports async `onConfirm` with a loading button, and can swap the confirm button for HoldToDelete.
 
 **Sheet.** A Dialog-based panel from the right, left, top or bottom, sliding in 250ms with a scrim. Sticky footer that respects the safe area, 40px close button, decorative drag handle on the bottom side. Use a Sheet for secondary tasks that keep page context and a Dialog for blocking decisions. Always give it a title.
 
@@ -186,9 +188,11 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 
 **Tabs, SegmentedControl.** Tabs have a hairline under the list and a 2px primary indicator that slides over 300ms; triggers are 44px, the list scrolls on overflow, and `count` shows a pill. SegmentedControl is a physical track (Input Edge, inset) with a primary thumb that slides and squeezes while pressed; 2 to 5 options, sm/md/lg, native form value.
 
+**List.** A divided list on the card surface with the xl radius and a hairline border; an optional header sits on the muted fill.
+
 **Accordion, Collapsible.** A divided list with hairlines and no boxes. Triggers are 44px with optional leading icon and trailing summary; the chevron rotates 180deg and content animates height over 200ms. Collapsible is the standalone version.
 
-**Table.** Flat scroll wrapper (focusable) with a muted uppercase header, hairline row dividers and `comfortable` or `compact` density. Rows highlight on hover; `selected` adds a 10% tint and a 2px inset bar. `numeric` cells are right-aligned with tabular numbers. `SortableHead` sets `aria-sort` and is controlled; there is no built-in sorting.
+**Table.** Flat scroll wrapper (focusable) on the card surface with the xl radius, a muted uppercase header, hairline row dividers and `comfortable` or `compact` density. Rows highlight on hover; `selected` adds a 10% tint and a 2px inset bar. `numeric` cells are right-aligned with tabular numbers. `SortableHead` sets `aria-sort` and is controlled; there is no built-in sorting.
 
 **EmptyState, PageHeader, Breadcrumbs.** EmptyState is a dashed outline (an empty slot on the bench) with an inset icon tile, full or compact. PageHeader has an `h1`, a prose-width description, wrapping actions and a breadcrumbs slot. Breadcrumbs take children so any router's link works through `asChild`, collapse the middle past `maxItems`, and mark the current page.
 

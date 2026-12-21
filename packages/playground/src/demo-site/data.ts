@@ -90,3 +90,24 @@ export const deployTone = {
   running: "info",
   failed: "destructive",
 } as const;
+
+export type RecentChange = {
+  title: string;
+  kind: "updated" | "new";
+  change: string;
+};
+
+export const recentChanges: RecentChange[] = [
+  { title: "That Time I Got Reincarnated as a Slime Season 4", kind: "updated", change: "10 to 15" },
+  { title: "My Dress-Up Darling Season 2", kind: "updated", change: "6 to 6" },
+  { title: "Fool Night", kind: "updated", change: "3 to 7" },
+  { title: "The Apothecary Diaries", kind: "new", change: "new to 24" },
+  { title: "Reincarnated as a Sword", kind: "new", change: "new to 12" },
+];
+
+export const overview = {
+  plexAccount: "SkippyTheSnake",
+  serverUrl: "http://plex.internal:32400",
+  lastSync: "21/12/2026, 00:36:05",
+  nextSync: "22/12/2026, 00:00:00",
+};
