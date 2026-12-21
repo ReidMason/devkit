@@ -190,7 +190,7 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 
 **Accordion, Collapsible.** A divided list with hairlines and no boxes. Triggers are 44px with optional leading icon and trailing summary; the chevron rotates 180deg and content animates height over 200ms. Collapsible is the standalone version.
 
-**Table.** Flat scroll wrapper (focusable) with a muted uppercase header, hairline row dividers and `comfortable` or `compact` density. Rows highlight on hover; `selected` adds a 10% tint and a 2px inset bar. `numeric` cells are right-aligned with tabular numbers. `SortableHead` sets `aria-sort` and is controlled; there is no built-in sorting.
+**Table.** Flat scroll wrapper (focusable) on the card surface with the xl radius with a muted uppercase header, hairline row dividers and `comfortable` or `compact` density. Rows highlight on hover; `selected` adds a 10% tint and a 2px inset bar. `numeric` cells are right-aligned with tabular numbers. `SortableHead` sets `aria-sort` and is controlled; there is no built-in sorting.
 
 **EmptyState, PageHeader, Breadcrumbs.** EmptyState is a dashed outline (an empty slot on the bench) with an inset icon tile, full or compact. PageHeader has an `h1`, a prose-width description, wrapping actions and a breadcrumbs slot. Breadcrumbs take children so any router's link works through `asChild`, collapse the middle past `maxItems`, and mark the current page.
 
