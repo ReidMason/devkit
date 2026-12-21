@@ -164,7 +164,7 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 **Slider.** Single or range. An 8px inset groove, a Toggle-style thumb that scales to 110% while pressed, a 44px touch height, optional value bubble and ticks, and `color` matching Toggle. Horizontal only.
 
 ### Feedback
-**Badge, StatusDot.** Flat chips with a 1px border, `rounded-md`, h-5 or h-6. `subtle` tints the status token and keeps 4.5:1 text; `solid` uses the token with its foreground. Removable badges carry a labelled X. StatusDot must be paired with text or an `aria-label`; the amber dot does not reach 3:1 on its own.
+**Badge, StatusDot.** Flat chips with a 1px border, `rounded-md`, h-5 or h-6. `subtle` tints the status token and keeps 4.5:1 text; `solid` uses the token with its foreground. Status is a simple dot (`dot`), never a glyph icon; the destructive dot pings via StatusDot `pulse`, motion-safe so reduced motion keeps it still. Removable badges carry a labelled X. StatusDot must be paired with text or an `aria-label`; the amber dot does not reach 3:1 on its own.
 
 **Alert, Banner.** Flat, with a 4px left edge in the status token and a 10% tint. Title and description stay in `foreground`; the icon is the token mixed 55% into foreground. Destructive and warning use `role="alert"`, others `role="status"`. Banner is the square, full-width compact form. No motion.
 

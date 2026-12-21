@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps } from "react";
 import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
 import { StatusDot } from "./status-dot";
@@ -45,7 +45,6 @@ export const badgeVariants = cva(
 export type BadgeProps = ComponentProps<"span"> &
   VariantProps<typeof badgeVariants> & {
     dot?: boolean;
-    icon?: ReactNode;
     onRemove?: () => void;
     removeLabel?: string;
   };
@@ -55,7 +54,6 @@ export function Badge({
   appearance,
   size,
   dot = false,
-  icon,
   onRemove,
   removeLabel = "Remove",
   className,
@@ -64,12 +62,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span className={cn(badgeVariants({ variant, appearance, size }), onRemove && (size === "sm" ? "pr-0.5" : "pr-1"), className)} {...props}>
-      {dot && <StatusDot size="sm" className="bg-current" />}
-      {icon && (
-        <span aria-hidden className="inline-flex shrink-0 [&>svg]:size-3.5">
-          {icon}
-        </span>
-      )}
+      {dot && <StatusDot size="sm" className="bg-current" pulse={variant === "destructive"} />}
       {children}
       {onRemove && (
         <button
