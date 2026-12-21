@@ -15,8 +15,8 @@ function Shell() {
           <NavItem href="#settings">Settings</NavItem>
         </SidebarNav>
         <SidebarFooter>
-          <span className="truncate text-xs text-muted-foreground">reid@example.com</span>
-          <Button variant="ghost" size="sm">
+          <span className="truncate px-3 text-xs text-muted-foreground">reid@example.com</span>
+          <Button variant="ghost" size="sm" className="justify-start px-3">
             Sign out
           </Button>
         </SidebarFooter>
