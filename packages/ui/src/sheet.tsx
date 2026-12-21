@@ -16,11 +16,11 @@ const sheetVariants = cva(
     variants: {
       side: {
         right:
-          "inset-y-0 right-0 w-full border-l border-border [--sheet-from-x:100%] shadow-[-10px_0_30px_-8px_color-mix(in_oklab,var(--foreground)_30%,transparent)]",
-        left: "inset-y-0 left-0 w-full border-r border-border [--sheet-from-x:-100%] shadow-[10px_0_30px_-8px_color-mix(in_oklab,var(--foreground)_30%,transparent)]",
-        top: "inset-x-0 top-0 max-h-[85dvh] border-b border-border [--sheet-from-y:-100%] shadow-[0_10px_30px_-8px_color-mix(in_oklab,var(--foreground)_30%,transparent)]",
+          "inset-y-0 right-0 w-full border-l border-border [--sheet-from-x:100%] shadow-[-10px_0_30px_-8px_color-mix(in_oklab,black_35%,transparent)]",
+        left: "inset-y-0 left-0 w-full border-r border-border [--sheet-from-x:-100%] shadow-[10px_0_30px_-8px_color-mix(in_oklab,black_35%,transparent)]",
+        top: "inset-x-0 top-0 max-h-[85dvh] border-b border-border [--sheet-from-y:-100%] shadow-[0_10px_30px_-8px_color-mix(in_oklab,black_35%,transparent)]",
         bottom:
-          "inset-x-0 bottom-0 max-h-[85dvh] rounded-t-xl border-t border-border [--sheet-from-y:100%] shadow-[0_-10px_30px_-8px_color-mix(in_oklab,var(--foreground)_30%,transparent)]",
+          "inset-x-0 bottom-0 max-h-[85dvh] rounded-t-xl border-t border-border [--sheet-from-y:100%] shadow-[0_-10px_30px_-8px_color-mix(in_oklab,black_35%,transparent)]",
       },
       size: { sm: "", md: "", lg: "" },
     },

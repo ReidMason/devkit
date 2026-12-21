@@ -50,7 +50,7 @@ export function DialogContent({
     <DialogPrimitive.Portal container={container}>
       <DialogPrimitive.Overlay
         data-slot="dialog-overlay"
-        className="fixed inset-0 z-50 bg-foreground/50 motion-safe:data-[state=open]:animate-[dialog-fade-in_200ms_ease-out] motion-safe:data-[state=closed]:animate-[dialog-fade-out_150ms_ease-in]"
+        className="fixed inset-0 z-50 bg-[color-mix(in_oklab,black_55%,transparent)] motion-safe:data-[state=open]:animate-[dialog-fade-in_200ms_ease-out] motion-safe:data-[state=closed]:animate-[dialog-fade-out_150ms_ease-in]"
       />
       <DialogPrimitive.Content
         data-slot="dialog-content"

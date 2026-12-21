@@ -1,5 +1,5 @@
 export const overlaySurface =
-  "z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-[0_10px_30px_-8px_color-mix(in_oklab,var(--foreground)_30%,transparent)]";
+  "z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-[0_10px_30px_-8px_color-mix(in_oklab,black_35%,transparent)]";
 
 export const overlayMotion =
   "motion-safe:data-[state=open]:animate-[overlay-in_150ms_ease-out] motion-safe:data-[state=closed]:animate-[overlay-out_100ms_ease-in]";
