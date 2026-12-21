@@ -47,14 +47,19 @@ function GeneralCard() {
     <Card>
       <CardHeader divided>
         <CardTitle>General</CardTitle>
-        <CardDescription>How your workspace appears to the team.</CardDescription>
+        <CardDescription>
+          How your workspace appears to the team.
+        </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
         <Field label="Workspace name" hint="Shown in the sidebar" required>
           <Input defaultValue="Acme Deploys" />
         </Field>
         <Field label="Description" hint="Optional">
-          <Textarea autoGrow defaultValue="Deploys and services for the platform team." />
+          <Textarea
+            autoGrow
+            defaultValue="Deploys and services for the platform team."
+          />
         </Field>
         <Field label="Region">
           <Select defaultValue="eu-west">
@@ -70,7 +75,9 @@ function GeneralCard() {
               <SelectGroup>
                 <SelectLabel>Rest of world</SelectLabel>
                 <SelectItem value="us-east">US East (Virginia)</SelectItem>
-                <SelectItem value="ap-south">Asia Pacific (Singapore)</SelectItem>
+                <SelectItem value="ap-south">
+                  Asia Pacific (Singapore)
+                </SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
@@ -109,14 +116,26 @@ function DeploysCard() {
           />
         </div>
         <RadioGroup aria-label="Deploy strategy" defaultValue="rolling">
-          <RadioItem value="rolling" label="Rolling" description="Replace instances one at a time." />
-          <RadioItem value="blue-green" label="Blue/green" description="Switch traffic after the new stack is healthy." />
+          <RadioItem
+            value="rolling"
+            label="Rolling"
+            description="Replace instances one at a time."
+          />
+          <RadioItem
+            value="blue-green"
+            label="Blue/green"
+            description="Switch traffic after the new stack is healthy."
+          />
         </RadioGroup>
-        <Checkbox label="Require approval for production" description="A teammate must approve before prod deploys." />
+        <Checkbox
+          label="Require approval for production"
+          description="A teammate must approve before prod deploys."
+        />
         <Collapsible>
           <CollapsibleTrigger>Advanced</CollapsibleTrigger>
           <CollapsibleContent>
-            Deploys time out after 15 minutes. Override with <InlineCode>DEPLOY_TIMEOUT</InlineCode> in the service config.
+            Deploys time out after 15 minutes. Override with{" "}
+            <InlineCode>DEPLOY_TIMEOUT</InlineCode> in the service config.
           </CollapsibleContent>
         </Collapsible>
       </CardContent>
@@ -134,8 +153,9 @@ function HelpCard() {
       <CardContent className="grid gap-4">
         <Prose>
           <p>
-            Settings apply to every service in the workspace. Read the <TextLink href="#/list">services list</TextLink> to
-            see what each one inherits.
+            Settings apply to every service in the workspace. Read the{" "}
+            <TextLink href="#/list">services list</TextLink> to see what each
+            one inherits.
           </p>
         </Prose>
         <Separator />
@@ -170,7 +190,9 @@ function DangerCard() {
         <div className="grid gap-0.5">
           <span className="font-semibold">Delete workspace</span>
           <span className="text-muted-foreground">
-            {deleted ? "Workspace deleted." : "Remove this workspace, its services and deploy history."}
+            {deleted
+              ? "Workspace deleted."
+              : "Remove this workspace, its services and deploy history."}
           </span>
         </div>
         <HoldToDelete size="sm" onComplete={() => setDeleted(true)}>

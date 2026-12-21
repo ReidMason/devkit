@@ -1,11 +1,14 @@
 import { Button } from "@reidmason/ui";
 import type { ComponentType } from "react";
 import { DemoSite } from "./demo-site/demo-site";
-import { useHashView } from "./demo-site/use-hash-route";
+import { defaultRoute, routeHash } from "./demo-site/routes";
+import { useHashView } from "./demo-site/use-hash-view";
 
 type DemoModule = { default: ComponentType; title: string };
 
-const demos = Object.entries(import.meta.glob<DemoModule>("./demos/*.tsx", { eager: true }))
+const demos = Object.entries(
+  import.meta.glob<DemoModule>("./demos/*.tsx", { eager: true }),
+)
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, mod]) => mod);
 
@@ -25,10 +28,20 @@ export function App() {
   return (
     <div className="min-h-screen">
       <nav aria-label="View" className="flex gap-2 border-b border-border p-2">
-        <Button size="sm" variant={view === "components" ? "secondary" : "ghost"} aria-pressed={view === "components"} onClick={() => (window.location.hash = "")}>
+        <Button
+          size="sm"
+          variant={view === "components" ? "secondary" : "ghost"}
+          aria-pressed={view === "components"}
+          onClick={() => (window.location.hash = "")}
+        >
           Components
         </Button>
-        <Button size="sm" variant={view === "demo" ? "secondary" : "ghost"} aria-pressed={view === "demo"} onClick={() => (window.location.hash = "#/dashboard")}>
+        <Button
+          size="sm"
+          variant={view === "demo" ? "secondary" : "ghost"}
+          aria-pressed={view === "demo"}
+          onClick={() => (window.location.hash = routeHash(defaultRoute))}
+        >
           Demo site
         </Button>
       </nav>

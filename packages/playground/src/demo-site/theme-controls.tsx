@@ -1,4 +1,11 @@
-import { Button, Popover, PopoverContent, PopoverTrigger, Slider, Toggle } from "@reidmason/ui";
+import {
+  Button,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Slider,
+  Toggle,
+} from "@reidmason/ui";
 import { useEffect, useState } from "react";
 
 const accents = [
@@ -9,41 +16,58 @@ const accents = [
 ];
 
 const defaultRadius = 0.5;
-const root = () => document.documentElement;
+const documentRoot = () => document.documentElement;
 
 function setVars(vars: Record<string, string | null>) {
   for (const [name, value] of Object.entries(vars)) {
-    if (value === null) root().style.removeProperty(name);
-    else root().style.setProperty(name, value);
+    if (value === null) documentRoot().style.removeProperty(name);
+    else documentRoot().style.setProperty(name, value);
   }
 }
 
 export function ThemeControls() {
-  const [dark, setDark] = useState(() => root().classList.contains("dark"));
+  const [dark, setDark] = useState(() =>
+    documentRoot().classList.contains("dark"),
+  );
   const [hue, setHue] = useState<number | null>(null);
   const [radius, setRadius] = useState(defaultRadius);
 
   useEffect(() => {
-    root().classList.toggle("dark", dark);
+    documentRoot().classList.toggle("dark", dark);
   }, [dark]);
 
   useEffect(() => {
     if (hue === null) return;
+    // Deliberate retheming demo exception to Token Only: hard-coded oklch accents.
     const accent = dark ? `oklch(0.665 0.18 ${hue})` : `oklch(0.46 0.2 ${hue})`;
-    setVars({ "--primary": accent, "--ring": accent });
+    const onAccent = dark ? "oklch(0 0 0)" : "oklch(0.985 0 0)";
+    setVars({
+      "--primary": accent,
+      "--ring": accent,
+      "--primary-foreground": onAccent,
+    });
   }, [hue, dark]);
 
   const reset = () => {
     setHue(null);
     setRadius(defaultRadius);
-    setVars({ "--primary": null, "--ring": null, "--radius": null });
+    setVars({
+      "--primary": null,
+      "--ring": null,
+      "--primary-foreground": null,
+      "--radius": null,
+    });
   };
 
   return (
     <div className="flex items-center gap-3">
       <label className="flex items-center gap-2 text-sm">
         Dark mode
-        <Toggle checked={dark} onCheckedChange={setDark} aria-label="Dark mode" />
+        <Toggle
+          checked={dark}
+          onCheckedChange={setDark}
+          aria-label="Dark mode"
+        />
       </label>
       <Popover>
         <PopoverTrigger asChild>

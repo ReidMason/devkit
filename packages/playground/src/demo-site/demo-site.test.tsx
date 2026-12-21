@@ -6,12 +6,38 @@ import {
   within,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it } from "vitest";
-import * as ui from "@reidmason/ui";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createElement } from "react";
 import { deploys, services } from "./data";
 import { DemoSite } from "./demo-site";
 
-const routes = ["dashboard", "settings", "list", "states"];
+const { rendered, actual } = vi.hoisted(() => ({
+  rendered: new Set<string>(),
+  actual: {} as Record<string, unknown>,
+}));
+
+vi.mock("@reidmason/ui", async (importOriginal) => {
+  const original = await importOriginal<Record<string, unknown>>();
+  Object.assign(actual, original);
+  const wrapped = Object.fromEntries(
+    Object.entries(original).map(([name, value]) => {
+      const renderable =
+        typeof value === "function" ||
+        (typeof value === "object" && value !== null && "$$typeof" in value);
+      if (!/^[A-Z]/.test(name) || !renderable) return [name, value];
+      const Wrapper = (props: object) => {
+        rendered.add(name);
+        return createElement(value as never, props);
+      };
+      return [name, Wrapper];
+    }),
+  );
+  return wrapped;
+});
+
+import { routes as routeTable } from "./routes";
+
+const routes = routeTable.map((route) => route.path);
 
 afterEach(() => {
   cleanup();
@@ -159,6 +185,17 @@ describe("DemoSite states page", () => {
       screen.getByRole("button", { name: "Trigger toast" }),
     ).toBeInTheDocument();
   });
+
+  it("shows a spinner and skeleton placeholders while deploys load", () => {
+    window.location.hash = "#/states";
+    render(<DemoSite />);
+    const loading = screen.getByRole("status", { name: "Loading deploys" });
+    expect(loading).toBeInTheDocument();
+    expect(loading.closest("[aria-busy]")).not.toBeNull();
+    expect(
+      document.querySelectorAll("[data-skeleton]").length,
+    ).toBeGreaterThanOrEqual(deploys.length);
+  });
 });
 
 describe("DemoSite theme controls", () => {
@@ -196,6 +233,10 @@ describe("DemoSite theme controls", () => {
       root.style.getPropertyValue("--primary"),
     );
 
+    expect(root.style.getPropertyValue("--primary-foreground")).toBe(
+      "oklch(0.985 0 0)",
+    );
+
     fireEvent.keyDown(screen.getByRole("slider", { name: "Radius" }), {
       key: "End",
     });
@@ -204,32 +245,89 @@ describe("DemoSite theme controls", () => {
     await userEvent.click(screen.getByRole("button", { name: "Reset tweaks" }));
     expect(root.style.getPropertyValue("--primary")).toBe("");
     expect(root.style.getPropertyValue("--ring")).toBe("");
+    expect(root.style.getPropertyValue("--primary-foreground")).toBe("");
     expect(root.style.getPropertyValue("--radius")).toBe("");
+  });
+
+  it("pairs the dark accent with a dark foreground", async () => {
+    render(<DemoSite />);
+    await userEvent.click(screen.getByRole("switch", { name: "Dark mode" }));
+    await userEvent.click(screen.getByRole("button", { name: "Tweak theme" }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Accent Teal" }),
+    );
+    expect(root.style.getPropertyValue("--primary-foreground")).toBe(
+      "oklch(0 0 0)",
+    );
   });
 });
 
-const siteSources = import.meta.glob<string>(
-  ["./*.tsx", "!./*.test.tsx"],
-  { query: "?raw", import: "default", eager: true },
-);
+type User = ReturnType<typeof userEvent.setup>;
 
-function importedFromUi(source: string) {
-  const names = new Set<string>();
-  for (const [, list] of source.matchAll(
-    /import\s*\{([^}]*)\}\s*from\s*"@reidmason\/ui"/g,
-  )) {
-    for (const entry of list.split(",")) {
-      const name = entry.trim().split(/\s+as\s+/)[0];
-      if (name && !name.startsWith("type ")) names.add(name);
-    }
-  }
-  return names;
+async function openAndDismiss(
+  user: User,
+  trigger: string,
+  expected: { role: string; name: string },
+) {
+  await user.click(screen.getByRole("button", { name: trigger }));
+  await screen.findByRole(expected.role, { name: expected.name });
+  await user.keyboard("{Escape}");
 }
 
+const revealHiddenContent: Record<string, (user: User) => Promise<void>> = {
+  dashboard: async (user) => {
+    await user.click(screen.getByRole("tab", { name: /Failed/ }));
+  },
+  settings: async (user) => {
+    await user.click(screen.getByRole("button", { name: "Advanced" }));
+    await user.click(
+      screen.getByRole("button", { name: "Keyboard shortcuts" }),
+    );
+  },
+  states: async (user) => {
+    await user.click(screen.getByRole("button", { name: "Trigger toast" }));
+  },
+  list: async (user) => {
+    await openAndDismiss(user, "New service", {
+      role: "dialog",
+      name: "New service",
+    });
+    await openAndDismiss(user, "Activity", {
+      role: "dialog",
+      name: "Recent activity",
+    });
+    await openAndDismiss(user, "About search", {
+      role: "dialog",
+      name: "About search",
+    });
+    await user.click(screen.getByRole("button", { name: "View billing" }));
+    await screen.findByRole("dialog", { name: "billing" });
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("checkbox", { name: "Select billing" }));
+    await openAndDismiss(user, "Restart selected", {
+      role: "dialog",
+      name: "Restart selected services?",
+    });
+    await user.click(screen.getByRole("button", { name: "View" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Export" }));
+    await screen.findByRole("menuitem", { name: /CSV/ });
+    await user.keyboard("{Escape}{Escape}");
+  },
+};
+
 describe("DemoSite component coverage", () => {
-  it("uses every UI package component on at least one page", () => {
-    const used = new Set(Object.values(siteSources).flatMap((s) => [...importedFromUi(s)]));
-    const components = Object.keys(ui).filter((name) => /^[A-Z]/.test(name));
-    expect(components.filter((name) => !used.has(name))).toEqual([]);
+  it("renders every UI package component across the pages", async () => {
+    const user = userEvent.setup();
+    for (const route of routes) {
+      window.location.hash = `#/${route}`;
+      const { unmount } = render(<DemoSite />);
+      await revealHiddenContent[route](user);
+      unmount();
+      cleanup();
+    }
+    const components = Object.keys(actual).filter((name) =>
+      /^[A-Z]/.test(name),
+    );
+    expect(components.filter((name) => !rendered.has(name))).toEqual([]);
   });
 });
