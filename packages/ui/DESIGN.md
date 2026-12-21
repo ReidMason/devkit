@@ -172,6 +172,8 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 
 **Progress, Spinner, Skeleton.** Progress is a flat track with a pill fill and `tone` primary, success, warning or destructive; with no `value` it is an indeterminate sliding segment. Spinner is a `currentColor` ring (Button uses it). Skeleton is a muted block with a soft shimmer sweep that is functional, not decorative, and static under reduced motion.
 
+**SwapFade.** Wraps content that follows a selection (a detail panel, a tab body). When `swapKey` changes it remounts and fades in while rising 4px over 350ms; motion-safe only.
+
 ### Overlays
 **Dialog, ConfirmDialog.** Overlay surface over a 50% foreground scrim; hairline-separated header and footer, only the body scrolls. Sizes sm/md/lg; below `sm` it becomes a bottom-anchored sheet. 200ms scale and fade, no bounce. `dismissible={false}` disables Escape and outside click; ConfirmDialog sets it for destructive tone and while loading, supports async `onConfirm` with a loading button, and can swap the confirm button for HoldToDelete.
 
