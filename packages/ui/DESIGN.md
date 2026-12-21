@@ -135,7 +135,7 @@ Use `Heading`, `Text`, `Eyebrow`, `InlineCode`, `TextLink` and `Prose` rather th
 Controls use fixed heights: sm 32px, md 40px, lg 48px (16px text, others 14px), icon 40px square. Spacing follows the Tailwind 4px scale (horizontal padding 12, 16 and 24px). Components size themselves and leave page layout to the consuming app.
 
 ## Elevation & Depth
-Subtly lifted. Buttons are tonal and rely on colour and hover shifts. Overlays are the one other elevated layer: they use the shared overlay shadow (`0 10px 30px -8px` at 30% foreground) over the Popover surface and a hairline border. Physical controls carry depth: the Toggle track has an inset shadow (`inset 0 1px 3px` at 35% foreground) and its thumb a soft drop shadow (`0 1px 3px` at 40% foreground). HoldToDelete completion emits a 10px ring pulse in the destructive colour.
+Subtly lifted. Buttons are tonal and rely on colour and hover shifts. Overlays are the one other elevated layer: they use the shared overlay shadow (`0 10px 30px -8px` at 35% black) over the Popover surface and a hairline border. Physical controls carry depth: the Toggle track has an inset shadow (`inset 0 1px 3px` at 35% foreground) and its thumb a soft drop shadow (`0 1px 3px` at 40% foreground). HoldToDelete completion emits a 10px ring pulse in the destructive colour.
 
 ### Named Rules
 **The Physical Controls Rule.** Depth belongs to controls you press or drag, and to overlays that float above the page; static surfaces (Card, Alert, Table, Accordion) stay flat with a hairline border.
@@ -175,7 +175,7 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 **SwapFade.** Wraps content that follows a selection (a detail panel, a tab body). When `swapKey` changes it remounts and fades in while rising 4px over 350ms; motion-safe only.
 
 ### Overlays
-**Dialog, ConfirmDialog.** Overlay surface over a 50% foreground scrim; hairline-separated header and footer, only the body scrolls. Sizes sm/md/lg; below `sm` it becomes a bottom-anchored sheet. 200ms scale and fade, no bounce. `dismissible={false}` disables Escape and outside click; ConfirmDialog sets it for destructive tone and while loading, supports async `onConfirm` with a loading button, and can swap the confirm button for HoldToDelete.
+**Dialog, ConfirmDialog.** Overlay surface over a 55% black scrim; hairline-separated header and footer, only the body scrolls. Sizes sm/md/lg; below `sm` it becomes a bottom-anchored sheet. 200ms scale and fade, no bounce. `dismissible={false}` disables Escape and outside click; ConfirmDialog sets it for destructive tone and while loading, supports async `onConfirm` with a loading button, and can swap the confirm button for HoldToDelete.
 
 **Sheet.** A Dialog-based panel from the right, left, top or bottom, sliding in 250ms with a scrim. Sticky footer that respects the safe area, 40px close button, decorative drag handle on the bottom side. Use a Sheet for secondary tasks that keep page context and a Dialog for blocking decisions. Always give it a title.
 
@@ -188,9 +188,11 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 
 **Tabs, SegmentedControl.** Tabs have a hairline under the list and a 2px primary indicator that slides over 300ms; triggers are 44px, the list scrolls on overflow, and `count` shows a pill. SegmentedControl is a physical track (Input Edge, inset) with a primary thumb that slides and squeezes while pressed; 2 to 5 options, sm/md/lg, native form value.
 
+**List.** A divided list on the card surface with the xl radius and a hairline border; an optional header sits on the muted fill.
+
 **Accordion, Collapsible.** A divided list with hairlines and no boxes. Triggers are 44px with optional leading icon and trailing summary; the chevron rotates 180deg and content animates height over 200ms. Collapsible is the standalone version.
 
-**Table.** Flat scroll wrapper (focusable) on the card surface with the xl radius with a muted uppercase header, hairline row dividers and `comfortable` or `compact` density. Rows highlight on hover; `selected` adds a 10% tint and a 2px inset bar. `numeric` cells are right-aligned with tabular numbers. `SortableHead` sets `aria-sort` and is controlled; there is no built-in sorting.
+**Table.** Flat scroll wrapper (focusable) on the card surface with the xl radius, a muted uppercase header, hairline row dividers and `comfortable` or `compact` density. Rows highlight on hover; `selected` adds a 10% tint and a 2px inset bar. `numeric` cells are right-aligned with tabular numbers. `SortableHead` sets `aria-sort` and is controlled; there is no built-in sorting.
 
 **EmptyState, PageHeader, Breadcrumbs.** EmptyState is a dashed outline (an empty slot on the bench) with an inset icon tile, full or compact. PageHeader has an `h1`, a prose-width description, wrapping actions and a breadcrumbs slot. Breadcrumbs take children so any router's link works through `asChild`, collapse the middle past `maxItems`, and mark the current page.
 
