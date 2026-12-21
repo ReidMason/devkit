@@ -13,7 +13,7 @@ export function NavItem({ asChild = false, active = false, className, ...props }
       data-slot="nav-item"
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative z-10 inline-flex h-10 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent-foreground/15 aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground in-data-[slot=sidebar-nav]:aria-[current=page]:bg-transparent motion-safe:transition-colors md:w-full",
+        "relative z-10 inline-flex h-10 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-accent-foreground aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground in-data-[slot=sidebar-nav]:aria-[current=page]:not-hover:bg-transparent motion-safe:transition-colors md:w-full",
         focusRing,
         className,
       )}
