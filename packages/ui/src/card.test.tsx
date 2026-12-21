@@ -27,7 +27,7 @@ describe("Card", () => {
   it("defaults to a flat default md card", () => {
     render(<Card data-testid="card" />);
     const card = screen.getByTestId("card");
-    expect(card).toHaveClass("border-border", "bg-background", "[--card-pad:1rem]");
+    expect(card).toHaveClass("border-border", "bg-card", "[--card-pad:1rem]");
     expect(card.className).not.toMatch(/shadow/);
     expect(card).toHaveAttribute("data-variant", "default");
   });
