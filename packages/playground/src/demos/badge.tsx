@@ -5,14 +5,6 @@ export const title = "Badge and StatusDot";
 
 const variants = ["neutral", "primary", "tertiary", "success", "warning", "info", "destructive"] as const;
 
-function CheckIcon() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 8.5l3.5 3.5L13 4.5" />
-    </svg>
-  );
-}
-
 function Tags() {
   const [tags, setTags] = useState(["anime", "airing", "4k", "watchlist"]);
   return (
@@ -52,13 +44,13 @@ export default function BadgeDemoPage() {
           ))}
         </div>
       </Themed>
-      <Themed title="Badge: dot and icon">
+      <Themed title="Badge: status dot">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="success" dot>Synced</Badge>
           <Badge variant="warning" dot>Queued 12</Badge>
           <Badge variant="destructive" dot>Failed</Badge>
-          <Badge variant="info" icon={<CheckIcon />}>Imported 248</Badge>
-          <Badge variant="success" appearance="solid" icon={<CheckIcon />}>Done</Badge>
+          <Badge variant="info" dot>Imported 248</Badge>
+          <Badge variant="success" appearance="solid" dot>Done</Badge>
           <Badge variant="primary" appearance="solid" dot size="sm">Live</Badge>
         </div>
       </Themed>
