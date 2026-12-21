@@ -2,7 +2,7 @@ import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
 
 export const controlSurface = cn(
-  "rounded-md border border-input bg-background text-sm text-foreground shadow-[inset_0_1px_2px_color-mix(in_oklab,var(--foreground)_12%,transparent)] placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-destructive",
+  "rounded-md border border-input bg-field text-sm text-foreground shadow-[inset_0_1px_2px_color-mix(in_oklab,var(--foreground)_12%,transparent)] placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-destructive",
   focusRing,
 );
 

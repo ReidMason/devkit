@@ -16,7 +16,7 @@ export type RadioItemProps = Omit<ComponentProps<typeof RadioGroupPrimitive.Item
 };
 
 const radio = cn(
-  "group relative grid size-5 shrink-0 cursor-pointer place-items-center rounded-full border border-input bg-background shadow-[inset_0_1px_2px_color-mix(in_oklab,var(--foreground)_12%,transparent)] disabled:cursor-not-allowed aria-invalid:border-destructive",
+  "group relative grid size-5 shrink-0 cursor-pointer place-items-center rounded-full border border-input bg-field shadow-[inset_0_1px_2px_color-mix(in_oklab,var(--foreground)_12%,transparent)] disabled:cursor-not-allowed aria-invalid:border-destructive",
   "data-[state=checked]:border-primary aria-invalid:data-[state=checked]:border-destructive",
   "motion-safe:transition-colors motion-safe:duration-200",
   focusRing,
@@ -26,7 +26,7 @@ const dot =
   "size-2.5 scale-0 rounded-full bg-primary group-aria-invalid:bg-destructive group-data-[state=checked]:scale-100 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out";
 
 const card = cn(
-  "cursor-pointer rounded-lg border border-input bg-background px-4 py-3.5",
+  "cursor-pointer rounded-lg border border-input bg-field px-4 py-3.5",
   "hover:not-has-[:disabled]:not-has-[[data-state=checked]]:border-muted-foreground/60 hover:not-has-[:disabled]:not-has-[[data-state=checked]]:bg-muted",
   "has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/6 has-[[data-state=checked]]:ring-1 has-[[data-state=checked]]:ring-primary",
   "has-[[aria-invalid=true]]:border-destructive has-[[aria-invalid=true]]:has-[[data-state=checked]]:bg-destructive/6 has-[[aria-invalid=true]]:has-[[data-state=checked]]:ring-destructive",

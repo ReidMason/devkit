@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Alert } from "./alert";
 import { Button } from "./button";
+import { Checkbox } from "./checkbox";
+import { Input } from "./input";
 import { cardVariants } from "./card";
 import { RadioGroup, RadioItem } from "./radio-group";
 import { HoldToDelete } from "./hold-to-delete";
@@ -288,5 +290,46 @@ describe.each(themes)("radio card contrast in %s mode", (_mode, theme) => {
     const tint = paint(theme, cardClass(), `${checked}bg-`, page)!;
     expect(ratio(parse(theme.foreground).rgb, tint)).toBeGreaterThanOrEqual(text);
     expect(ratio(parse(theme["muted-foreground"]).rgb, tint)).toBeGreaterThanOrEqual(text);
+  });
+});
+
+describe.each(themes)("controls on a card in %s mode", (_mode, theme) => {
+  const card = colour(theme, "card", undefined, parse(theme.background).rgb);
+  const thumb = parse(theme.thumb).rgb;
+  const field = parse(theme.field).rgb;
+
+  it("fills text inputs, checkboxes and radios with the field token, not the page", () => {
+    render(
+      <>
+        <Input aria-label="i" />
+        <Checkbox aria-label="c" />
+        <RadioGroup aria-label="r">
+          <RadioItem value="a" label="A" />
+          <RadioItem variant="card" value="b" label="B" />
+        </RadioGroup>
+      </>,
+    );
+    const classes = [screen.getByLabelText("i"), screen.getByRole("checkbox"), screen.getByRole("radio", { name: "A" }), screen.getByText("B").closest("label")!].map((el) => el.className);
+    for (const cls of classes) {
+      expect(cls).toMatch(/(?:^|\s)bg-field(?:\s|$)/);
+      expect(cls).not.toMatch(/(?:^|\s)bg-background(?:\s|$)/);
+    }
+  });
+
+  it("has a field fill that is never darker than a light card or lighter than a dark card", () => {
+    const lighter = luminance(field) >= luminance(card);
+    expect(_mode === "light" ? lighter : !lighter || luminance(field) === luminance(card)).toBe(true);
+  });
+
+  it("has an input edge that stands apart from the field", () => {
+    expect(ratio(colour(theme, "input", undefined, field), field)).toBeGreaterThanOrEqual(control);
+  });
+
+  it("has an input edge that stands apart from the card", () => {
+    expect(ratio(colour(theme, "input", undefined, card), card)).toBeGreaterThanOrEqual(control);
+  });
+
+  it("has a toggle thumb that stands apart from the off track on the card", () => {
+    expect(ratio(thumb, colour(theme, "input", undefined, card))).toBeGreaterThanOrEqual(control);
   });
 });
