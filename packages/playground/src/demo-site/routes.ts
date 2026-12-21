@@ -1,5 +1,6 @@
 import { Dashboard } from "./dashboard";
 import { ListPage } from "./list-page";
+import { OverviewPage } from "./overview-page";
 import { SettingsPage } from "./settings-page";
 import { StatesPage } from "./states-page";
 
@@ -21,6 +22,12 @@ export const routes = [
     title: "Services",
     description: "Browse and manage services.",
     component: ListPage,
+  },
+  {
+    path: "overview",
+    title: "Overview",
+    description: "Where your watch history comes from.",
+    component: OverviewPage,
   },
   {
     path: "states",
