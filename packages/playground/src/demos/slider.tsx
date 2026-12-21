@@ -76,7 +76,7 @@ function FormDemo() {
       <Slider aria-label="Volume" name="volume" defaultValue={[30]} />
       <div className="flex items-center gap-3">
         <Button type="submit">Submit</Button>
-        <span className="text-sm text-muted-foreground">submitted: {submitted || "nothing"}</span>
+        <span className="font-mono text-xs text-muted-foreground">submitted: {submitted || "nothing"}</span>
       </div>
     </form>
   );

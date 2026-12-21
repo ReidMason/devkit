@@ -141,6 +141,6 @@ describe("Card", () => {
         <h2>Settings</h2>
       </CardTitle>,
     );
-    expect(screen.getByRole("heading", { level: 2, name: "Settings" })).toHaveClass("font-semibold");
+    expect(screen.getByRole("heading", { level: 2, name: "Settings" })).toHaveClass("font-medium");
   });
 });

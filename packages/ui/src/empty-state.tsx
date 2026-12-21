@@ -47,7 +47,7 @@ export function EmptyState({
         {icon ?? <EmptyTrayIcon />}
       </div>
       <div className={cn("grid min-w-0 gap-1", compact ? "flex-1" : "max-w-sm justify-items-center")}>
-        <Heading className={cn("font-semibold text-balance", compact ? "text-sm leading-5" : "text-base leading-6")}>{title}</Heading>
+        <Heading className={cn("font-medium text-balance", compact ? "text-sm leading-5" : "text-base leading-6")}>{title}</Heading>
         {description && <p className="text-sm leading-5 text-muted-foreground text-pretty">{description}</p>}
         {action && <div className={cn("flex flex-wrap items-center gap-2", compact ? "mt-1.5" : "mt-3 justify-center")}>{action}</div>}
       </div>

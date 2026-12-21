@@ -27,7 +27,7 @@ function MultiGroup() {
         <Chip value="completed">Completed</Chip>
         <Chip value="skipped" disabled>Skipped</Chip>
       </ChipGroup>
-      <p className="text-sm text-muted-foreground">selected: {value.join(", ") || "none"}</p>
+      <p className="font-mono text-xs text-muted-foreground">selected: {value.join(", ") || "none"}</p>
     </div>
   );
 }

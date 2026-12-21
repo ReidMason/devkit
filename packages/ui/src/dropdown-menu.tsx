@@ -87,7 +87,7 @@ export function DropdownMenuShortcut({ className, ...props }: ComponentProps<"sp
   return (
     <span
       {...props}
-      className={cn("ml-auto pl-4 font-mono text-xs tracking-wide text-muted-foreground", className)}
+      className={cn("ml-auto pl-4 font-mono text-xs text-muted-foreground", className)}
     />
   );
 }
@@ -132,7 +132,7 @@ export function DropdownMenuLabel({ className, ...props }: ComponentProps<typeof
   return (
     <MenuPrimitive.Label
       {...props}
-      className={cn("px-2 pt-2 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase", className)}
+      className={cn("px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground", className)}
     />
   );
 }

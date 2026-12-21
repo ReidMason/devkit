@@ -52,7 +52,7 @@ function Tooltips() {
 function TooltipSides() {
   return (
     <TooltipProvider>
-      <div className="grid grid-cols-2 gap-x-4 gap-y-16 py-10 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-16 py-10">
         {(["top", "right", "bottom", "left"] as const).map((side) => (
           <Open key={side} className="flex items-center justify-center">
             {(host) => (

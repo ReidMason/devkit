@@ -64,7 +64,7 @@ export function CardTitle({ asChild = false, className, ...props }: CardTitlePro
   return (
     <Comp
       data-slot="card-title"
-      className={cn("col-start-1 text-base leading-6 font-semibold text-balance", className)}
+      className={cn("col-start-1 text-base leading-6 font-medium text-balance", className)}
       {...props}
     />
   );

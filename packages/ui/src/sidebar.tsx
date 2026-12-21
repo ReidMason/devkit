@@ -39,7 +39,7 @@ export function SidebarBrand({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-brand"
-      className={cn("flex items-center gap-2 text-base font-semibold tracking-tight md:px-3 md:py-2", className)}
+      className={cn("flex items-center gap-2 text-base font-medium md:px-3 md:py-2", className)}
       {...props}
     />
   );
