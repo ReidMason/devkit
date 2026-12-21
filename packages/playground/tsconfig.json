@@ -8,7 +8,7 @@
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "types": ["vite/client"],
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
     "paths": { "@reidmason/ui": ["../ui/src/index.ts"] }
   },
   "include": ["src", "vite.config.ts"]
