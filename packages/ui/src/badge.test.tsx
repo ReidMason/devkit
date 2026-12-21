@@ -23,6 +23,11 @@ describe("Badge", () => {
     expect(container.querySelector("[aria-hidden]")).not.toBeNull();
   });
 
+  it("still renders the deprecated icon, hidden from assistive tech", () => {
+    render(<Badge icon={<svg data-testid="i" />}>Synced</Badge>);
+    expect(screen.getByTestId("i").parentElement).toHaveAttribute("aria-hidden", "true");
+  });
+
   it("pulses the dot of a destructive badge, motion-safe", () => {
     const { container } = render(<Badge dot variant="destructive">Down</Badge>);
     expect(container.querySelector("[data-pulse]")).toHaveClass("motion-safe:animate-ping");

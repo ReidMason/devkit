@@ -84,7 +84,7 @@ From least to most invasive:
 2. Pass `className`. It is merged last and wins over built-in classes.
 3. Use `asChild` to change the rendered element.
 
-Tokens: `background`, `foreground`, `primary`, `secondary`, `tertiary`, `destructive`, `success`, `warning`, `muted`, `accent` (each colour with a `-foreground` partner except `background`/`foreground`), plus `border`, `input`, `ring` and `radius`. There are no `card`, `popover` or `sidebar` tokens; apps that need them define their own. Token names are public API; values are not. Components use tokens only, so do not hardcode colours in their place.
+Tokens: `background`, `foreground`, `primary`, `secondary`, `tertiary`, `destructive`, `success`, `warning`, `muted`, `accent` (each colour with a `-foreground` partner except `background`/`foreground`), plus `card` and `popover` (each with a `-foreground` partner), `field` (the fill for form controls, so they sit cleanly inside cards), `border`, `input`, `ring` and `radius`. There are no `sidebar` tokens; apps that need them define their own. Token names are public API; values are not. Components use tokens only, so do not hardcode colours in their place.
 
 ## Dark mode
 

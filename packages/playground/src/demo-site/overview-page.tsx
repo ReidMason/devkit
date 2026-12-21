@@ -21,9 +21,13 @@ import {
   TextLink,
 } from "@reidmason/ui";
 import { useState } from "react";
-import { recentChanges, type RecentChange } from "./data";
+import { overview, recentChanges, type RecentChange } from "./data";
 
 type Filter = "all" | RecentChange["kind"];
+
+function isFilter(value: string): value is Filter {
+  return value === "all" || value === "updated" || value === "new";
+}
 
 export function OverviewPage() {
   const [filter, setFilter] = useState<Filter>("all");
@@ -37,7 +41,7 @@ export function OverviewPage() {
         <Card size="sm">
           <CardHeader>
             <CardDescription>Plex account</CardDescription>
-            <CardTitle className="text-xl">SkippyTheSnake</CardTitle>
+            <CardTitle className="text-xl">{overview.plexAccount}</CardTitle>
           </CardHeader>
           <CardContent>
             <Badge variant="success" dot>
@@ -58,21 +62,21 @@ export function OverviewPage() {
       <Card size="sm">
         <CardContent className="flex items-center gap-3">
           <StatusDot variant="success" aria-label="Connected" />
-          <InlineCode>http://plex.internal:32400</InlineCode>
+          <InlineCode>{overview.serverUrl}</InlineCode>
         </CardContent>
       </Card>
       <Card>
         <CardHeader>
           <CardTitle>Sync activity</CardTitle>
           <CardDescription>
-            Scheduled · Apply · Succeeded · 3 written · 21/12/2026, 00:36:05
+            Scheduled · Apply · Succeeded · 3 written · {overview.lastSync}
           </CardDescription>
           <CardAction>
             <Button>Sync now</Button>
           </CardAction>
         </CardHeader>
         <CardContent className="grid gap-4">
-          <Text tone="muted">Next scheduled run 22/12/2026, 00:00:00</Text>
+          <Text tone="muted">Next scheduled run {overview.nextSync}</Text>
           <Separator />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Heading level={3}>Recent changes</Heading>
@@ -80,7 +84,7 @@ export function OverviewPage() {
               aria-label="Change kind"
               size="sm"
               value={filter}
-              onValueChange={(value) => setFilter(value as Filter)}
+              onValueChange={(value) => isFilter(value) && setFilter(value)}
               options={[
                 { value: "all", label: "All" },
                 { value: "updated", label: "Updated" },

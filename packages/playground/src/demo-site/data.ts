@@ -104,3 +104,10 @@ export const recentChanges: RecentChange[] = [
   { title: "The Apothecary Diaries", kind: "new", change: "new to 24" },
   { title: "Reincarnated as a Sword", kind: "new", change: "new to 12" },
 ];
+
+export const overview = {
+  plexAccount: "SkippyTheSnake",
+  serverUrl: "http://plex.internal:32400",
+  lastSync: "21/12/2026, 00:36:05",
+  nextSync: "22/12/2026, 00:00:00",
+};
