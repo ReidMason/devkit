@@ -1,12 +1,11 @@
 import { Avatar, BreadcrumbLink, BreadcrumbPage, Breadcrumbs, NavItem, PageHeader, Sidebar, SidebarBrand, SidebarFooter, SidebarNav, TooltipProvider } from "@reidmason/ui";
-import { pages } from "./pages";
-import { routes } from "./routes";
+import { defaultRoute, routeHash, routes } from "./routes";
 import { ThemeControls } from "./theme-controls";
 import { useHashRoute } from "./use-hash-route";
 
 export function DemoSite() {
-  const current = useHashRoute();
-  const page = pages[current];
+  const page = useHashRoute();
+  const Page = page.component;
 
   return (
     <TooltipProvider>
@@ -15,8 +14,8 @@ export function DemoSite() {
         <SidebarBrand>Deckhand</SidebarBrand>
         <SidebarNav aria-label="Main">
           {routes.map((route) => (
-            <NavItem key={route.path} href={`#/${route.path}`} active={route.path === current}>
-              {route.label}
+            <NavItem key={route.path} href={routeHash(route.path)} active={route.path === page.path}>
+              {route.title}
             </NavItem>
           ))}
         </SidebarNav>
@@ -31,14 +30,14 @@ export function DemoSite() {
         <PageHeader
           breadcrumbs={
             <Breadcrumbs>
-              <BreadcrumbLink href="#/dashboard">Deckhand</BreadcrumbLink>
+              <BreadcrumbLink href={routeHash(defaultRoute)}>Deckhand</BreadcrumbLink>
               <BreadcrumbPage>{page.title}</BreadcrumbPage>
             </Breadcrumbs>
           }
           title={page.title}
           description={page.description}
         />
-        {page.render()}
+        <Page />
       </main>
     </div>
     </TooltipProvider>

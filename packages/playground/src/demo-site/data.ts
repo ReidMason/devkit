@@ -1,4 +1,11 @@
-export type Service = { id: string; name: string; owner: string; status: "healthy" | "degraded" | "down"; region: string };
+export const serviceStatuses = ["healthy", "degraded", "down"] as const;
+export type ServiceStatus = (typeof serviceStatuses)[number];
+
+export function isServiceStatus(value: unknown): value is ServiceStatus {
+  return serviceStatuses.some((status) => status === value);
+}
+
+export type Service = { id: string; name: string; owner: string; status: ServiceStatus; region: string };
 
 export type Deploy = { id: string; service: string; version: string; author: string; state: "succeeded" | "running" | "failed"; at: string };
 
@@ -14,3 +21,6 @@ export const deploys: Deploy[] = [
   { id: "dep-2", service: "billing", version: "v1.8.3", author: "Linus", state: "running", at: "2026-12-20 09:40" },
   { id: "dep-3", service: "notifier", version: "v0.9.1", author: "Grace", state: "failed", at: "2026-12-19 17:05" },
 ];
+
+export const serviceTone = { healthy: "success", degraded: "warning", down: "destructive" } as const;
+export const deployTone = { succeeded: "success", running: "info", failed: "destructive" } as const;

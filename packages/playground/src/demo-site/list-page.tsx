@@ -56,9 +56,7 @@ import {
   useBulkSelection,
 } from "@reidmason/ui";
 import { useMemo, useState } from "react";
-import { services, type Service } from "./data";
-
-const statusVariant = { healthy: "success", degraded: "warning", down: "destructive" } as const;
+import { isServiceStatus, serviceTone, services, type Service, type ServiceStatus } from "./data";
 
 function ServiceSheet({ service, onClose }: { service: Service | null; onClose: () => void }) {
   return (
@@ -72,7 +70,7 @@ function ServiceSheet({ service, onClose }: { service: Service | null; onClose: 
             </SheetHeader>
             <SheetBody className="grid gap-2 text-sm">
               <p className="flex items-center gap-2">
-                <StatusDot variant={statusVariant[service.status]} aria-label={service.status} />
+                <StatusDot variant={serviceTone[service.status]} aria-label={service.status} />
                 {service.status}
               </p>
               <p className="text-muted-foreground">Region {service.region}</p>
@@ -188,7 +186,7 @@ export function ListPage() {
   const [query, setQuery] = useState("");
   const [detail, setDetail] = useState<Service | null>(null);
   const [restartOpen, setRestartOpen] = useState(false);
-  const [status, setStatus] = useState<Service["status"] | undefined>();
+  const [status, setStatus] = useState<ServiceStatus | undefined>();
   const [showOwner, setShowOwner] = useState(true);
   const [sort, setSort] = useState<SortKey>("name");
   const visible = useMemo(
@@ -231,7 +229,7 @@ export function ListPage() {
           <NewServiceDialog />
         </div>
       </div>
-      <ChipGroup type="single" aria-label="Filter by status" value={status} onValueChange={(value) => setStatus(value as Service["status"] | undefined)}>
+      <ChipGroup type="single" aria-label="Filter by status" value={status} onValueChange={(value) => setStatus(isServiceStatus(value) ? value : undefined)}>
         <Chip value="healthy">Healthy</Chip>
         <Chip value="degraded">Degraded</Chip>
         <Chip value="down">Down</Chip>
@@ -259,7 +257,7 @@ export function ListPage() {
             </ListItemLeading>
             <ListItemBody>
               <span className="flex items-center gap-2 font-medium text-foreground">
-                <StatusDot variant={statusVariant[service.status]} aria-label={service.status} />
+                <StatusDot variant={serviceTone[service.status]} aria-label={service.status} />
                 {service.name}
               </span>
               <span>
@@ -268,7 +266,7 @@ export function ListPage() {
               </span>
             </ListItemBody>
             <ListItemTrailing>
-              <Badge variant={statusVariant[service.status]}>{service.status}</Badge>
+              <Badge variant={serviceTone[service.status]}>{service.status}</Badge>
               <Button size="sm" variant="ghost" aria-label={`View ${service.name}`} onClick={() => setDetail(service)}>
                 View
               </Button>

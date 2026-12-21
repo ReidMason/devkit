@@ -28,10 +28,7 @@ import {
   Tooltip,
 } from "@reidmason/ui";
 import { useState } from "react";
-import { deploys, services, type Deploy, type Service } from "./data";
-
-const serviceTone = { healthy: "success", degraded: "warning", down: "destructive" } as const;
-const deployTone = { succeeded: "success", running: "info", failed: "destructive" } as const;
+import { deployTone, deploys, serviceTone, services, type Deploy, type Service } from "./data";
 
 function stats() {
   const count = (status: Service["status"]) => services.filter((s) => s.status === status).length;

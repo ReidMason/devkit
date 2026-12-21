@@ -9,22 +9,22 @@ const accents = [
 ];
 
 const defaultRadius = 0.5;
-const root = () => document.documentElement;
+const documentRoot = () => document.documentElement;
 
 function setVars(vars: Record<string, string | null>) {
   for (const [name, value] of Object.entries(vars)) {
-    if (value === null) root().style.removeProperty(name);
-    else root().style.setProperty(name, value);
+    if (value === null) documentRoot().style.removeProperty(name);
+    else documentRoot().style.setProperty(name, value);
   }
 }
 
 export function ThemeControls() {
-  const [dark, setDark] = useState(() => root().classList.contains("dark"));
+  const [dark, setDark] = useState(() => documentRoot().classList.contains("dark"));
   const [hue, setHue] = useState<number | null>(null);
   const [radius, setRadius] = useState(defaultRadius);
 
   useEffect(() => {
-    root().classList.toggle("dark", dark);
+    documentRoot().classList.toggle("dark", dark);
   }, [dark]);
 
   useEffect(() => {

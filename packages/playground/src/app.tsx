@@ -1,7 +1,8 @@
 import { Button } from "@reidmason/ui";
 import type { ComponentType } from "react";
 import { DemoSite } from "./demo-site/demo-site";
-import { useHashView } from "./demo-site/use-hash-route";
+import { defaultRoute, routeHash } from "./demo-site/routes";
+import { useHashView } from "./demo-site/use-hash-view";
 
 type DemoModule = { default: ComponentType; title: string };
 
@@ -28,7 +29,7 @@ export function App() {
         <Button size="sm" variant={view === "components" ? "secondary" : "ghost"} aria-pressed={view === "components"} onClick={() => (window.location.hash = "")}>
           Components
         </Button>
-        <Button size="sm" variant={view === "demo" ? "secondary" : "ghost"} aria-pressed={view === "demo"} onClick={() => (window.location.hash = "#/dashboard")}>
+        <Button size="sm" variant={view === "demo" ? "secondary" : "ghost"} aria-pressed={view === "demo"} onClick={() => (window.location.hash = routeHash(defaultRoute))}>
           Demo site
         </Button>
       </nav>

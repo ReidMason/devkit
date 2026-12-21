@@ -33,7 +33,9 @@ vi.mock("@reidmason/ui", async (importOriginal) => {
   return wrapped;
 });
 
-const routes = ["dashboard", "settings", "list", "states"];
+import { routes as routeTable } from "./routes";
+
+const routes = routeTable.map((route) => route.path);
 
 afterEach(() => {
   cleanup();
