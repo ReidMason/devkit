@@ -56,9 +56,21 @@ import {
   useBulkSelection,
 } from "@reidmason/ui";
 import { useMemo, useState } from "react";
-import { isServiceStatus, serviceTone, services, type Service, type ServiceStatus } from "./data";
+import {
+  isServiceStatus,
+  serviceTone,
+  services,
+  type Service,
+  type ServiceStatus,
+} from "./data";
 
-function ServiceSheet({ service, onClose }: { service: Service | null; onClose: () => void }) {
+function ServiceSheet({
+  service,
+  onClose,
+}: {
+  service: Service | null;
+  onClose: () => void;
+}) {
   return (
     <Sheet open={service !== null} onOpenChange={(open) => !open && onClose()}>
       <SheetContent>
@@ -70,7 +82,10 @@ function ServiceSheet({ service, onClose }: { service: Service | null; onClose: 
             </SheetHeader>
             <SheetBody className="grid gap-2 text-sm">
               <p className="flex items-center gap-2">
-                <StatusDot variant={serviceTone[service.status]} aria-label={service.status} />
+                <StatusDot
+                  variant={serviceTone[service.status]}
+                  aria-label={service.status}
+                />
                 {service.status}
               </p>
               <p className="text-muted-foreground">Region {service.region}</p>
@@ -97,10 +112,14 @@ function NewServiceDialog() {
         <DialogCloseButton />
         <DialogHeader>
           <DialogTitle>New service</DialogTitle>
-          <DialogDescription>Register a service so deploys can target it.</DialogDescription>
+          <DialogDescription>
+            Register a service so deploys can target it.
+          </DialogDescription>
         </DialogHeader>
         <DialogBody>
-          <p className="text-sm text-muted-foreground">Services appear in the list once registered.</p>
+          <p className="text-sm text-muted-foreground">
+            Services appear in the list once registered.
+          </p>
         </DialogBody>
         <DialogFooter>
           <DialogClose asChild>
@@ -126,7 +145,9 @@ function ActivitySheet() {
           <SheetTitle>Recent activity</SheetTitle>
           <SheetDescription>Changes across all services.</SheetDescription>
         </SheetHeader>
-        <SheetBody className="text-sm text-muted-foreground">Nothing has changed in the last hour.</SheetBody>
+        <SheetBody className="text-sm text-muted-foreground">
+          Nothing has changed in the last hour.
+        </SheetBody>
       </SheetContent>
     </Sheet>
   );
@@ -153,13 +174,19 @@ function ViewMenu({
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>Columns</DropdownMenuLabel>
         <DropdownMenuGroup>
-          <DropdownMenuCheckboxItem checked={showOwner} onCheckedChange={onShowOwnerChange}>
+          <DropdownMenuCheckboxItem
+            checked={showOwner}
+            onCheckedChange={onShowOwnerChange}
+          >
             Show owner
           </DropdownMenuCheckboxItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuLabel>Sort by</DropdownMenuLabel>
-        <DropdownMenuRadioGroup value={sort} onValueChange={(value) => onSortChange(value as SortKey)}>
+        <DropdownMenuRadioGroup
+          value={sort}
+          onValueChange={(value) => onSortChange(value as SortKey)}
+        >
           <DropdownMenuRadioItem value="name">Name</DropdownMenuRadioItem>
           <DropdownMenuRadioItem value="status">Status</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
@@ -192,9 +219,15 @@ export function ListPage() {
   const visible = useMemo(
     () =>
       services
-        .filter((service) => service.name.toLowerCase().includes(query.trim().toLowerCase()))
+        .filter((service) =>
+          service.name.toLowerCase().includes(query.trim().toLowerCase()),
+        )
         .filter((service) => !status || service.status === status)
-        .sort((a, b) => (sort === "name" ? a.name.localeCompare(b.name) : statusOrder[a.status] - statusOrder[b.status])),
+        .sort((a, b) =>
+          sort === "name"
+            ? a.name.localeCompare(b.name)
+            : statusOrder[a.status] - statusOrder[b.status],
+        ),
     [query, status, sort],
   );
   const ids = useMemo(() => visible.map((service) => service.id), [visible]);
@@ -214,22 +247,41 @@ export function ListPage() {
             />
           </PopoverAnchor>
           <PopoverTrigger asChild>
-            <Button variant="ghost" size="sm">About search</Button>
+            <Button variant="ghost" size="sm">
+              About search
+            </Button>
           </PopoverTrigger>
           <PopoverContent aria-label="About search">
-            <p className="text-sm">Search matches service names. Combine it with the status filters below.</p>
+            <p className="text-sm">
+              Search matches service names. Combine it with the status filters
+              below.
+            </p>
             <PopoverClose asChild>
-              <Button size="sm" variant="outline">Got it</Button>
+              <Button size="sm" variant="outline">
+                Got it
+              </Button>
             </PopoverClose>
           </PopoverContent>
         </Popover>
         <div className="ml-auto flex items-center gap-2">
-          <ViewMenu showOwner={showOwner} onShowOwnerChange={setShowOwner} sort={sort} onSortChange={setSort} />
+          <ViewMenu
+            showOwner={showOwner}
+            onShowOwnerChange={setShowOwner}
+            sort={sort}
+            onSortChange={setSort}
+          />
           <ActivitySheet />
           <NewServiceDialog />
         </div>
       </div>
-      <ChipGroup type="single" aria-label="Filter by status" value={status} onValueChange={(value) => setStatus(isServiceStatus(value) ? value : undefined)}>
+      <ChipGroup
+        type="single"
+        aria-label="Filter by status"
+        value={status}
+        onValueChange={(value) =>
+          setStatus(isServiceStatus(value) ? value : undefined)
+        }
+      >
         <Chip value="healthy">Healthy</Chip>
         <Chip value="degraded">Degraded</Chip>
         <Chip value="down">Down</Chip>
@@ -243,7 +295,12 @@ export function ListPage() {
             </Button>
           </BulkHeader>
         }
-        empty={<EmptyState title="No services match" description="Try a different search." />}
+        empty={
+          <EmptyState
+            title="No services match"
+            description="Try a different search."
+          />
+        }
       >
         {visible.map((service) => (
           <ListItem
@@ -257,7 +314,10 @@ export function ListPage() {
             </ListItemLeading>
             <ListItemBody>
               <span className="flex items-center gap-2 font-medium text-foreground">
-                <StatusDot variant={serviceTone[service.status]} aria-label={service.status} />
+                <StatusDot
+                  variant={serviceTone[service.status]}
+                  aria-label={service.status}
+                />
                 {service.name}
               </span>
               <span>
@@ -266,8 +326,15 @@ export function ListPage() {
               </span>
             </ListItemBody>
             <ListItemTrailing>
-              <Badge variant={serviceTone[service.status]}>{service.status}</Badge>
-              <Button size="sm" variant="ghost" aria-label={`View ${service.name}`} onClick={() => setDetail(service)}>
+              <Badge variant={serviceTone[service.status]}>
+                {service.status}
+              </Badge>
+              <Button
+                size="sm"
+                variant="ghost"
+                aria-label={`View ${service.name}`}
+                onClick={() => setDetail(service)}
+              >
                 View
               </Button>
             </ListItemTrailing>

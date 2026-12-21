@@ -27,7 +27,15 @@ import {
 } from "@reidmason/ui";
 import { deploys } from "./data";
 
-function StateCard({ title, description, children }: { title: string; description: string; children: React.ReactNode }) {
+function StateCard({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description: string;
+  children: React.ReactNode;
+}) {
   return (
     <Card>
       <CardHeader>
@@ -88,30 +96,64 @@ export function StatesPage() {
   const failed = deploys.find((deploy) => deploy.state === "failed");
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <StateCard title="Loading" description="Skeleton rows and a spinner while deploys load.">
+      <StateCard
+        title="Loading"
+        description="Skeleton rows and a spinner while deploys load."
+      >
         <LoadingDeploys />
       </StateCard>
-      <StateCard title="Empty" description="A new service with nothing to show yet.">
+      <StateCard
+        title="Empty"
+        description="A new service with nothing to show yet."
+      >
         <EmptyState
           title="No deploys yet"
           description="Deploys for this service will show up here once the first one runs."
           action={<Button size="sm">Trigger deploy</Button>}
         />
       </StateCard>
-      <StateCard title="No results" description="A filtered table with nothing to show.">
+      <StateCard
+        title="No results"
+        description="A filtered table with nothing to show."
+      >
         <NoResultsTable />
       </StateCard>
-      <StateCard title="Error" description="Something went wrong and the user needs to act.">
+      <StateCard
+        title="Error"
+        description="Something went wrong and the user needs to act."
+      >
         <div className="grid gap-3">
-          <Alert variant="destructive" title="Deploy failed" action={<Button size="sm" variant="outline">Retry</Button>}>
-            {failed ? `${failed.service} ${failed.version} did not finish. Check the logs and retry.` : "The deploy did not finish."}
+          <Alert
+            variant="destructive"
+            title="Deploy failed"
+            action={
+              <Button size="sm" variant="outline">
+                Retry
+              </Button>
+            }
+          >
+            {failed
+              ? `${failed.service} ${failed.version} did not finish. Check the logs and retry.`
+              : "The deploy did not finish."}
           </Alert>
-          <Alert variant="warning" title="Degraded service">billing is responding slowly in us-east.</Alert>
+          <Alert variant="warning" title="Degraded service">
+            billing is responding slowly in us-east.
+          </Alert>
         </div>
       </StateCard>
-      <StateCard title="Feedback" description="Transient confirmation after an action.">
+      <StateCard
+        title="Feedback"
+        description="Transient confirmation after an action."
+      >
         <Toaster />
-        <Button variant="outline" onClick={() => toast.success("Deploy queued", { description: "api-gateway v2.15.0 is next in line." })}>
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.success("Deploy queued", {
+              description: "api-gateway v2.15.0 is next in line.",
+            })
+          }
+        >
           Trigger toast
         </Button>
       </StateCard>

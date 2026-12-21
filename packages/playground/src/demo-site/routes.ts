@@ -4,10 +4,30 @@ import { SettingsPage } from "./settings-page";
 import { StatesPage } from "./states-page";
 
 export const routes = [
-  { path: "dashboard", title: "Dashboard", description: "Deploys and service health at a glance.", component: Dashboard },
-  { path: "settings", title: "Settings", description: "Workspace preferences.", component: SettingsPage },
-  { path: "list", title: "Services", description: "Browse and manage services.", component: ListPage },
-  { path: "states", title: "States", description: "Empty, loading and error states.", component: StatesPage },
+  {
+    path: "dashboard",
+    title: "Dashboard",
+    description: "Deploys and service health at a glance.",
+    component: Dashboard,
+  },
+  {
+    path: "settings",
+    title: "Settings",
+    description: "Workspace preferences.",
+    component: SettingsPage,
+  },
+  {
+    path: "list",
+    title: "Services",
+    description: "Browse and manage services.",
+    component: ListPage,
+  },
+  {
+    path: "states",
+    title: "States",
+    description: "Empty, loading and error states.",
+    component: StatesPage,
+  },
 ] as const;
 
 export type RoutePath = (typeof routes)[number]["path"];

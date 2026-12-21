@@ -7,6 +7,9 @@ export function subscribeToHash(onChange: () => void) {
 }
 
 export function useHashRoute(): Route {
-  const hash = useSyncExternalStore(subscribeToHash, () => window.location.hash);
+  const hash = useSyncExternalStore(
+    subscribeToHash,
+    () => window.location.hash,
+  );
   return parseHash(hash);
 }

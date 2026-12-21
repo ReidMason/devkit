@@ -21,7 +21,9 @@ vi.mock("@reidmason/ui", async (importOriginal) => {
   Object.assign(actual, original);
   const wrapped = Object.fromEntries(
     Object.entries(original).map(([name, value]) => {
-      const renderable = typeof value === "function" || (typeof value === "object" && value !== null && "$$typeof" in value);
+      const renderable =
+        typeof value === "function" ||
+        (typeof value === "object" && value !== null && "$$typeof" in value);
       if (!/^[A-Z]/.test(name) || !renderable) return [name, value];
       const Wrapper = (props: object) => {
         rendered.add(name);
@@ -183,6 +185,17 @@ describe("DemoSite states page", () => {
       screen.getByRole("button", { name: "Trigger toast" }),
     ).toBeInTheDocument();
   });
+
+  it("shows a spinner and skeleton placeholders while deploys load", () => {
+    window.location.hash = "#/states";
+    render(<DemoSite />);
+    const loading = screen.getByRole("status", { name: "Loading deploys" });
+    expect(loading).toBeInTheDocument();
+    expect(loading.closest("[aria-busy]")).not.toBeNull();
+    expect(
+      document.querySelectorAll("[data-skeleton]").length,
+    ).toBeGreaterThanOrEqual(deploys.length);
+  });
 });
 
 describe("DemoSite theme controls", () => {
@@ -220,6 +233,10 @@ describe("DemoSite theme controls", () => {
       root.style.getPropertyValue("--primary"),
     );
 
+    expect(root.style.getPropertyValue("--primary-foreground")).toBe(
+      "oklch(0.985 0 0)",
+    );
+
     fireEvent.keyDown(screen.getByRole("slider", { name: "Radius" }), {
       key: "End",
     });
@@ -228,13 +245,30 @@ describe("DemoSite theme controls", () => {
     await userEvent.click(screen.getByRole("button", { name: "Reset tweaks" }));
     expect(root.style.getPropertyValue("--primary")).toBe("");
     expect(root.style.getPropertyValue("--ring")).toBe("");
+    expect(root.style.getPropertyValue("--primary-foreground")).toBe("");
     expect(root.style.getPropertyValue("--radius")).toBe("");
+  });
+
+  it("pairs the dark accent with a dark foreground", async () => {
+    render(<DemoSite />);
+    await userEvent.click(screen.getByRole("switch", { name: "Dark mode" }));
+    await userEvent.click(screen.getByRole("button", { name: "Tweak theme" }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Accent Teal" }),
+    );
+    expect(root.style.getPropertyValue("--primary-foreground")).toBe(
+      "oklch(0 0 0)",
+    );
   });
 });
 
 type User = ReturnType<typeof userEvent.setup>;
 
-async function openAndDismiss(user: User, trigger: string, expected: { role: string; name: string }) {
+async function openAndDismiss(
+  user: User,
+  trigger: string,
+  expected: { role: string; name: string },
+) {
   await user.click(screen.getByRole("button", { name: trigger }));
   await screen.findByRole(expected.role, { name: expected.name });
   await user.keyboard("{Escape}");
@@ -246,20 +280,34 @@ const revealHiddenContent: Record<string, (user: User) => Promise<void>> = {
   },
   settings: async (user) => {
     await user.click(screen.getByRole("button", { name: "Advanced" }));
-    await user.click(screen.getByRole("button", { name: "Keyboard shortcuts" }));
+    await user.click(
+      screen.getByRole("button", { name: "Keyboard shortcuts" }),
+    );
   },
   states: async (user) => {
     await user.click(screen.getByRole("button", { name: "Trigger toast" }));
   },
   list: async (user) => {
-    await openAndDismiss(user, "New service", { role: "dialog", name: "New service" });
-    await openAndDismiss(user, "Activity", { role: "dialog", name: "Recent activity" });
-    await openAndDismiss(user, "About search", { role: "dialog", name: "About search" });
+    await openAndDismiss(user, "New service", {
+      role: "dialog",
+      name: "New service",
+    });
+    await openAndDismiss(user, "Activity", {
+      role: "dialog",
+      name: "Recent activity",
+    });
+    await openAndDismiss(user, "About search", {
+      role: "dialog",
+      name: "About search",
+    });
     await user.click(screen.getByRole("button", { name: "View billing" }));
     await screen.findByRole("dialog", { name: "billing" });
     await user.keyboard("{Escape}");
     await user.click(screen.getByRole("checkbox", { name: "Select billing" }));
-    await openAndDismiss(user, "Restart selected", { role: "dialog", name: "Restart selected services?" });
+    await openAndDismiss(user, "Restart selected", {
+      role: "dialog",
+      name: "Restart selected services?",
+    });
     await user.click(screen.getByRole("button", { name: "View" }));
     await user.click(await screen.findByRole("menuitem", { name: "Export" }));
     await screen.findByRole("menuitem", { name: /CSV/ });
@@ -277,7 +325,9 @@ describe("DemoSite component coverage", () => {
       unmount();
       cleanup();
     }
-    const components = Object.keys(actual).filter((name) => /^[A-Z]/.test(name));
+    const components = Object.keys(actual).filter((name) =>
+      /^[A-Z]/.test(name),
+    );
     expect(components.filter((name) => !rendered.has(name))).toEqual([]);
   });
 });
