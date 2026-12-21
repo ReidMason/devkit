@@ -14,7 +14,7 @@ const icons = {
 } as const;
 
 const alertVariants = cva(
-  "relative flex gap-3 border border-l-4 border-border border-l-(--tone) bg-[color-mix(in_oklab,var(--tone)_10%,var(--background))] text-sm text-foreground",
+  "relative flex gap-3 border border-[color-mix(in_oklab,var(--tone)_28%,var(--border))] bg-[color-mix(in_oklab,var(--tone)_5%,var(--card))] text-sm text-foreground",
   {
     variants: {
       variant: {
@@ -24,8 +24,8 @@ const alertVariants = cva(
         destructive: "[--tone:var(--destructive)]",
       },
       layout: {
-        alert: "items-start rounded-md py-3 pr-3 pl-3.5",
-        banner: "items-center rounded-none border-x-0 py-2 pr-3 pl-4",
+        alert: "items-start rounded-md p-3",
+        banner: "items-center rounded-none border-x-0 px-4 py-2",
       },
     },
     defaultVariants: { variant: "info", layout: "alert" },
