@@ -28,7 +28,7 @@ export function TabsList({ className, children, ref, ...props }: TabsListProps) 
         {children}
         <span
           aria-hidden
-          className="pointer-events-none absolute bottom-0 left-0 h-0.5 w-(--indicator-w) translate-x-(--indicator-x) rounded-full bg-primary motion-safe:transition-[translate,width] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.25,1,0.5,1)]"
+          className="pointer-events-none absolute bottom-0 left-0 h-0.5 w-(--indicator-w) translate-x-(--indicator-x) rounded-full bg-primary in-data-[ready]:motion-safe:transition-[translate,width] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.25,1,0.5,1)]"
         />
       </TabsPrimitive.List>
     </div>
