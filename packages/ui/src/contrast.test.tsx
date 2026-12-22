@@ -7,7 +7,7 @@ import { Input } from "./input";
 import { cardVariants } from "./card";
 import { RadioGroup, RadioItem } from "./radio-group";
 import { HoldToDelete } from "./hold-to-delete";
-import { blend, luminance, parse, ratio, themes, type Rgb, type Theme } from "./test-theme";
+import { blend, luminance, parse, ratio, themes, toRgb, type Lab, type Rgb, type Theme } from "./test-theme";
 import { Toggle } from "./toggle";
 
 const text = 4.5;
@@ -200,16 +200,31 @@ describe.each(themes)("alert contrast in %s mode at hue %s", (mode, _hue, theme)
   });
 });
 
-describe.each(themes)("danger card contrast in %s mode at hue %s", (mode, _hue, theme) => {
-  const page = parse(theme.background).rgb;
-  const cls = cardVariants({ variant: "danger" });
+function mixed(theme: Theme, className: string, prefix: string): Rgb {
+  const m = new RegExp(`(?:^|\\s)${prefix}\\[color-mix\\(in_oklab,var\\(--([\\w-]+)\\)_(\\d+)%,var\\(--([\\w-]+)\\)\\)\\]`).exec(className)!;
+  const [top, under] = [parse(theme[m[1]]).lab, parse(theme[m[3]]).lab];
+  const share = Number(m[2]) / 100;
+  return toRgb(top.map((v, i) => v * share + under[i] * (1 - share)) as Lab);
+}
 
-  it("has a border that stands apart from the page", () => {
-    expect(ratio(paint(theme, cls, "border-", page)!, page)).toBeGreaterThanOrEqual(control);
+describe.each(themes)("card state contrast in %s mode at hue %s", (_mode, _hue, theme) => {
+  const page = parse(theme.background).rgb;
+  const interactive = cardVariants({ variant: "interactive" });
+  const fills: [string, Rgb][] = [
+    ["hovered", paint(theme, interactive, "hover:bg-", page)!],
+    ["pressed", mixed(theme, interactive, "active:bg-")],
+    ["selected", mixed(theme, cardVariants({ variant: "selected" }), "bg-")],
+  ];
+
+  it.each(fills)("keeps body and muted text legible when %s", (_state, fill) => {
+    expect(ratio(parse(theme.foreground).rgb, fill)).toBeGreaterThanOrEqual(text);
+    expect(ratio(parse(theme["muted-foreground"]).rgb, fill)).toBeGreaterThanOrEqual(text);
   });
 
-  it("has row dividers that stay visible on the page", () => {
-    expect(ratio(paint(theme, cls, "divide-", page)!, page)).toBeGreaterThanOrEqual(1.5);
+  it("has danger row dividers that stay visible on the card", () => {
+    const cls = cardVariants({ variant: "danger" });
+    const card = paint(theme, cls, "bg-", page)!;
+    expect(ratio(paint(theme, cls, "divide-", card)!, card)).toBeGreaterThanOrEqual(1.5);
   });
 });
 

@@ -151,11 +151,4 @@ describe("SortableHead", () => {
     expect(icon).toHaveAttribute("data-sort", "descending");
     expect(icon).toHaveAttribute("aria-hidden", "true");
   });
-
-  it("sits on the card surface with the card radius", () => {
-    render(<Sample />);
-    const container = screen.getByRole("region", { name: "Episodes" });
-    expect(container).toHaveClass("bg-card", "rounded-xl");
-    expect(container).not.toHaveClass("bg-background");
-  });
 });

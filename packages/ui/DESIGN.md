@@ -270,7 +270,7 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 **DropdownMenu.** Same surface as Select. 36px items with an accent highlight, a 16px gutter for check and radio indicators, right-aligned mono shortcuts, submenus, and a destructive tone (14% destructive tint). Works with `Button asChild`, including icon buttons.
 
 ### Structure
-**Card.** A solid `bg-card` surface with a 24px radius, Lift and no outline; density through `--card-pad` (md 24px, sm 16px). Variants: default, muted, interactive (accent hover, `asChild` link or button) and selected (2px primary ring and 5% tint; consumers add `aria-pressed` or `aria-current`). Header is a two-column grid with a top-right `CardAction`.
+**Card.** A solid `bg-card` surface with a 24px radius, Lift and no outline; density through `--card-pad` (md 24px, sm 16px). Variants: default, muted, interactive (accent hover, `asChild` link or button), selected (2px inset primary ring and 5% tint; consumers add `aria-pressed` or `aria-current`) and danger (destructive hairlines between rows). Header is a two-column grid with a top-right `CardAction`.
 
 **Sidebar.** A floating card-coloured panel (28px radius, 12px from the window edge) with a brand, nav and footer. The current item is one solid ink pill that stretches to the next item. Below 768px it is a top bar whose nav scrolls sideways with faded edges.
 
@@ -278,7 +278,7 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 
 **Chip, ChipGroup.** Pill filters. Selected is solid ink; unselected is a secondary fill with a 3:1 edge.
 
-**List.** A divided list on the card surface with a 24px radius, Lift and no outline; filtered rows use Reveal; an optional header sits on the muted fill.
+**List.** A divided list on the card surface with a 24px radius, Lift (dropped inside a Card) and no outline; filtered rows use Reveal; an optional header sits on the muted fill.
 
 **Accordion, Collapsible.** A divided list with hairlines and no boxes. Triggers are 44px with optional leading icon and trailing summary; the chevron rotates 180deg and content uses Reveal. Collapsible is the standalone version.
 
