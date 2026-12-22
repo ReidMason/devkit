@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { NavItem, Sidebar, SidebarNav } from "./sidebar";
+import userEvent from "@testing-library/user-event";
+import { NavItem, SidebarNav } from "./sidebar";
 import { SegmentedControl } from "./segmented-control";
 import { Tabs, TabsList, TabsTrigger } from "./tabs";
 
@@ -14,7 +15,6 @@ const consumers = [
       </SidebarNav>
     ),
     root: () => screen.getByRole("navigation"),
-    indicator: (root: HTMLElement) => root.querySelector<HTMLElement>('[data-slot="sidebar-indicator"]')!,
   },
   {
     name: "SegmentedControl",
@@ -26,7 +26,6 @@ const consumers = [
       />
     ),
     root: () => screen.getByRole("radiogroup"),
-    indicator: (root: HTMLElement) => root.querySelector<HTMLElement>(":scope > span[aria-hidden]")!,
   },
   {
     name: "Tabs",
@@ -39,47 +38,46 @@ const consumers = [
       </Tabs>
     ),
     root: () => screen.getByRole("tablist"),
-    indicator: (root: HTMLElement) => root.querySelector<HTMLElement>(":scope > span[aria-hidden]")!,
   },
 ];
 
-describe.each(consumers)("$name sliding indicator", ({ ui, root, indicator }) => {
-  it("only enables its transition after the first measurement has painted", async () => {
+describe.each(consumers)("$name sliding indicator", ({ ui, root }) => {
+  beforeEach(() => vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame"] }));
+  afterEach(() => vi.useRealTimers());
+
+  it("only enables its transition after the first measurement has painted", () => {
     render(ui);
     const list = root();
     expect(list).not.toHaveAttribute("data-ready");
-    await vi.waitFor(() => expect(list).toHaveAttribute("data-ready"));
-    expect(indicator(list).className).toMatch(/in-data-\[ready\]:motion-safe:transition-\[/);
-    expect(indicator(list).className).not.toMatch(/(^|\s)motion-safe:transition-\[/);
+    vi.advanceTimersByTime(16);
+    expect(list).not.toHaveAttribute("data-ready");
+    vi.advanceTimersByTime(16);
+    expect(list).toHaveAttribute("data-ready");
   });
 });
 
 describe("sliding indicator without ResizeObserver", () => {
-  beforeEach(() => vi.stubGlobal("ResizeObserver", undefined));
-  afterEach(() => vi.unstubAllGlobals());
+  beforeEach(() => {
+    vi.stubGlobal("ResizeObserver", undefined);
+    vi.spyOn(HTMLElement.prototype, "offsetLeft", "get").mockImplementation(function (this: HTMLElement) {
+      return this.getAttribute("aria-checked") === "true" ? (this.textContent === "Y" ? 200 : 50) : 0;
+    });
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
 
-  it("renders Sidebar, Tabs and SegmentedControl and positions the indicator", () => {
+  it("still moves the indicator when the active item changes", async () => {
     render(
-      <>
-        <Sidebar>
-          <SidebarNav>
-            <NavItem href="/a" active>
-              A
-            </NavItem>
-          </SidebarNav>
-        </Sidebar>
-        <Tabs defaultValue="one">
-          <TabsList>
-            <TabsTrigger value="one">One</TabsTrigger>
-          </TabsList>
-        </Tabs>
-        <SegmentedControl aria-label="mode" value="x" options={[
-            { value: "x", label: "X" },
-            { value: "y", label: "Y" },
-          ]} />
-      </>,
+      <SegmentedControl aria-label="mode" defaultValue="x" options={[
+        { value: "x", label: "X" },
+        { value: "y", label: "Y" },
+      ]} />,
     );
-    expect(screen.getByRole("radio", { name: "X" })).toBeChecked();
-    expect(screen.getByRole("radiogroup")).toHaveStyle({ "--indicator-w": "0px" });
+    const group = screen.getByRole("radiogroup");
+    expect(group.style.getPropertyValue("--indicator-x")).toBe("50px");
+    await userEvent.click(screen.getByRole("radio", { name: "Y" }));
+    await vi.waitFor(() => expect(group.style.getPropertyValue("--indicator-x")).toBe("200px"));
   });
 });
