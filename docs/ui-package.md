@@ -16,11 +16,10 @@ In the app's `index.css`, after `@import "tailwindcss";` and `@import "./base.cs
 
 ```css
 @import "@reidmason/ui/theme.css";
-@source "../node_modules/@reidmason/ui/dist";
 ```
 
 - `theme.css` defines the **Theme tokens** and exposes them to Tailwind, so utilities like `bg-tertiary` work.
-- `@source` makes Tailwind scan the package so component classes are generated in the app's build. Adjust the relative path to the CSS file's location (in a workspace, resolve to the package's `dist`).
+- `theme.css` also declares `@source` for the package, so component classes are generated in the app's build with no extra line. Apps that still have an explicit `@source` for `@reidmason/ui` can remove it.
 
 ## Use a component
 

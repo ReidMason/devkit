@@ -1,6 +1,9 @@
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
 
+
+@source "./";
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
