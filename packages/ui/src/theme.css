@@ -231,9 +231,21 @@
   to { translate: 100% 0; }
 }
 
-@keyframes progress-indeterminate {
-  from { translate: -100% 0; }
-  to { translate: 250% 0; }
+@keyframes droplet-turn {
+  to { rotate: 360deg; }
+}
+
+@keyframes droplet-orbit {
+  to { translate: var(--orbit) 0; }
+}
+
+@keyframes droplet-pass {
+  from { x: var(--pass-from); }
+  to { x: 100%; }
+}
+
+@keyframes droplet-fade {
+  to { opacity: 0.7; }
 }
 
 @keyframes sheet-in {
