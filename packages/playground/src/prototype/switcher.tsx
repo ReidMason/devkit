@@ -5,9 +5,10 @@ import "./prototype.css";
 import "./fluid.css";
 import "./calm.css";
 import "./refined.css";
+import "./accent.css";
 import { LiquidFilters } from "./liquid-filters";
 
-const calmBased: VariantKey[] = ["calm", "refined", "joined"];
+const calmBased: VariantKey[] = ["calm", "refined", "accent", "joined"];
 
 export function PrototypeSwitcher() {
   const current = useVariant();
@@ -20,7 +21,8 @@ export function PrototypeSwitcher() {
     else dataset.proto = calmBased.includes(current) ? "fluid" : current;
     const flag = (name: string, on: boolean, value = "") => { if (on) dataset[name] = value; else delete dataset[name]; };
     flag("level", calmBased.includes(current), "calm");
-    flag("refined", current === "refined" || current === "joined");
+    flag("refined", ["refined", "accent", "joined"].includes(current));
+    flag("accented", current === "accent");
     flag("joined", current === "joined");
   }, [current]);
 

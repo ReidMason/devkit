@@ -1,0 +1,28 @@
+/* ROUND 6: layered over refined.css. Primary = where you are and what you do. Accent = what is live or new. */
+@property --brand-accent { syntax: "<color>"; inherits: true; initial-value: oklch(0.89 0.19 118); }
+
+:root[data-accented], :root[data-accented] .dark {
+  --tertiary: var(--brand-accent);
+  --tertiary-foreground: oklch(from var(--brand-accent) 0.24 0.05 h);
+  --tertiary-edge: oklch(from var(--brand-accent) 0.56 0.11 h);
+  --tertiary-text: oklch(from var(--brand-accent) 0.42 0.09 h);
+}
+:root[data-accented].dark, :root[data-accented] .dark { --tertiary-edge: var(--brand-accent); --tertiary-text: oklch(from var(--brand-accent) 0.88 0.1 h); }
+
+:root[data-accented] {
+  ::selection { background: var(--tertiary); color: var(--tertiary-foreground); }
+  [role=tab] > span { background: var(--tertiary); color: var(--tertiary-foreground); }
+  :is(.bg-tertiary\/12, .bg-tertiary\/15) { background: color-mix(in oklab, var(--tertiary) 28%, transparent); color: var(--tertiary-text); }
+  span.rounded-full:is(.size-2, .size-2\.5).bg-tertiary { box-shadow: 0 0 0 1px var(--tertiary-edge); }
+
+  /* one accent drop in every liquid shape */
+  :not(.bg-destructive) > [data-spinner]::after, :not(.bg-destructive) > * > [data-spinner]::after { background: var(--tertiary); }
+  .bg-tertiary [data-spinner]::after { background: currentColor; }
+  [role=progressbar] > [data-indeterminate].bg-primary::after { background: var(--tertiary); }
+  [data-slot=empty-state] [data-slot=empty-state-icon]::before { background: radial-gradient(ellipse 14% 19% at 77% 27%, var(--tertiary) 98%, transparent) no-repeat, var(--tint); }
+
+  /* a light accent cannot mark a control's edge on white, so it carries its own */
+  [role=switch][data-state=checked].data-\[state\=checked\]\:bg-tertiary { &::before { box-shadow: inset 0 0 0 1.5px var(--tertiary-edge); } > span { background: var(--tertiary-foreground); } }
+  span:has(> span > [role=slider]) > span:first-child > .bg-tertiary { box-shadow: inset 0 0 0 1.5px var(--tertiary-edge); }
+}
+@media (prefers-reduced-motion: no-preference) { :root[data-accented] { transition: --theme-hue 700ms var(--flow), --brand-accent 700ms var(--flow); } }

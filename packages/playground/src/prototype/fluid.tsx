@@ -12,6 +12,16 @@ import { useVariant } from "./variant";
 import { FleetDrop, GooFilter } from "./tension";
 
 const themes = [{ name: "Plum", hue: 325 }, { name: "Teal", hue: 200 }, { name: "Indigo", hue: 270 }, { name: "Moss", hue: 140 }];
+const accents = {
+  citron: { label: "Citron", color: "oklch(0.89 0.19 118)" },
+  aqua: { label: "Aqua", color: "oklch(0.83 0.13 188)" },
+  tangerine: { label: "Tangerine", color: "oklch(0.77 0.155 52)" },
+  orchid: { label: "Orchid", color: "oklch(0.79 0.14 345)" },
+};
+type AccentKey = keyof typeof accents;
+const pairs: Record<string, AccentKey> = { 325: "citron", 200: "tangerine", 270: "citron", 140: "orchid" };
+const rootStyle = (name: string) => document.documentElement.style.getPropertyValue(name);
+const savedAccent = () => (Object.keys(accents) as AccentKey[]).find((k) => accents[k].color === rootStyle("--brand-accent")) ?? "citron";
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -24,15 +34,17 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
 
 function MotionPage() {
   const variant = useVariant();
-  const refined = variant === "refined" || variant === "joined";
-  const [hue, setHue] = useState("325");
+  const refined = variant === "refined" || variant === "accent" || variant === "joined";
+  const [hue, setHue] = useState(() => rootStyle("--theme-hue") || "325");
+  const [accent, setAccent] = useState<AccentKey>(savedAccent);
   const [progress, setProgress] = useState(35);
   const [confirm, setConfirm] = useState(false);
   useEffect(() => {
-    const root = document.documentElement;
-    root.style.setProperty("--theme-hue", hue);
-    return () => { root.style.removeProperty("--theme-hue"); };
-  }, [hue]);
+    const { style } = document.documentElement;
+    style.setProperty("--theme-hue", hue);
+    style.setProperty("--brand-accent", accents[accent].color);
+  }, [hue, accent]);
+  const accented = variant === "accent";
   return (
     <div className="grid gap-4 *:min-w-0 xl:grid-cols-2">
       <Panel title="Select">
@@ -76,9 +88,20 @@ function MotionPage() {
         <ConfirmDialog open={confirm} onOpenChange={setConfirm} title="Restart notifier?" description="Requests will fail for a few seconds." confirmLabel="Restart" onConfirm={() => { toast.success("notifier restarted"); }} />
       </Panel>
       <Panel title="Custom theme">
-        <p className="text-muted-foreground">Plum is the default. A project overrides one hue and everything follows.</p>
-        <SegmentedControl aria-label="Theme" value={hue} onValueChange={setHue} className="justify-self-start" options={[{ value: String(themes[0].hue), label: themes[0].name }, { value: String(themes[1].hue), label: themes[1].name }, ...themes.slice(2).map((t) => ({ value: String(t.hue), label: t.name }))]} />
+        <p className="text-muted-foreground">{accented ? "A project sets a main hue and an accent. Each theme starts with an accent that suits it." : "Plum is the default. A project overrides one hue and everything follows."}</p>
+        <SegmentedControl aria-label="Theme" value={hue} onValueChange={(next) => { setHue(next); setAccent(pairs[next]); }} className="justify-self-start" options={[{ value: String(themes[0].hue), label: themes[0].name }, { value: String(themes[1].hue), label: themes[1].name }, ...themes.slice(2).map((t) => ({ value: String(t.hue), label: t.name }))]} />
       </Panel>
+      {accented && <Panel title="Accent">
+        <SegmentedControl aria-label="Accent" value={accent} onValueChange={(next) => setAccent(next as AccentKey)} className="justify-self-start" options={[{ value: "citron", label: "Citron" }, { value: "aqua", label: "Aqua" }, { value: "tangerine", label: "Tangerine" }, { value: "orchid", label: "Orchid" }]} />
+        <div className="flex flex-wrap items-center gap-3">
+          <Button variant="tertiary">Try the beta</Button>
+          <Badge variant="tertiary" appearance="solid">New</Badge><Badge variant="tertiary" dot>In progress</Badge>
+          <StatusDot variant="tertiary" aria-label="Live" />
+        </div>
+        <Toggle label="Early access" color="tertiary" defaultChecked />
+        <Slider aria-label="Rollout" color="tertiary" defaultValue={[60]} showValue />
+        <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground"><Badge variant="success" dot>healthy</Badge><Badge variant="warning" dot>degraded</Badge><Badge variant="destructive" dot>down</Badge><Badge variant="info" dot>info</Badge></div>
+      </Panel>}
       {refined && <Panel title="Respond"><RespondPanel /></Panel>}
     </div>
   );
@@ -103,6 +126,7 @@ function CalmDashboard() {
 }
 
 function FluidDashboard({ calm = false }: { calm?: boolean }) {
+  const accented = useVariant() === "accent";
   const fleet = useFleet();
   const list = (state?: string) => (
     <ul className="divide-y divide-border">
@@ -111,7 +135,7 @@ function FluidDashboard({ calm = false }: { calm?: boolean }) {
           <span className="font-medium">{d.service}</span>
           <span className="font-mono text-xs text-muted-foreground">{d.version}</span>
           <span className="text-muted-foreground">{d.author}, {d.at.slice(5)}</span>
-          <Badge variant={deployTone[d.state]} dot className="ml-auto">{d.state}</Badge>
+          {accented && d.state === "running" ? <Badge variant="tertiary" appearance="solid" className="ml-auto">{d.state}</Badge> : <Badge variant={deployTone[d.state]} dot className="ml-auto">{d.state}</Badge>}
         </li>
       ))}
     </ul>

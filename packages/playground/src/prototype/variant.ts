@@ -5,6 +5,7 @@ export const variants = [
   { key: "current", name: "Current" },
   { key: "calm", name: "Calm: 5/10" },
   { key: "refined", name: "Refined" },
+  { key: "accent", name: "Refined + accent" },
   { key: "joined", name: "Joined" },
   { key: "fluid", name: "Fluid: 7/10" },
   { key: "lumen", name: "Lumen: one shared light" },
