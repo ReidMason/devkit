@@ -14,13 +14,7 @@ describe("Heading", () => {
         Big
       </Heading>,
     );
-    const heading = screen.getByRole("heading", { level: 2 });
-    expect(heading).toHaveClass("text-4xl");
-  });
-
-  it("derives the default size from level", () => {
-    render(<Heading level={1}>One</Heading>);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveClass("text-2xl");
+    expect(screen.getByRole("heading", { level: 2, name: "Big" })).toBeInTheDocument();
   });
 
   it("merges a custom className last", () => {

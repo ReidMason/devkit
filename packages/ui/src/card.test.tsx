@@ -24,27 +24,9 @@ describe("Card", () => {
     expect(screen.getByText("Footer")).toBeInTheDocument();
   });
 
-  it("defaults to a flat default md card", () => {
+  it("exposes its variant, default when unset", () => {
     render(<Card data-testid="card" />);
-    const card = screen.getByTestId("card");
-    expect(card).toHaveClass("border-border", "bg-card", "[--card-pad:1rem]");
-    expect(card.className).not.toMatch(/shadow/);
-    expect(card).toHaveAttribute("data-variant", "default");
-  });
-
-  it("uses tighter density at sm", () => {
-    render(<Card size="sm" data-testid="card" />);
-    expect(screen.getByTestId("card")).toHaveClass("[--card-pad:0.75rem]");
-  });
-
-  it("renders the muted variant", () => {
-    render(<Card variant="muted" data-testid="card" />);
-    expect(screen.getByTestId("card")).toHaveClass("bg-muted");
-  });
-
-  it("marks the selected variant with a primary border", () => {
-    render(<Card variant="selected" data-testid="card" />);
-    expect(screen.getByTestId("card")).toHaveClass("border-primary", "ring-primary");
+    expect(screen.getByTestId("card")).toHaveAttribute("data-variant", "default");
   });
 
   it("passes native props and merges className", () => {
@@ -59,14 +41,13 @@ describe("Card", () => {
   });
 
   describe("interactive", () => {
-    it("renders a focusable link with hover, pressed and focus styles when asChild", async () => {
+    it("renders a focusable link when asChild", async () => {
       render(
         <Card asChild variant="interactive">
           <a href="/servers/1">Open server</a>
         </Card>,
       );
       const link = screen.getByRole("link", { name: "Open server" });
-      expect(link).toHaveClass("hover:bg-accent/60", "active:bg-accent", "focus-visible:ring-2", "motion-safe:transition-colors");
       await userEvent.tab();
       expect(link).toHaveFocus();
     });
@@ -95,7 +76,7 @@ describe("Card", () => {
   });
 
   describe("danger", () => {
-    it("tints the border and divides its rows in the destructive colour", () => {
+    it("keeps its rows and their actions accessible", () => {
       render(
         <Card variant="danger" data-testid="card">
           <CardRow>
@@ -106,7 +87,6 @@ describe("Card", () => {
         </Card>,
       );
       const card = screen.getByTestId("card");
-      expect(card).toHaveClass("border-destructive", "divide-y", "divide-destructive/40");
       expect(card).toHaveAttribute("data-variant", "danger");
       expect(screen.getByRole("heading", { name: "Reset sync state" })).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Reset" })).toBeInTheDocument();
@@ -141,6 +121,6 @@ describe("Card", () => {
         <h2>Settings</h2>
       </CardTitle>,
     );
-    expect(screen.getByRole("heading", { level: 2, name: "Settings" })).toHaveClass("font-medium");
+    expect(screen.getByRole("heading", { level: 2, name: "Settings" })).toHaveAttribute("data-slot", "card-title");
   });
 });

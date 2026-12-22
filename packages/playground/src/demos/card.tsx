@@ -72,7 +72,7 @@ function Interactive() {
     { name: "Shows", note: "Pressed", state: "pressed" },
     { name: "Music", note: "Keyboard focus", state: "focus" },
   ] as const;
-  const forced = { default: "", hover: "bg-accent/60 border-input", pressed: "bg-accent", focus: forcedFocus };
+  const forced = { default: "", hover: "bg-accent", pressed: "bg-[color-mix(in_oklab,var(--accent-foreground)_5%,var(--accent))]", focus: forcedFocus };
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {items.map((item) => (
