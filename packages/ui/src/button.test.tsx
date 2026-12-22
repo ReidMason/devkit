@@ -55,7 +55,6 @@ describe("Button", () => {
   const variantCases: [Variant, string][] = [
     ["primary", "bg-primary"],
     ["secondary", "bg-secondary"],
-    ["tertiary", "bg-tertiary"],
     ["destructive", "bg-destructive"],
     ["outline", "border-input"],
     ["ghost", "hover:bg-accent"],
@@ -111,7 +110,6 @@ describe("Button", () => {
   const pressedCases: [Variant, string][] = [
     ["primary", "active:bg-primary/80"],
     ["secondary", "active:bg-secondary/70"],
-    ["tertiary", "active:bg-tertiary/80"],
     ["destructive", "active:bg-destructive/80"],
     ["outline", "active:bg-accent-foreground/15"],
     ["ghost", "active:bg-accent-foreground/15"],

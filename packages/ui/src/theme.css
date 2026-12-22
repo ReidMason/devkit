@@ -16,8 +16,6 @@
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.94 calc(var(--theme-chroma) * 0.096) var(--theme-hue));
   --secondary-foreground: oklch(0.25 calc(var(--theme-chroma) * 0.16) var(--theme-hue));
-  --tertiary: oklch(0.46 0.139 300);
-  --tertiary-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.48 0.185 27);
   --destructive-foreground: oklch(0.985 0 0);
   --success: oklch(0.52 0.119 150);
@@ -51,8 +49,6 @@
   --primary-foreground: oklch(0 0 0);
   --secondary: oklch(0.27 calc(var(--theme-chroma) * 0.128) var(--theme-hue));
   --secondary-foreground: oklch(0.985 0 0);
-  --tertiary: oklch(0.67 0.15 300);
-  --tertiary-foreground: oklch(0 0 0);
   --destructive: oklch(0.68 0.2 25);
   --destructive-foreground: oklch(0 0 0);
   --success: oklch(0.7 0.136 150);
@@ -119,8 +115,6 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-tertiary: var(--tertiary);
-  --color-tertiary-foreground: var(--tertiary-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);

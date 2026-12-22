@@ -9,7 +9,7 @@ export type CheckboxProps = Omit<ComponentProps<typeof CheckboxPrimitive.Root>, 
 };
 
 const box = cn(
-  "group relative grid size-5 shrink-0 cursor-pointer place-items-center rounded-sm border border-input bg-field text-primary-foreground shadow-[inset_0_1px_2px_color-mix(in_oklab,var(--foreground)_12%,transparent)] disabled:cursor-not-allowed aria-invalid:border-destructive",
+  "group relative grid size-5 shrink-0 cursor-pointer place-items-center rounded-[6px] border border-input bg-field text-primary-foreground shadow-[inset_0_1px_2px_color-mix(in_oklab,var(--foreground)_12%,transparent)] disabled:cursor-not-allowed aria-invalid:border-destructive",
   "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary aria-invalid:data-[state=checked]:bg-destructive aria-invalid:data-[state=indeterminate]:bg-destructive",
   "motion-safe:transition-colors motion-safe:duration-200 motion-safe:active:not-disabled:scale-95",
   focusRing,

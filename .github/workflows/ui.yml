@@ -22,3 +22,16 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @reidmason/ui-playground exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm test:e2e

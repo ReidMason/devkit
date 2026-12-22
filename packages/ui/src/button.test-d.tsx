@@ -4,7 +4,7 @@ import { Button, type ButtonProps } from "./index";
 describe("Button types", () => {
   it("locks the variant union", () => {
     expectTypeOf<ButtonProps["variant"]>().toEqualTypeOf<
-      "primary" | "secondary" | "tertiary" | "destructive" | "outline" | "ghost" | "link" | null | undefined
+      "primary" | "secondary" | "destructive" | "outline" | "ghost" | "link" | null | undefined
     >();
   });
 

@@ -62,6 +62,18 @@ describe("Avatar", () => {
     render(<Avatar name="A B" size="lg" />);
     expect(screen.getByRole("img")).toHaveClass("size-14");
   });
+
+  it("spreads names over five backgrounds and keeps each name on its own", () => {
+    const look = (name: string) => {
+      const { getByRole, unmount } = render(<Avatar name={name} />);
+      const { className } = getByRole("img");
+      unmount();
+      return className;
+    };
+    const names = Array.from({ length: 100 }, (_, i) => `Person ${i}`);
+    expect(new Set(names.map(look)).size).toBe(5);
+    expect(look("Ada Lovelace")).toBe(look("Ada Lovelace"));
+  });
 });
 
 describe("AvatarGroup", () => {

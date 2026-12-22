@@ -25,7 +25,7 @@ The npm package built from `packages/ui` that supplies the shared React componen
 _Avoid_: Component library, design system, registry
 
 **Theme token**:
-A named semantic colour role (primary, secondary, tertiary, destructive) that components style against and apps may override to build their own theme. Token names are public; token values are not.
+A named semantic colour role (primary, secondary, destructive) that components style against and apps may override to build their own theme. Token names are public; token values are not.
 _Avoid_: Palette, theme variable, brand colour
 
 **Demo site**:

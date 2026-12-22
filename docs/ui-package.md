@@ -18,7 +18,7 @@ In the app's `index.css`, after `@import "tailwindcss";` and `@import "./base.cs
 @import "@reidmason/ui/theme.css";
 ```
 
-- `theme.css` defines the **Theme tokens** and exposes them to Tailwind, so utilities like `bg-tertiary` work.
+- `theme.css` defines the **Theme tokens** and exposes them to Tailwind, so utilities like `bg-primary` work.
 - `theme.css` also declares `@source` for the package, so component classes are generated in the app's build with no extra line. Apps that still have an explicit `@source` for `@reidmason/ui` can remove it.
 
 ## Use a component
@@ -32,7 +32,7 @@ import { Button } from "@reidmason/ui";
 
 `Button` props:
 
-- `variant`: `primary` (default), `secondary`, `tertiary`, `destructive`, `outline`, `ghost`, `link`.
+- `variant`: `primary` (default), `secondary`, `destructive`, `outline`, `ghost`, `link`.
 - `size`: `sm` (32px), `md` (40px, default), `lg` (48px, larger text), `icon` (40px square).
 - `loading`: shows an inline spinner in place of the label (width stays fixed), disables the button and sets `aria-busy`. Not allowed with `asChild`.
 - `asChild`: render the child element (link, router link) with button styling.
@@ -57,7 +57,7 @@ import { Button } from "@reidmason/ui";
 
 - `checked` / `onCheckedChange`: controlled use. Omit `checked` for uncontrolled use.
 - `defaultChecked`: initial state when uncontrolled (default `false`).
-- `color`: Theme token for the on track: `primary` (default), `secondary`, `tertiary` or `destructive`. `secondary` paints the track with `muted-foreground` so it stays visible on the page. Disabled toggles drop to 60% opacity, like `Button`.
+- `color`: Theme token for the on track: `primary` (default), `secondary` or `destructive`. `secondary` paints the track with `muted-foreground` so it stays visible on the page. Disabled toggles drop to 60% opacity, like `Button`.
 - `name` / `value`: submit with a native form (a hidden input is rendered inside a `<form>`; sent only when on, `value` defaults to `"on"`). Also `required` and `form`.
 - `label` / `description`: Optional visible text beside the switch, laid out and linked like `Checkbox` (the label toggles it, `description` feeds `aria-describedby`, merged with any `aria-describedby` you pass; `id` is generated unless given). `description` renders only alongside a `label`. With a `label`, `className` styles the wrapper (the switch keeps its fixed size); without one, `className` goes to the switch and you pass `aria-label`. Other native `<button>` props are accepted.
 
@@ -105,7 +105,7 @@ From least to most invasive:
 3. Pass `className`. It is merged last and wins over built-in classes.
 4. Use `asChild` to change the rendered element.
 
-Tokens: `background`, `foreground`, `primary`, `secondary`, `tertiary`, `destructive`, `success`, `warning`, `muted`, `accent` (each colour with a `-foreground` partner except `background`/`foreground`), plus `card` and `popover` (each with a `-foreground` partner), `field` (the fill for form controls, so they sit cleanly inside cards), `well` (an area set into a surface), `tint` (droplet artwork), `border`, `input`, `ring`, `lift` (the `shadow-lift` utility) and `radius` (default `1rem`, drives `rounded-sm` to `rounded-4xl`). There are no `sidebar` tokens; apps that need them define their own. Token names are public API; values are not. Components use tokens only, so do not hardcode colours in their place.
+Tokens: `background`, `foreground`, `primary`, `secondary`, `destructive`, `success`, `warning`, `muted`, `accent` (each colour with a `-foreground` partner except `background`/`foreground`), plus `card` and `popover` (each with a `-foreground` partner), `field` (the fill for form controls, so they sit cleanly inside cards), `well` (an area set into a surface), `tint` (droplet artwork), `border`, `input`, `ring`, `lift` (the `shadow-lift` utility) and `radius` (default `1rem`, drives `rounded-sm` to `rounded-4xl`). There are no `sidebar` tokens; apps that need them define their own. Token names are public API; values are not. Components use tokens only, so do not hardcode colours in their place.
 
 ## Motion
 

@@ -26,7 +26,7 @@ function paint(theme: Theme, className: string, prefix: string, under: Rgb): Rgb
 
 describe.each(themes)("button contrast in %s mode at hue %s", (mode, _hue, theme) => {
   const page = parse(theme.background).rgb;
-  const variants = ["primary", "secondary", "tertiary", "destructive", "outline", "ghost", "link"] as const;
+  const variants = ["primary", "secondary", "destructive", "outline", "ghost", "link"] as const;
 
   describe.each(variants)("%s", (variant) => {
     const className = () => {
@@ -156,7 +156,7 @@ describe.each(themes)("HoldToDelete contrast in %s mode at hue %s", (mode, _hue,
 describe.each(themes)("toggle contrast in %s mode at hue %s", (mode, _hue, theme) => {
   const page = parse(theme.background).rgb;
   const thumb = parse(theme.thumb).rgb;
-  const colors = ["primary", "secondary", "tertiary", "destructive"] as const;
+  const colors = ["primary", "secondary", "destructive"] as const;
 
   it("has an off track that stands apart from the page", () => {
     expect(ratio(colour(theme, "input", undefined, page), page)).toBeGreaterThanOrEqual(control);
