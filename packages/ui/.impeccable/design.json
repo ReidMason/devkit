@@ -1,21 +1,359 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T00:00:00Z",
+  "generatedAt": "2026-12-22T00:00:00Z",
   "title": "Design System: @reidmason/ui",
   "extensions": {
     "colorMeta": {
-      "primary": { "role": "primary", "displayName": "Bench Indigo", "canonical": "oklch(0.46 0.2 265)" },
-      "secondary": { "role": "secondary", "displayName": "Soft Slate", "canonical": "oklch(0.96 0.005 265)" },
-      "tertiary": { "role": "tertiary", "displayName": "Plum Signal", "canonical": "oklch(0.46 0.17 300)" },
-      "destructive": { "role": "status", "displayName": "Alarm Red", "canonical": "oklch(0.52 0.21 27)" }
+      "primary": {
+        "role": "primary",
+        "displayName": "Plum Ink",
+        "canonical": "oklch(0.36 0.125 325)",
+        "tonalRamp": [
+          "oklch(0.15 0.056 325)",
+          "oklch(0.26 0.094 325)",
+          "oklch(0.38 0.125 325)",
+          "oklch(0.5 0.125 325)",
+          "oklch(0.62 0.125 325)",
+          "oklch(0.74 0.1 325)",
+          "oklch(0.85 0.062 325)",
+          "oklch(0.95 0.025 325)"
+        ]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Soft Plum Grey",
+        "canonical": "oklch(0.94 0.012 325)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 325)",
+          "oklch(0.26 0.009 325)",
+          "oklch(0.38 0.012 325)",
+          "oklch(0.5 0.012 325)",
+          "oklch(0.62 0.012 325)",
+          "oklch(0.74 0.01 325)",
+          "oklch(0.85 0.006 325)",
+          "oklch(0.95 0.002 325)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Page",
+        "canonical": "oklch(0.955 0.009 325)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 325)",
+          "oklch(0.26 0.007 325)",
+          "oklch(0.38 0.009 325)",
+          "oklch(0.5 0.009 325)",
+          "oklch(0.62 0.009 325)",
+          "oklch(0.74 0.007 325)",
+          "oklch(0.85 0.004 325)",
+          "oklch(0.95 0.002 325)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.26 0 0)",
+          "oklch(0.38 0 0)",
+          "oklch(0.5 0 0)",
+          "oklch(0.62 0 0)",
+          "oklch(0.74 0 0)",
+          "oklch(0.85 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Well",
+        "canonical": "oklch(0.962 0.009 325)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 325)",
+          "oklch(0.26 0.007 325)",
+          "oklch(0.38 0.009 325)",
+          "oklch(0.5 0.009 325)",
+          "oklch(0.62 0.009 325)",
+          "oklch(0.74 0.007 325)",
+          "oklch(0.85 0.004 325)",
+          "oklch(0.95 0.002 325)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Ink Text",
+        "canonical": "oklch(0.2 0.025 325)",
+        "tonalRamp": [
+          "oklch(0.15 0.011 325)",
+          "oklch(0.26 0.019 325)",
+          "oklch(0.38 0.025 325)",
+          "oklch(0.5 0.025 325)",
+          "oklch(0.62 0.025 325)",
+          "oklch(0.74 0.02 325)",
+          "oklch(0.85 0.013 325)",
+          "oklch(0.95 0.005 325)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Quiet Text",
+        "canonical": "oklch(0.47 0.022 325)",
+        "tonalRamp": [
+          "oklch(0.15 0.01 325)",
+          "oklch(0.26 0.017 325)",
+          "oklch(0.38 0.022 325)",
+          "oklch(0.5 0.022 325)",
+          "oklch(0.62 0.022 325)",
+          "oklch(0.74 0.018 325)",
+          "oklch(0.85 0.011 325)",
+          "oklch(0.95 0.004 325)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "oklch(0.94 0.01 325)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 325)",
+          "oklch(0.26 0.007 325)",
+          "oklch(0.38 0.01 325)",
+          "oklch(0.5 0.01 325)",
+          "oklch(0.62 0.01 325)",
+          "oklch(0.74 0.008 325)",
+          "oklch(0.85 0.005 325)",
+          "oklch(0.95 0.002 325)"
+        ]
+      },
+      "accent": {
+        "role": "neutral",
+        "displayName": "Accent",
+        "canonical": "oklch(0.925 0.02 325)",
+        "tonalRamp": [
+          "oklch(0.15 0.009 325)",
+          "oklch(0.26 0.015 325)",
+          "oklch(0.38 0.02 325)",
+          "oklch(0.5 0.02 325)",
+          "oklch(0.62 0.02 325)",
+          "oklch(0.74 0.016 325)",
+          "oklch(0.85 0.01 325)",
+          "oklch(0.95 0.004 325)"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Tint",
+        "canonical": "oklch(0.89 0.045 325)",
+        "tonalRamp": [
+          "oklch(0.15 0.02 325)",
+          "oklch(0.26 0.034 325)",
+          "oklch(0.38 0.045 325)",
+          "oklch(0.5 0.045 325)",
+          "oklch(0.62 0.045 325)",
+          "oklch(0.74 0.036 325)",
+          "oklch(0.85 0.022 325)",
+          "oklch(0.95 0.009 325)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.9 0.01 325)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 325)",
+          "oklch(0.26 0.007 325)",
+          "oklch(0.38 0.01 325)",
+          "oklch(0.5 0.01 325)",
+          "oklch(0.62 0.01 325)",
+          "oklch(0.74 0.008 325)",
+          "oklch(0.85 0.005 325)",
+          "oklch(0.95 0.002 325)"
+        ]
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Input Edge",
+        "canonical": "oklch(0.6 0.02 325)",
+        "tonalRamp": [
+          "oklch(0.15 0.009 325)",
+          "oklch(0.26 0.015 325)",
+          "oklch(0.38 0.02 325)",
+          "oklch(0.5 0.02 325)",
+          "oklch(0.62 0.02 325)",
+          "oklch(0.74 0.016 325)",
+          "oklch(0.85 0.01 325)",
+          "oklch(0.95 0.004 325)"
+        ]
+      },
+      "destructive": {
+        "role": "status",
+        "displayName": "Alarm Red",
+        "canonical": "oklch(0.48 0.185 27)",
+        "tonalRamp": [
+          "oklch(0.15 0.083 27)",
+          "oklch(0.26 0.139 27)",
+          "oklch(0.38 0.185 27)",
+          "oklch(0.5 0.185 27)",
+          "oklch(0.62 0.185 27)",
+          "oklch(0.74 0.148 27)",
+          "oklch(0.85 0.092 27)",
+          "oklch(0.95 0.037 27)"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Go Green",
+        "canonical": "oklch(0.52 0.119 150)",
+        "tonalRamp": [
+          "oklch(0.15 0.054 150)",
+          "oklch(0.26 0.089 150)",
+          "oklch(0.38 0.119 150)",
+          "oklch(0.5 0.119 150)",
+          "oklch(0.62 0.119 150)",
+          "oklch(0.74 0.095 150)",
+          "oklch(0.85 0.059 150)",
+          "oklch(0.95 0.024 150)"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Caution Amber",
+        "canonical": "oklch(0.8 0.141 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.063 80)",
+          "oklch(0.26 0.106 80)",
+          "oklch(0.38 0.141 80)",
+          "oklch(0.5 0.141 80)",
+          "oklch(0.62 0.141 80)",
+          "oklch(0.74 0.113 80)",
+          "oklch(0.85 0.07 80)",
+          "oklch(0.95 0.028 80)"
+        ]
+      },
+      "info": {
+        "role": "status",
+        "displayName": "Signal Cyan",
+        "canonical": "oklch(0.5 0.111 230)",
+        "tonalRamp": [
+          "oklch(0.15 0.05 230)",
+          "oklch(0.26 0.083 230)",
+          "oklch(0.38 0.111 230)",
+          "oklch(0.5 0.111 230)",
+          "oklch(0.62 0.111 230)",
+          "oklch(0.74 0.089 230)",
+          "oklch(0.85 0.056 230)",
+          "oklch(0.95 0.022 230)"
+        ]
+      },
+      "popover": {
+        "role": "neutral",
+        "displayName": "Popover",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.26 0 0)",
+          "oklch(0.38 0 0)",
+          "oklch(0.5 0 0)",
+          "oklch(0.62 0 0)",
+          "oklch(0.74 0 0)",
+          "oklch(0.85 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      }
     },
-    "typographyMeta": { "label": { "displayName": "Label", "purpose": "All button and control text." } },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one statement on a page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, dialog and sheet titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default interface copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "All button and control text."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code, versions and shortcuts."
+      }
+    },
     "shadows": [
-      { "name": "toggle-track-inset", "value": "inset 0 1px 3px color-mix(in oklab, var(--foreground) 35%, transparent)", "purpose": "Toggle track depth." },
-      { "name": "toggle-thumb", "value": "0 1px 3px color-mix(in oklab, var(--foreground) 40%, transparent)", "purpose": "Toggle thumb." }
+      {
+        "name": "lift",
+        "value": "0 1px 1px oklch(0.2 0.03 325 / 5%), 0 10px 24px -18px oklch(0.2 0.03 325 / 22%)",
+        "purpose": "Cards and the sidebar, light mode only."
+      },
+      {
+        "name": "overlay",
+        "value": "0 10px 30px -8px rgb(0 0 0 / 35%)",
+        "purpose": "Menus, dialogs, sheets and toasts."
+      },
+      {
+        "name": "thumb",
+        "value": "0 1px 3px color-mix(in oklab, var(--foreground) 40%, transparent)",
+        "purpose": "Toggle and Slider thumbs."
+      }
     ],
     "motion": [
-      { "name": "thumb-ease", "value": "cubic-bezier(0.25, 1, 0.5, 1)", "purpose": "Toggle thumb flip, 350ms leading and 200ms trailing." }
+      {
+        "name": "flow",
+        "value": "cubic-bezier(0.3, 0.85, 0.25, 1)",
+        "purpose": "Shared curve. Settles without overshoot."
+      },
+      {
+        "name": "stretch",
+        "value": "200ms leading, 380ms trailing",
+        "purpose": "Nav, tabs and segmented selections."
+      },
+      {
+        "name": "toggle",
+        "value": "220ms and 320ms thumb, 300ms colour",
+        "purpose": "Toggle flip."
+      },
+      {
+        "name": "toast",
+        "value": "400ms in, 200ms out",
+        "purpose": "Toast rises as a pill, then widens."
+      },
+      {
+        "name": "overlay",
+        "value": "240ms in, 150ms out",
+        "purpose": "Dialogs and menus."
+      },
+      {
+        "name": "reveal",
+        "value": "300ms height, 220ms fade",
+        "purpose": "Errors, filtered rows and collapsible content."
+      },
+      {
+        "name": "droplets",
+        "value": "1.7s turn, 2.2s pass",
+        "purpose": "Spinner and indeterminate Progress."
+      },
+      {
+        "name": "theme-change",
+        "value": "620ms",
+        "purpose": "Circular dark mode reveal."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      }
     ]
   },
   "components": [
@@ -23,29 +361,166 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Main action.",
-      "html": "<button class=\"ds-btn\">Save</button>",
-      "css": ".ds-btn{background:oklch(0.46 0.2 265);color:oklch(0.985 0 0);height:40px;padding:8px 16px;border:0;border-radius:6px;font:500 14px/20px inherit;cursor:pointer}.ds-btn:hover{background:oklch(0.55 0.2 265 / 0.9)}.ds-btn:focus-visible{outline:2px solid oklch(0.46 0.2 265);outline-offset:2px}"
+      "description": "Main action. Solid ink pill.",
+      "html": "<button class=\"ds-btn\">Save changes</button>",
+      "css": ".ds-btn{font:500 14px/20px 'Geist Variable',system-ui,sans-serif;height:40px;padding:8px 16px;border:0;border-radius:9999px;background:oklch(0.36 0.125 325);color:oklch(0.985 0 0);cursor:pointer;transition:background-color .15s,scale .15s;}.ds-btn:hover{background:color-mix(in oklab,oklch(0.36 0.125 325) 90%,transparent)}.ds-btn:active{scale:.97}.ds-btn:focus-visible{outline:2px solid oklch(0.36 0.125 325);outline-offset:2px}@media(prefers-reduced-motion:reduce){.ds-btn{transition:none}.ds-btn:active{scale:none}}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quieter action beside a primary.",
+      "html": "<button class=\"ds-btn-2\">Cancel</button>",
+      "css": ".ds-btn-2{font:500 14px/20px 'Geist Variable',system-ui,sans-serif;height:40px;padding:8px 16px;border:0;border-radius:9999px;background:oklch(0.94 0.012 325);color:oklch(0.25 0.02 325);cursor:pointer;transition:background-color .15s,scale .15s;border:1px solid oklch(0.25 0.02 325 / .5);}.ds-btn-2:hover{background:color-mix(in oklab,oklch(0.94 0.012 325) 90%,transparent)}.ds-btn-2:active{scale:.97}.ds-btn-2:focus-visible{outline:2px solid oklch(0.36 0.125 325);outline-offset:2px}@media(prefers-reduced-motion:reduce){.ds-btn-2{transition:none}.ds-btn-2:active{scale:none}}"
+    },
+    {
+      "name": "Destructive Button",
+      "kind": "button",
+      "refersTo": "button-destructive",
+      "description": "Removes or stops something.",
+      "html": "<button class=\"ds-btn-d\">Delete</button>",
+      "css": ".ds-btn-d{font:500 14px/20px 'Geist Variable',system-ui,sans-serif;height:40px;padding:8px 16px;border:0;border-radius:9999px;background:oklch(0.48 0.185 27);color:oklch(0.985 0 0);cursor:pointer;transition:background-color .15s,scale .15s;}.ds-btn-d:hover{background:color-mix(in oklab,oklch(0.48 0.185 27) 90%,transparent)}.ds-btn-d:active{scale:.97}.ds-btn-d:focus-visible{outline:2px solid oklch(0.36 0.125 325);outline-offset:2px}@media(prefers-reduced-motion:reduce){.ds-btn-d{transition:none}.ds-btn-d:active{scale:none}}"
     },
     {
       "name": "Toggle",
       "kind": "custom",
       "refersTo": "toggle",
-      "description": "Switch with a stretching thumb.",
-      "html": "<button class=\"ds-toggle\" role=\"switch\" aria-checked=\"true\"><span></span></button>",
-      "css": ".ds-toggle{position:relative;width:48px;height:28px;border:0;border-radius:9999px;background:oklch(0.46 0.2 265);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}.ds-toggle span{position:absolute;top:2px;bottom:2px;left:22px;right:2px;border-radius:9999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}"
+      "description": "Switch whose colour floods out from the thumb.",
+      "html": "<button class=\"ds-toggle\" role=\"switch\" aria-checked=\"true\" aria-label=\"Notifications\"><span></span></button>",
+      "css": ".ds-toggle{position:relative;width:48px;height:28px;padding:0;border:0;border-radius:9999px;background:oklch(0.36 0.125 325);cursor:pointer}.ds-toggle span{position:absolute;top:2px;bottom:2px;left:22px;right:2px;border-radius:9999px;background:#fff;box-shadow:0 1px 3px color-mix(in oklab,oklch(0.2 0.025 325) 40%,transparent);transition:left .32s cubic-bezier(0.3,0.85,0.25,1)}.ds-toggle:active span{left:18px}.ds-toggle:focus-visible{outline:2px solid oklch(0.36 0.125 325);outline-offset:2px}@media(prefers-reduced-motion:reduce){.ds-toggle span{transition:none}}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Text field with a visible edge.",
+      "html": "<input class=\"ds-input\" aria-label=\"Service name\" value=\"billing\">",
+      "css": ".ds-input{font:500 14px/20px 'Geist Variable',system-ui,sans-serif;font-weight:400;height:40px;box-sizing:border-box;padding:8px 12px;border:1px solid oklch(0.6 0.02 325);border-radius:14px;background:#fff;color:oklch(0.2 0.025 325)}.ds-input:hover{border-color:oklch(0.2 0.025 325)}.ds-input:focus-visible{outline:2px solid oklch(0.36 0.125 325);outline-offset:2px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Floating panel. The current page is one solid ink pill.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#\" aria-current=\"page\">Dashboard</a><a href=\"#\">Services</a><a href=\"#\">Settings</a></nav>",
+      "css": ".ds-nav{display:grid;gap:4px;width:200px;padding:16px;border-radius:28px;background:#fff;box-shadow:0 1px 1px oklch(0.2 0.03 325 / 5%),0 10px 24px -18px oklch(0.2 0.03 325 / 22%)}.ds-nav a{font:500 14px/20px 'Geist Variable',system-ui,sans-serif;padding:10px 16px;border-radius:9999px;color:oklch(0.47 0.022 325);text-decoration:none}.ds-nav a:hover{background:oklch(0.925 0.02 325)}.ds-nav a[aria-current]{background:oklch(0.36 0.125 325);color:oklch(0.985 0 0)}.ds-nav a:active{opacity:.85}.ds-nav a:focus-visible{outline:2px solid oklch(0.36 0.125 325);outline-offset:2px}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "nav-item-active",
+      "description": "Pick one of a few. Solid ink marks the choice.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\" aria-label=\"Range\"><button role=\"radio\" aria-checked=\"true\">Day</button><button role=\"radio\" aria-checked=\"false\">Week</button><button role=\"radio\" aria-checked=\"false\">Month</button></div>",
+      "css": ".ds-seg{display:inline-flex;padding:4px;border-radius:9999px;background:oklch(0.94 0.01 325)}.ds-seg button{font:500 14px/20px 'Geist Variable',system-ui,sans-serif;height:36px;padding:0 16px;border:0;border-radius:9999px;background:none;color:oklch(0.2 0.025 325);cursor:pointer}.ds-seg button:hover{color:oklch(0.36 0.125 325)}.ds-seg button[aria-checked=true]{background:oklch(0.36 0.125 325);color:oklch(0.985 0 0)}.ds-seg button:active{opacity:.85}.ds-seg button:focus-visible{outline:2px solid oklch(0.36 0.125 325);outline-offset:2px}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "Filter that is on.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\">Europe</button>",
+      "css": ".ds-chip{font:500 14px/20px 'Geist Variable',system-ui,sans-serif;height:32px;padding:0 12px;border:0;border-radius:9999px;background:oklch(0.36 0.125 325);color:oklch(0.985 0 0);cursor:pointer;transition:background-color .15s,scale .15s;}.ds-chip:hover{background:color-mix(in oklab,oklch(0.36 0.125 325) 90%,transparent)}.ds-chip:active{scale:.97}.ds-chip:focus-visible{outline:2px solid oklch(0.36 0.125 325);outline-offset:2px}@media(prefers-reduced-motion:reduce){.ds-chip{transition:none}.ds-chip:active{scale:none}}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Solid surface on the tinted page. No outline.",
+      "html": "<div class=\"ds-page\"><section class=\"ds-card\"><h3>Uploads</h3><p>Three files are waiting.</p></section></div>",
+      "css": ".ds-page{padding:16px;background:oklch(0.955 0.009 325)}.ds-card{padding:24px;border-radius:24px;background:#fff;color:oklch(0.2 0.025 325);font:500 14px/20px 'Geist Variable',system-ui,sans-serif;box-shadow:0 1px 1px oklch(0.2 0.03 325 / 5%),0 10px 24px -18px oklch(0.2 0.03 325 / 22%)}.ds-card h3{margin:0 0 4px;font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.015em}.ds-card p{margin:0;font-weight:400;color:oklch(0.47 0.022 325)}"
+    },
+    {
+      "name": "Droplet Spinner",
+      "kind": "custom",
+      "description": "Two droplets orbit, join and part while something loads.",
+      "html": "<span class=\"ds-spin\" role=\"status\" aria-label=\"Loading\"><svg width=\"0\" height=\"0\" aria-hidden=\"true\"><filter id=\"ds-liquid\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feGaussianBlur stdDeviation=\"1.1\"/><feColorMatrix values=\"1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9\"/></filter></svg><i></i></span>",
+      "css": ".ds-spin i{position:relative;display:block;width:24px;height:24px;color:oklch(0.36 0.125 325);filter:url(#ds-liquid);animation:ds-turn 1.7s linear infinite}.ds-spin i::before,.ds-spin i::after{content:\"\";position:absolute;inset:25%;border-radius:50%;background:currentColor;animation:ds-a .85s ease-in-out infinite alternate}.ds-spin i::after{scale:.8;animation-name:ds-b}@keyframes ds-turn{to{rotate:360deg}}@keyframes ds-a{from{translate:-62% 0}to{translate:-8% 0}}@keyframes ds-b{from{translate:62% 0}to{translate:8% 0}}@media(prefers-reduced-motion:reduce){.ds-spin i{animation:none}.ds-spin i::before,.ds-spin i::after{animation:none}.ds-spin i::before{translate:-50% 0}.ds-spin i::after{translate:50% 0}}"
     }
   ],
   "narrative": {
-    "northStar": "The Workshop Bench",
-    "overview": "Sturdy surfaces, honest controls.",
-    "keyCharacteristics": ["Neutral canvas with one accent hue", "Every colour is a token", "Subtle lift on interactive surfaces", "Motion is functional"],
-    "rules": [
-      { "name": "The Token Only Rule", "body": "Components never hard-code a colour; they use a theme token.", "section": "colors" },
-      { "name": "The One Accent Rule", "body": "Primary carries emphasis. Tertiary and status colours appear only where their meaning applies.", "section": "colors" },
-      { "name": "The Physical Controls Rule", "body": "Depth belongs to controls you press or drag; static surfaces stay flat.", "section": "elevation" }
+    "northStar": "Surface Tension",
+    "overview": "Calm, flat shapes that behave a little like liquid. At rest the interface is quiet: solid rounded surfaces on a softly tinted page, one deep ink colour, and generous space. When something changes, the selection stretches to its new place, a toast rises and spreads, and loading droplets merge and split. Nothing pops in.\n\nIt is modern and web 3.0 in spirit without the usual costume: no gradients, glows or glass. Its character comes from shape, one confident colour and well-made motion. The feel is soft and fluid, with almost no bounce, and it must stay pleasant after the hundredth click.",
+    "keyCharacteristics": [
+      "One hue recolours the whole system; plum (325) is the default.",
+      "Solid ink marks the current choice and the main action.",
+      "Surfaces are solid shapes, separated by tone instead of outlines.",
+      "Generously rounded: pill buttons and selections, 24px cards.",
+      "Selections stretch; droplets appear only in loading, status and empty states."
     ],
-    "dos": ["Do take every colour from a theme token", "Do keep a visible 2px ring focus indicator", "Do wrap motion in motion-safe:", "Do reserve shadows for physical controls"],
-    "donts": ["Don't hard-code colour values in components", "Don't add gradients, glows or neon dark-mode colours", "Don't animate for decoration", "Don't use tertiary or status colours as general accents"]
+    "rules": [
+      {
+        "name": "The One Voice Rule",
+        "body": "Primary is the only strong brand colour. There is no second accent: a contrasting one was prototyped and made screens noisy. Emphasis comes from solid ink, size and space; other bright colour is reserved for status.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Hue Rule",
+        "body": "An app sets `--theme-hue` and everything follows. Components use tokens and never hard-code a colour. Greens look harsh at full strength, so a theme may also lower `--theme-chroma` (default 0.125, the light primary's chroma; other chromas scale with it).",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Means Current Rule",
+        "body": "Solid primary means \"this is selected\" or \"this is the main action\". It is never decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Colour Rule",
+        "body": "No gradients or glows. The one exception is the Skeleton shimmer.",
+        "section": "colors"
+      },
+      {
+        "name": "The Planes Not Outlines Rule",
+        "body": "Surfaces separate by tone and Lift, never by a border. Borders are for things you type into or choose, and hairlines are for dividing rows inside a surface.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Shared Surface Rule",
+        "body": "Overlays use `overlaySurface`, `overlayMotion` and `menuItem` from `overlay.ts`; form controls use `controlSurface` and `controlSize` from `control.ts`. New components reuse them rather than restyling.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Check Rule",
+        "body": "Checkbox keeps a fixed 6px radius whatever `--radius` is, so it can never be mistaken for a radio.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Droplet Has A Job Rule",
+        "body": "Droplets show waiting, health or absence. They are never background decoration.",
+        "section": "shapes"
+      },
+      {
+        "name": "The No Pop-In Rule",
+        "body": "Anything that appears, disappears or moves gets a transition, both ways.",
+        "section": "motion"
+      },
+      {
+        "name": "The Reduced Motion Rule",
+        "body": "Under `prefers-reduced-motion`, movement is removed and state changes are immediate. Loading keeps a still or fading indicator.",
+        "section": "motion"
+      }
+    ],
+    "dos": [
+      "Do take every colour from a theme token, and define it for both `:root` and `.dark`.",
+      "Do use solid primary for the current choice and the main action.",
+      "Do separate surfaces by tone, and keep an Input Edge border on form controls.",
+      "Do keep a visible 2px `ring` focus indicator on every interactive control.",
+      "Do animate both the arrival and the departure, using the motion tokens inside `motion-safe:`.",
+      "Do reuse the shared overlay and control styles before adding new ones."
+    ],
+    "donts": [
+      "Don't add gradients, glows, glass or neon. The Skeleton shimmer is the only exception.",
+      "Don't hard-code hex or oklch values in components.",
+      "Don't outline cards, lists, tables or panels.",
+      "Don't put liquid motion on buttons, cards, forms, tables or dialogs, or add lag to a slider.",
+      "Don't use droplets as decoration.",
+      "Don't use a pastel tint alone to show what is selected.",
+      "Don't add a second brand colour or a second typeface.",
+      "Don't use status-coloured text on a status tint; mix the token into `foreground` instead."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "cb299b687f84ad6bedea10f6cd00836a971e020071c52e94516902fc693056d6"
   }
 }
