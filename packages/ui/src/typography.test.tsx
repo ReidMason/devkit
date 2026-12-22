@@ -47,6 +47,18 @@ describe("Text", () => {
   });
 });
 
+describe("Text weight", () => {
+  it("is normal by default so nested text resets an emphasised parent", () => {
+    render(
+      <Text as="div" weight="medium" data-testid="parent">
+        <Text as="span">child</Text>
+      </Text>,
+    );
+    expect(screen.getByTestId("parent")).toHaveClass("font-medium");
+    expect(screen.getByText("child")).toHaveClass("font-normal");
+  });
+});
+
 describe("small parts", () => {
   it("renders eyebrow, code, link and prose", () => {
     render(

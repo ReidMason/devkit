@@ -66,6 +66,8 @@ import { Button } from "@reidmason/ui";
 <Toggle aria-label="Notifications" checked={on} onCheckedChange={setOn} />
 ```
 
+`Text` takes `size`, `tone`, `measure` and `weight` (`normal` default, or `medium`). Weight is always set, so nested `Text` resets an emphasised parent without `className`.
+
 Import only from `@reidmason/ui`. Do not add a local copy of a component the package provides.
 
 ## Customise
