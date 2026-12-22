@@ -240,7 +240,7 @@ export function ListPage() {
   const selection = useBulkSelection(ids);
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <Popover>
           <PopoverAnchor asChild>
@@ -269,7 +269,7 @@ export function ListPage() {
             </PopoverClose>
           </PopoverContent>
         </Popover>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           <ViewMenu
             showOwner={showOwner}
             onShowOwnerChange={setShowOwner}
@@ -331,7 +331,7 @@ export function ListPage() {
                 {service.region}
               </span>
             </ListItemBody>
-            <ListItemTrailing>
+            <ListItemTrailing className="max-sm:flex-col max-sm:items-end">
               <Badge variant={serviceTone[service.status]}>
                 {service.status}
               </Badge>

@@ -39,7 +39,7 @@ export function DemoSite() {
             <Avatar name="Ada Lovelace" size="sm" />
           </SidebarFooter>
         </Sidebar>
-        <main className="grid min-w-0 flex-1 content-start gap-6 p-4 sm:p-8">
+        <main className="grid min-w-0 flex-1 grid-cols-1 content-start gap-6 p-4 sm:p-8">
           <div className="flex justify-end">
             <ThemeControls />
           </div>
