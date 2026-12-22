@@ -75,7 +75,7 @@ export type ChipGroupProps = ChipGroupBase &
   );
 
 export function ChipGroup(props: ChipGroupProps) {
-  const { type, value, defaultValue, disabled = false, className, onKeyDown, ...rest } = props;
+  const { type, value, defaultValue, onValueChange, disabled = false, className, onKeyDown, ...rest } = props;
   const [uncontrolled, setUncontrolled] = useState<readonly string[]>(toList(defaultValue));
   const isControlled = "value" in props;
   const selected = isControlled ? toList(value) : uncontrolled;
@@ -87,12 +87,12 @@ export function ChipGroup(props: ChipGroupProps) {
 
   function toggleSingle(chip: string) {
     const next = commit(selected.includes(chip) ? [] : [chip]);
-    if (props.type === "single") props.onValueChange?.(next[0]);
+    if (type === "single") onValueChange?.(next[0]);
   }
 
   function toggleMultiple(chip: string) {
     const next = commit(selected.includes(chip) ? selected.filter((v) => v !== chip) : [...selected, chip]);
-    if (props.type === "multiple") props.onValueChange?.(next);
+    if (type === "multiple") onValueChange?.(next);
   }
 
   const toggle = type === "single" ? toggleSingle : toggleMultiple;
