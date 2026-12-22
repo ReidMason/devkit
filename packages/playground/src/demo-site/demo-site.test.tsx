@@ -263,44 +263,40 @@ describe("DemoSite theme controls", () => {
     expect(root).not.toHaveClass("dark");
   });
 
-  it("tweaks accent and radius as CSS variables and resets them", async () => {
+  it("changes the theme hue and radius as CSS variables and resets them", async () => {
     render(<DemoSite />);
     await userEvent.click(screen.getByRole("button", { name: "Tweak theme" }));
 
-    await userEvent.click(
-      await screen.findByRole("button", { name: "Accent Orange" }),
-    );
-    expect(root.style.getPropertyValue("--primary")).not.toBe("");
-    expect(root.style.getPropertyValue("--ring")).toBe(
-      root.style.getPropertyValue("--primary"),
-    );
+    const plum = await screen.findByRole("button", { name: "Hue Plum" });
+    const orange = screen.getByRole("button", { name: "Hue Orange" });
+    expect(plum).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(orange);
+    expect(orange).toHaveAttribute("aria-pressed", "true");
+    expect(root.style.getPropertyValue("--theme-hue")).toBe("40");
+    expect(root.style.getPropertyValue("--primary")).toBe("");
 
-    expect(root.style.getPropertyValue("--primary-foreground")).toBe(
-      "oklch(0.985 0 0)",
-    );
-
-    fireEvent.keyDown(screen.getByRole("slider", { name: "Radius" }), {
-      key: "End",
-    });
-    expect(root.style.getPropertyValue("--radius")).toBe("1rem");
+    const radius = screen.getByRole("slider", { name: "Radius" });
+    fireEvent.keyDown(radius, { key: "End" });
+    expect(root.style.getPropertyValue("--radius")).toBe("1.5rem");
 
     await userEvent.click(screen.getByRole("button", { name: "Reset tweaks" }));
-    expect(root.style.getPropertyValue("--primary")).toBe("");
-    expect(root.style.getPropertyValue("--ring")).toBe("");
-    expect(root.style.getPropertyValue("--primary-foreground")).toBe("");
+    expect(plum).toHaveAttribute("aria-pressed", "true");
+    expect(root.style.getPropertyValue("--theme-hue")).toBe("");
     expect(root.style.getPropertyValue("--radius")).toBe("");
+    expect(radius).toHaveAttribute("aria-valuenow", "1");
   });
 
-  it("pairs the dark accent with a dark foreground", async () => {
-    render(<DemoSite />);
-    await userEvent.click(screen.getByRole("switch", { name: "Dark mode" }));
-    await userEvent.click(screen.getByRole("button", { name: "Tweak theme" }));
-    await userEvent.click(
-      await screen.findByRole("button", { name: "Accent Teal" }),
-    );
-    expect(root.style.getPropertyValue("--primary-foreground")).toBe(
-      "oklch(0 0 0)",
-    );
+  it("starts the radius control at the theme's value", async () => {
+    const theme = document.createElement("style");
+    theme.textContent = ":root { --radius: 0.75rem; }";
+    document.head.append(theme);
+    try {
+      render(<DemoSite />);
+      await userEvent.click(screen.getByRole("button", { name: "Tweak theme" }));
+      expect(await screen.findByRole("slider", { name: "Radius" })).toHaveAttribute("aria-valuenow", "0.75");
+    } finally {
+      theme.remove();
+    }
   });
 });
 

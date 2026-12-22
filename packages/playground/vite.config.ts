@@ -11,6 +11,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     globals: true,
+    css: { include: [/theme\.css/] },
     setupFiles: ["./src/test-setup.ts"],
   },
 });

@@ -48,9 +48,9 @@ export function Toggle({
     >
       <Switch.Thumb
         className={cn(
-          "pointer-events-none absolute inset-y-(--toggle-inset) rounded-full bg-thumb shadow-[0_1px_3px_color-mix(in_oklab,var(--foreground)_40%,transparent)]",
+          "pointer-events-none absolute inset-y-(--toggle-inset) rounded-full bg-thumb dark:data-[state=checked]:bg-background shadow-[0_1px_3px_color-mix(in_oklab,var(--foreground)_40%,transparent)]",
           // the leading edge moves faster than the trailing one, which stretches the thumb mid-flip without leaving the track
-          "motion-safe:[transition-property:left,right] motion-safe:ease-[cubic-bezier(0.25,1,0.5,1)]",
+          "motion-safe:[transition-property:left,right,background-color] motion-safe:ease-[cubic-bezier(0.25,1,0.5,1)]",
           "data-[state=checked]:left-[calc(var(--toggle-inset)+var(--toggle-travel))] data-[state=checked]:right-(--toggle-inset) motion-safe:data-[state=checked]:[transition-duration:350ms,200ms] motion-safe:group-active:not-group-disabled:data-[state=checked]:left-[calc(var(--toggle-inset)+var(--toggle-travel)-var(--toggle-squeeze))]",
           "data-[state=unchecked]:left-(--toggle-inset) data-[state=unchecked]:right-[calc(var(--toggle-inset)+var(--toggle-travel))] motion-safe:data-[state=unchecked]:[transition-duration:200ms,350ms] motion-safe:group-active:not-group-disabled:data-[state=unchecked]:right-[calc(var(--toggle-inset)+var(--toggle-travel)-var(--toggle-squeeze))]",
         )}

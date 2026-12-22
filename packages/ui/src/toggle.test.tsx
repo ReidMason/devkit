@@ -88,11 +88,11 @@ describe("Toggle", () => {
     expect(toggle.className).toContain("data-[state=checked]:bg-muted-foreground");
   });
 
-  it("draws the thumb with the thumb token so it stays light in dark mode", () => {
+  it("draws the resting thumb with the thumb token so it stays light in dark mode", () => {
     const { toggle } = setup();
     const thumb = toggle.querySelector("span")!;
     expect(thumb.className).toContain("bg-thumb");
-    expect(thumb.className).not.toContain("bg-background");
+    expect(thumb.className).not.toMatch(/(?:^|\s)bg-background/);
   });
 
   it("submits its name and value in a native form only when on", async () => {

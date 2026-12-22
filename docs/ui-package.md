@@ -82,7 +82,18 @@ Import only from `@reidmason/ui`. Do not add a local copy of a component the pac
 
 From least to most invasive:
 
-1. Override **Theme tokens** in the app's CSS, after the theme import:
+1. Set the theme hue on the document root, after the theme import. Primary and every neutral follow it in light and dark; status colours stay fixed. The default is plum (`325`).
+
+   ```css
+   :root {
+     --theme-hue: 150;
+     --theme-chroma: 0.08;
+   }
+   ```
+
+   `--theme-chroma` (default `0.125`) is optional and softens harsh hues such as green. Both only work on the root, because the light theme is resolved there. A `.dark` section inside a light page picks up the hue.
+
+2. Override individual **Theme tokens** the same way:
 
    ```css
    :root {
@@ -91,10 +102,14 @@ From least to most invasive:
    }
    ```
 
-2. Pass `className`. It is merged last and wins over built-in classes.
-3. Use `asChild` to change the rendered element.
+3. Pass `className`. It is merged last and wins over built-in classes.
+4. Use `asChild` to change the rendered element.
 
-Tokens: `background`, `foreground`, `primary`, `secondary`, `tertiary`, `destructive`, `success`, `warning`, `muted`, `accent` (each colour with a `-foreground` partner except `background`/`foreground`), plus `card` and `popover` (each with a `-foreground` partner), `field` (the fill for form controls, so they sit cleanly inside cards), `border`, `input`, `ring` and `radius`. There are no `sidebar` tokens; apps that need them define their own. Token names are public API; values are not. Components use tokens only, so do not hardcode colours in their place.
+Tokens: `background`, `foreground`, `primary`, `secondary`, `tertiary`, `destructive`, `success`, `warning`, `muted`, `accent` (each colour with a `-foreground` partner except `background`/`foreground`), plus `card` and `popover` (each with a `-foreground` partner), `field` (the fill for form controls, so they sit cleanly inside cards), `well` (an area set into a surface), `tint` (droplet artwork), `border`, `input`, `ring`, `lift` (the `shadow-lift` utility) and `radius` (default `1rem`, drives `rounded-sm` to `rounded-4xl`). There are no `sidebar` tokens; apps that need them define their own. Token names are public API; values are not. Components use tokens only, so do not hardcode colours in their place.
+
+## Motion
+
+`theme.css` ships the curve and durations the components share, as CSS variables and Tailwind utilities: `ease-flow` (`--ease-flow`), `delay-toast-content` (`--transition-delay-toast-content`) and `duration-<name>` (`--transition-duration-<name>`), where `<name>` is `stretch-lead`, `stretch-trail`, `toggle-lead`, `toggle-trail`, `toggle-fill`, `toast-in`, `toast-out`, `overlay-in`, `overlay-out`, `reveal`, `reveal-fade`, `droplet-turn`, `droplet-pass`, `theme-change` or `hue-change`. Use them behind `motion-safe:`.
 
 ## Dark mode
 
