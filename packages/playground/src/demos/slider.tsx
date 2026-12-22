@@ -23,7 +23,6 @@ function ColorsDemo() {
     <div className="flex w-full max-w-sm flex-col gap-2">
       <Slider aria-label="Primary" defaultValue={[60]} />
       <Slider aria-label="Secondary" color="secondary" defaultValue={[45]} />
-      <Slider aria-label="Tertiary" color="tertiary" defaultValue={[30]} />
       <Slider aria-label="Destructive" color="destructive" defaultValue={[80]} />
     </div>
   );

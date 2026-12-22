@@ -3,7 +3,7 @@ import { block, declarations, resolveTheme } from "./test-theme";
 
 const css = readFileSync("src/theme.css", "utf8");
 
-const pairNames = ["primary", "secondary", "tertiary", "destructive", "success", "warning", "info", "card", "popover", "muted", "accent"];
+const pairNames = ["primary", "secondary", "destructive", "success", "warning", "info", "card", "popover", "muted", "accent"];
 const colorTokens = [
   "background",
   "foreground",

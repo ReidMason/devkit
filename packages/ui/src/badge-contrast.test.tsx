@@ -20,7 +20,7 @@ function paint(theme: Theme, className: string, prefix: string, under: Rgb): Rgb
   return m ? resolve(theme, m[1], under) : undefined;
 }
 
-const variants = ["neutral", "primary", "tertiary", "success", "warning", "info", "destructive"] as const;
+const variants = ["neutral", "primary", "success", "warning", "info", "destructive"] as const;
 
 describe.each(themes)("badge contrast in %s mode at hue %s", (_mode, _hue, theme) => {
   const page = parse(theme.background).lab;

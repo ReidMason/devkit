@@ -6,7 +6,6 @@ import { focusRing } from "./focus-ring";
 const trackColor = {
   primary: "data-[state=checked]:bg-primary",
   secondary: "data-[state=checked]:bg-muted-foreground",
-  tertiary: "data-[state=checked]:bg-tertiary",
   destructive: "data-[state=checked]:bg-destructive",
 } as const;
 

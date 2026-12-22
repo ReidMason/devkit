@@ -7,7 +7,6 @@ export const statusDotVariants = cva("relative inline-flex shrink-0 rounded-full
     variant: {
       neutral: "bg-muted-foreground",
       primary: "bg-primary",
-      tertiary: "bg-tertiary",
       success: "bg-success",
       warning: "bg-warning",
       info: "bg-info",

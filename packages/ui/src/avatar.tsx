@@ -4,7 +4,6 @@ import { cn } from "./cn";
 
 const tones = [
   "bg-primary/15 text-[color-mix(in_oklab,var(--primary)_55%,var(--foreground))]",
-  "bg-tertiary/15 text-[color-mix(in_oklab,var(--tertiary)_55%,var(--foreground))]",
   "bg-success/18 text-[color-mix(in_oklab,var(--success)_45%,var(--foreground))]",
   "bg-info/15 text-[color-mix(in_oklab,var(--info)_55%,var(--foreground))]",
   "bg-warning/22 text-[color-mix(in_oklab,var(--warning)_35%,var(--foreground))]",
