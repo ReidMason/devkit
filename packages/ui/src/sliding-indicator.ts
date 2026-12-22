@@ -21,12 +21,18 @@ export function useSlidingIndicator<T extends HTMLElement>(activeSelector: strin
       root.style.setProperty("--indicator-h", `${active.offsetHeight}px`);
     };
     update();
+    let second = 0;
+    const first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(() => root.setAttribute("data-ready", ""));
+    });
     const mutations = new MutationObserver(update);
     mutations.observe(root, { attributes: true, subtree: true, childList: true, attributeFilter: ["data-state", "aria-checked", "aria-current"] });
     const sizes = new ResizeObserver(update);
     sizes.observe(root);
     for (const child of root.children) sizes.observe(child);
     return () => {
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
       mutations.disconnect();
       sizes.disconnect();
     };
