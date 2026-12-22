@@ -83,7 +83,7 @@ export function TableRow({ selected = false, className, ...props }: TableRowProp
       className={cn(
         "group/row motion-safe:transition-colors motion-safe:duration-reveal-fade motion-safe:ease-flow",
         "hover:bg-accent/50 data-[state=selected]:bg-primary/10 data-[state=selected]:hover:bg-primary/15",
-        "[&>:first-child]:data-[state=selected]:shadow-[inset_2px_0_0_var(--primary)]",
+        "data-[state=selected]:[&>:first-child]:shadow-[inset_2px_0_0_var(--primary)]",
         className,
       )}
       {...props}

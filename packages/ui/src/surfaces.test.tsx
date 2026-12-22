@@ -135,3 +135,19 @@ describe("row hairlines", () => {
     expect(outline(last)).toEqual([]);
   });
 });
+
+describe("selected table row", () => {
+  it("carries a bar at its leading edge as well as a tint", async () => {
+    await renderIn(
+      "light",
+      <Table>
+        <TableBody>
+          <TableRow selected><TableCell>Picked</TableCell><TableCell>1</TableCell></TableRow>
+          <TableRow><TableCell>Other</TableCell><TableCell>2</TableCell></TableRow>
+        </TableBody>
+      </Table>,
+    );
+    const bars = screen.getAllByRole("cell").map((cell) => shadows(cell).length);
+    expect(bars).toEqual([1, 0, 0, 0]);
+  });
+});
