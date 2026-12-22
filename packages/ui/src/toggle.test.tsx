@@ -134,4 +134,20 @@ describe("Toggle", () => {
     expect(toggle.className).toContain("[--toggle-inset:");
     expect(toggle.querySelector("span")!.className).not.toMatch(/left-\[1\.375rem\]|right-\[1\.375rem\]/);
   });
+
+  it("flips via its label and links the description", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<Toggle label="Enable sync" description="Runs nightly" />);
+    const toggle = screen.getByRole("switch", { name: "Enable sync" });
+    expect(toggle).toHaveAccessibleDescription("Runs nightly");
+    await user.click(screen.getByText("Enable sync"));
+    expect(toggle).toBeChecked();
+  });
+
+  it("keeps a disabled labelled toggle inert", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<Toggle label="Enable sync" disabled />);
+    await user.click(screen.getByText("Enable sync"));
+    expect(screen.getByRole("switch", { name: "Enable sync" })).not.toBeChecked();
+  });
 });

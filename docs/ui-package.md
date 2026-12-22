@@ -60,7 +60,7 @@ import { Button } from "@reidmason/ui";
 - `defaultChecked`: initial state when uncontrolled (default `false`).
 - `color`: Theme token for the on track: `primary` (default), `secondary`, `tertiary` or `destructive`. `secondary` paints the track with `muted-foreground` so it stays visible on the page. Disabled toggles drop to 60% opacity, like `Button`.
 - `name` / `value`: submit with a native form (a hidden input is rendered inside a `<form>`; sent only when on, `value` defaults to `"on"`). Also `required` and `form`.
-- It has no label; wrap it in a `<label>` or pass `aria-label`. Other native `<button>` props are accepted.
+- `label` / `description`: Optional visible text beside the switch, laid out and linked like `Checkbox` (the label toggles it, `description` feeds `aria-describedby`, `id` is generated unless given). With a `label`, `className` styles the wrapper. Without one, pass `aria-label`. Other native `<button>` props are accepted.
 
 ```tsx
 <Toggle aria-label="Notifications" checked={on} onCheckedChange={setOn} />
