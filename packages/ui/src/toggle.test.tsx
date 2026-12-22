@@ -150,4 +150,25 @@ describe("Toggle", () => {
     await user.click(screen.getByText("Enable sync"));
     expect(screen.getByRole("switch", { name: "Enable sync" })).not.toBeChecked();
   });
+
+  it("merges a consumer aria-describedby with the description id", () => {
+    render(<><Toggle label="Enable sync" description="Runs nightly" aria-describedby="extra" /><p id="extra">Extra help</p></>);
+    const toggle = screen.getByRole("switch", { name: "Enable sync" });
+    expect(toggle).toHaveAccessibleDescription("Extra help Runs nightly");
+  });
+
+  it("keeps a consumer aria-describedby when there is no description", () => {
+    render(
+      <>
+        <Toggle label="Enable sync" aria-describedby="extra" />
+        <p id="extra">Extra help</p>
+      </>,
+    );
+    expect(screen.getByRole("switch", { name: "Enable sync" })).toHaveAttribute("aria-describedby", "extra");
+  });
+
+  it("does not leave a dangling aria-describedby when a description has no label", () => {
+    render(<Toggle aria-label="Notifications" description="Hidden" />);
+    expect(screen.getByRole("switch", { name: "Notifications" })).not.toHaveAttribute("aria-describedby");
+  });
 });

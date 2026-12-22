@@ -93,7 +93,7 @@ function ServiceSheet({
               </p>
               <DescriptionList>
                 <DescriptionTerm>Region</DescriptionTerm>
-                <DescriptionDetail>{service.region}</DescriptionDetail>
+                <DescriptionDetail className="text-muted-foreground">{service.region}</DescriptionDetail>
               </DescriptionList>
             </SheetBody>
             <SheetFooter>
