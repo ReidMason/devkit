@@ -1,8 +1,9 @@
 import { Button } from "@reidmason/ui";
 import type { ComponentType } from "react";
-import { DemoSite } from "./demo-site/demo-site";
 import { defaultRoute, routeHash } from "./demo-site/routes";
 import { useHashView } from "./demo-site/use-hash-view";
+import { PrototypeSite } from "./prototype/prototype";
+import { PrototypeSwitcher } from "./prototype/switcher";
 
 type DemoModule = { default: ComponentType; title: string };
 
@@ -27,7 +28,7 @@ export function App() {
   const view = useHashView();
   return (
     <div className="min-h-screen">
-      <nav aria-label="View" className="flex gap-2 border-b border-border p-2">
+      <nav aria-label="View" className="playground-nav flex gap-2 border-b border-border p-2">
         <Button
           size="sm"
           variant={view === "components" ? "secondary" : "ghost"}
@@ -45,7 +46,8 @@ export function App() {
           Demo site
         </Button>
       </nav>
-      {view === "demo" ? <DemoSite /> : <Components />}
+      {view === "demo" ? <PrototypeSite /> : <Components />}
+      {import.meta.env.DEV && <PrototypeSwitcher />}
     </div>
   );
 }

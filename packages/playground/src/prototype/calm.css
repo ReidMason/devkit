@@ -1,0 +1,51 @@
+/* ROUND 3: layered over fluid.css. Same tokens; shapes stretch, nothing blobs. */
+:root[data-level=calm] {
+  [role=checkbox] { border-radius: 0.375rem; }
+
+  /* Two copies with opposite edge timing: together they stretch toward the target in either direction. */
+  [data-slot=sidebar-nav] > [data-slot=sidebar-indicator],
+  [role=tablist] > span[aria-hidden],
+  [role=radiogroup].group\/slider > span[aria-hidden] {
+    filter: none;
+    &::before, &::after {
+      translate: none; width: auto; height: var(--edge-height, auto); border-radius: var(--shape, 99px);
+      left: var(--indicator-x); right: calc(100% - var(--indicator-x) - var(--indicator-w));
+      top: var(--edge-top, 4px); bottom: var(--edge-bottom, 4px); background: var(--fill, var(--tint));
+    }
+  }
+  [data-slot=sidebar-nav] > [data-slot=sidebar-indicator] {
+    --edge-top: var(--indicator-y); --edge-bottom: calc(100% - var(--indicator-y) - var(--indicator-h));
+  }
+  [data-slot=sidebar-nav] [data-slot=nav-item] { &[aria-current=page] { color: var(--foreground); } }
+  div:has(> [role=tablist]) { border-bottom: 1px solid var(--border); }
+  [role=tab][data-state=active] { color: var(--primary); }
+  [role=tablist] > span[aria-hidden] { --fill: var(--primary); --shape: 99px; --edge-top: auto; --edge-bottom: 0; --edge-height: 3px; }
+  [role=radiogroup].group\/slider [role=radio][aria-checked=true] { color: var(--foreground); }
+
+  [data-slot=toast] {
+    > [data-slot=liquid] > [data-drop] { display: none; }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-level=calm] {
+    [data-ready] > span[aria-hidden] {
+      &::before { transition: left 200ms var(--flow), right 380ms var(--flow), top 200ms var(--flow), bottom 380ms var(--flow); }
+      &::after { transition: left 380ms var(--flow), right 200ms var(--flow), top 380ms var(--flow), bottom 200ms var(--flow); }
+    }
+    [role=switch] {
+      &::before { transition-duration: 300ms; }
+      &[data-state=checked] > span { transition-duration: 320ms, 220ms; }
+      &[data-state=unchecked] > span { transition-duration: 220ms, 320ms; }
+    }
+    :is([role=checkbox], button[aria-pressed]):active { scale: 0.94; }
+    [data-slot=toast] {
+      &[data-state=open] {
+        > :not([data-slot=liquid], [data-testid=toast-countdown]) { animation: fluid-content 220ms ease-out 170ms both; }
+        > [data-slot=liquid] { animation: none; > [data-body] { animation: calm-toast 400ms var(--flow) both; } }
+      }
+      &[data-state=closed] { animation-duration: 200ms; > [data-slot=liquid] { animation: none; > [data-body] { animation: calm-toast-out 200ms ease-in forwards; } } }
+    }
+  }
+}
+@keyframes calm-toast { from { inset: 14px 34%; translate: 0 52px; border-radius: 40px; opacity: 0; } 40% { opacity: 1; } }
+@keyframes calm-toast-out { to { inset: 10px 14%; translate: 0 24px; border-radius: 40px; opacity: 0; } }

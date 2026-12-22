@@ -72,6 +72,7 @@ function ToastItem({ record, defaultDuration }: { record: ToastRecord; defaultDu
       onOpenChange={(next) => !next && toastStore.dismiss(id)}
       onPause={() => setPaused(true)}
       onResume={() => setPaused(false)}
+      data-slot="toast"
       data-variant={variant}
       aria-busy={variant === "loading" || undefined}
       className={cn(
@@ -81,6 +82,7 @@ function ToastItem({ record, defaultDuration }: { record: ToastRecord; defaultDu
         itemMotion,
       )}
     >
+      <span aria-hidden data-slot="liquid" className="hidden"><i data-drop /><i data-body /></span>
       {Icon && (
         <Icon className="mt-px size-5 shrink-0 text-[color-mix(in_oklab,var(--tone)_55%,var(--foreground))]" />
       )}

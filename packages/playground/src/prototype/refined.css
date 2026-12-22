@@ -1,0 +1,123 @@
+/* ROUND 5: layered over fluid.css + calm.css. Flat ink, planes instead of outlines. data-joined adds the meniscus. */
+@property --fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+:root[data-refined] {
+  --primary: oklch(0.36 0.125 var(--theme-hue)); --ring: var(--primary);
+  --background: oklch(0.955 0.009 var(--theme-hue)); --foreground: oklch(0.2 0.025 var(--theme-hue)); --card: oklch(1 0 0); --popover: oklch(1 0 0);
+  --well: oklch(0.962 0.009 var(--theme-hue)); --panel: var(--card); --tint: oklch(0.89 0.045 var(--theme-hue));
+  --muted: oklch(0.94 0.01 var(--theme-hue)); --secondary: oklch(0.94 0.012 var(--theme-hue)); --accent: oklch(0.925 0.02 var(--theme-hue));
+  --muted-foreground: oklch(0.47 0.022 var(--theme-hue)); --border: oklch(0.9 0.01 var(--theme-hue));
+  --lift: 0 1px 1px oklch(0.2 0.03 var(--theme-hue) / 5%), 0 10px 24px -18px oklch(0.2 0.03 var(--theme-hue) / 22%);
+}
+:root[data-refined].dark, :root[data-refined] .dark {
+  --primary: oklch(0.82 0.105 var(--theme-hue)); --ring: var(--primary);
+  --background: oklch(0.15 0.01 var(--theme-hue)); --foreground: oklch(0.95 0.008 var(--theme-hue)); --card: oklch(0.2 0.013 var(--theme-hue)); --popover: oklch(0.25 0.018 var(--theme-hue));
+  --well: oklch(0.25 0.017 var(--theme-hue)); --panel: var(--card); --tint: oklch(0.35 0.055 var(--theme-hue));
+  --muted: oklch(0.245 0.014 var(--theme-hue)); --secondary: oklch(0.27 0.016 var(--theme-hue)); --accent: oklch(0.3 0.025 var(--theme-hue));
+  --muted-foreground: oklch(0.71 0.02 var(--theme-hue)); --border: oklch(1 0 0 / 9%); --lift: none;
+}
+:root[data-refined] {
+  h1:not([data-slot] *) { font-size: 1.75rem; line-height: 2.25rem; font-weight: 600; letter-spacing: -0.035em; }
+  .text-3xl { font-weight: 600; letter-spacing: -0.045em; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; }
+  :is([data-slot=card-title], [data-slot=dialog-title], [data-slot=sheet-title]) { font-weight: 600; letter-spacing: -0.015em; }
+  [data-slot=sidebar-brand] { font-weight: 600; letter-spacing: -0.03em; font-size: 1.125rem; }
+
+  /* planes, not outlines */
+  [data-slot=card] { border-color: transparent; box-shadow: var(--lift); --card-pad: 1.5rem; }
+  .fluid-panel { box-shadow: var(--lift); }
+  .inline-flex:is(button, a).rounded-md.font-medium:not([role=combobox]) { border-radius: 99px; }
+
+  /* one rule: solid ink is the current choice */
+  [data-slot=sidebar-nav] > [data-slot=sidebar-indicator], [role=radiogroup].group\/slider > span[aria-hidden] { --fill: var(--primary); }
+  [data-slot=sidebar-nav] [data-slot=nav-item][aria-current=page], [role=radiogroup].group\/slider [role=radio][aria-checked=true] { color: var(--primary-foreground); }
+  [role=radiogroup].group\/slider { border-color: transparent; background: var(--muted); }
+  span:has(> span > [role=slider]) > span:first-child { box-shadow: inset 0 0 0 1px var(--input); background: var(--muted); }
+
+  /* a whole drop is healthy, a budding one is under strain, a split one has failed */
+  span.inline-flex.rounded-full:is(.size-2, .size-2\.5):is(.bg-warning, .bg-destructive) {
+    margin-inline-end: 0.3em;
+    &::after { content: ""; position: absolute; width: 62%; height: 62%; border-radius: 50%; background: inherit; right: -36%; top: -22%; }
+  }
+  span.inline-flex.rounded-full:is(.size-2, .size-2\.5).bg-destructive::after { right: -78%; top: -34%; width: 55%; height: 55%; }
+
+  [data-slot=empty-state] { border: 0; border-radius: 1.25rem; background: var(--well); }
+  [data-slot=empty-state][data-size=full] [data-slot=empty-state-icon] { width: 7.5rem; height: 5.5rem; }
+  [data-slot=empty-state][data-size=compact] [data-slot=empty-state-icon] { width: 3.25rem; > svg { width: 1rem; height: 1rem; } }
+  [data-slot=empty-state] [data-slot=empty-state-icon] {
+    position: relative; isolation: isolate; border: 0; background: none; box-shadow: none; color: var(--primary);
+    > svg { width: 1.75rem; height: 1.75rem; }
+    &::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tint);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 88'%3E%3Cfilter id='g' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9'/%3E%3C/filter%3E%3Cg filter='url(%23g)'%3E%3Ccircle cx='60' cy='46' r='31'/%3E%3Ccircle cx='92' cy='24' r='13'/%3E%3Ccircle cx='25' cy='66' r='9'/%3E%3C/g%3E%3Ccircle cx='110' cy='9' r='4'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+  }
+
+  :is([data-slot=sidebar-nav], div:has(> [role=tablist])) { scrollbar-width: none; }
+  div:has(> [role=tablist]) { mask: linear-gradient(90deg, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent); animation: refined-edges linear both; animation-timeline: scroll(self inline); }
+  @media (max-width: 767px) {
+    [data-slot=sidebar-nav] { mask: linear-gradient(90deg, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent); animation: refined-edges linear both; animation-timeline: scroll(self inline); }
+  }
+}
+
+/* JOINED: a selection is one surface with the thing it selects, with liquid (concave) corners where they meet */
+:root[data-refined][data-joined] {
+  --panel: oklch(0.33 0.115 var(--theme-hue)); --m: 14px; --r: 18px;
+  &.dark, .dark { --panel: oklch(0.32 0.075 var(--theme-hue)); --join: var(--card); }
+  [data-slot=sidebar] {
+    background: var(--panel); border-color: transparent; overflow: hidden;
+    --on: oklch(0.97 0.015 var(--theme-hue)); color: var(--on); box-shadow: none;
+    :is([data-slot=sidebar-footer], [data-slot=sidebar-footer] *):not([role=switch], [role=switch] *) { color: var(--on); }
+    [data-slot=sidebar-footer] button:hover { background: oklch(1 0 0 / 9%); }
+    [data-slot=nav-item]:not([aria-current=page]) { color: oklch(0.86 0.035 var(--theme-hue)); &:hover { color: var(--on); background: oklch(1 0 0 / 9%); } &:focus-visible { box-shadow: inset 0 0 0 2px var(--on); } }
+    [data-slot=nav-item][aria-current=page] { color: var(--foreground); }
+    [role=switch] { &:focus-visible { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--on); } }
+  }
+  &:not(.dark) [data-slot=sidebar] [role=switch] { --off: oklch(0.62 0.07 var(--theme-hue)); }
+  [data-slot=sidebar-nav] > [data-slot=sidebar-indicator] { --fill: var(--background); }
+  @media (min-width: 768px) {
+    [data-slot=sidebar-nav] > [data-slot=sidebar-indicator] {
+      --shape: 0; --edge-top: calc(var(--indicator-y) - var(--m)); --edge-bottom: calc(100% - var(--indicator-y) - var(--indicator-h) - var(--m));
+      &::before, &::after {
+        right: -1rem !important;
+        mask:
+          linear-gradient(#000 0 0) 100% 50% / calc(100% - var(--r) + 0.5px) calc(100% - 2 * var(--m)),
+          linear-gradient(#000 0 0) 0 50% / calc(var(--r) + 0.5px) calc(100% - 2 * var(--m) - 2 * var(--r) + 1px),
+          radial-gradient(circle at 100% 100%, #000 calc(var(--r) - 0.5px), transparent var(--r)) 0 var(--m) / var(--r) var(--r),
+          radial-gradient(circle at 100% 0, #000 calc(var(--r) - 0.5px), transparent var(--r)) 0 calc(100% - var(--m)) / var(--r) var(--r),
+          radial-gradient(circle at 0 0, transparent calc(var(--m) - 0.5px), #000 var(--m)) 100% 0 / var(--m) calc(var(--m) + 0.5px),
+          radial-gradient(circle at 0 100%, transparent calc(var(--m) - 0.5px), #000 var(--m)) 100% 100% / var(--m) calc(var(--m) + 0.5px);
+        mask-repeat: no-repeat;
+      }
+    }
+  }
+
+  --join: var(--card);
+  [data-slot=card] { --join: var(--well); }
+  :has(> div > [role=tablist]) { gap: 0; }
+  div:has(> [role=tablist]) { border: 0; padding-inline: 2.125rem; }
+  [role=tabpanel] { background: var(--join); border-radius: 1.25rem; padding: 1.25rem 1.5rem; }
+  [role=tab][data-state=active] { color: var(--foreground); }
+  [role=tablist] > span[aria-hidden] {
+    --edge-top: 0; --edge-bottom: 0; --edge-height: auto; --fill: var(--join); --shape: 0;
+    &::before, &::after {
+      left: calc(var(--indicator-x) - var(--m)); right: calc(100% - var(--indicator-x) - var(--indicator-w) - var(--m));
+      mask:
+        linear-gradient(#000 0 0) 50% 100% / calc(100% - 2 * var(--m)) calc(100% - var(--r) + 0.5px),
+        linear-gradient(#000 0 0) 50% 0 / calc(100% - 2 * var(--m) - 2 * var(--r) + 1px) calc(var(--r) + 0.5px),
+        radial-gradient(circle at 100% 100%, #000 calc(var(--r) - 0.5px), transparent var(--r)) var(--m) 0 / var(--r) var(--r),
+        radial-gradient(circle at 0 100%, #000 calc(var(--r) - 0.5px), transparent var(--r)) calc(100% - var(--m)) 0 / var(--r) var(--r),
+        radial-gradient(circle at 0 0, transparent calc(var(--m) - 0.5px), #000 var(--m)) 0 100% / calc(var(--m) + 0.5px) var(--m),
+        radial-gradient(circle at 100% 0, transparent calc(var(--m) - 0.5px), #000 var(--m)) 100% 100% / calc(var(--m) + 0.5px) var(--m);
+      mask-repeat: no-repeat;
+    }
+  }
+}
+
+.proto-reveal { display: grid; grid-template-rows: 1fr; > div { min-height: 0; overflow: hidden; } &[data-hidden] { grid-template-rows: 0fr; opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: no-preference) {
+  .proto-reveal { transition: grid-template-rows 300ms var(--flow), opacity 220ms ease-out, visibility 300ms; }
+  :root[data-refined] :is(p[id$=-error], [data-slot=list-frame] li, [data-slot=empty-state]) { animation: refined-in 280ms var(--flow); }
+}
+@keyframes refined-in { from { opacity: 0; translate: 0 -5px; } }
+@keyframes refined-edges { from { --fade-start: 0px; --fade-end: 40px; } 12%, 88% { --fade-start: 40px; --fade-end: 40px; } to { --fade-start: 40px; --fade-end: 0px; } }
