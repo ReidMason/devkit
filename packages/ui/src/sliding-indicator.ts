@@ -27,14 +27,14 @@ export function useSlidingIndicator<T extends HTMLElement>(activeSelector: strin
     });
     const mutations = new MutationObserver(update);
     mutations.observe(root, { attributes: true, subtree: true, childList: true, attributeFilter: ["data-state", "aria-checked", "aria-current"] });
-    const sizes = new ResizeObserver(update);
-    sizes.observe(root);
-    for (const child of root.children) sizes.observe(child);
+    const sizes = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(update);
+    sizes?.observe(root);
+    if (sizes) for (const child of root.children) sizes.observe(child);
     return () => {
       cancelAnimationFrame(first);
       cancelAnimationFrame(second);
       mutations.disconnect();
-      sizes.disconnect();
+      sizes?.disconnect();
     };
   }, [activeSelector]);
 

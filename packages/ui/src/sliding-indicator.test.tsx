@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
-import { NavItem, SidebarNav } from "./sidebar";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { NavItem, Sidebar, SidebarNav } from "./sidebar";
 import { SegmentedControl } from "./segmented-control";
 import { Tabs, TabsList, TabsTrigger } from "./tabs";
 
@@ -51,5 +51,35 @@ describe.each(consumers)("$name sliding indicator", ({ ui, root, indicator }) =>
     await vi.waitFor(() => expect(list).toHaveAttribute("data-ready"));
     expect(indicator(list).className).toMatch(/in-data-\[ready\]:motion-safe:transition-\[/);
     expect(indicator(list).className).not.toMatch(/(^|\s)motion-safe:transition-\[/);
+  });
+});
+
+describe("sliding indicator without ResizeObserver", () => {
+  beforeEach(() => vi.stubGlobal("ResizeObserver", undefined));
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("renders Sidebar, Tabs and SegmentedControl and positions the indicator", () => {
+    render(
+      <>
+        <Sidebar>
+          <SidebarNav>
+            <NavItem href="/a" active>
+              A
+            </NavItem>
+          </SidebarNav>
+        </Sidebar>
+        <Tabs defaultValue="one">
+          <TabsList>
+            <TabsTrigger value="one">One</TabsTrigger>
+          </TabsList>
+        </Tabs>
+        <SegmentedControl aria-label="mode" value="x" options={[
+            { value: "x", label: "X" },
+            { value: "y", label: "Y" },
+          ]} />
+      </>,
+    );
+    expect(screen.getByRole("radio", { name: "X" })).toBeChecked();
+    expect(screen.getByRole("radiogroup")).toHaveStyle({ "--indicator-w": "0px" });
   });
 });
