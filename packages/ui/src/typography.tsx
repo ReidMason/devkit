@@ -49,8 +49,12 @@ const textVariants = cva("", {
       none: "",
       prose: "max-w-prose text-pretty",
     },
+    weight: {
+      normal: "font-normal",
+      medium: "font-medium",
+    },
   },
-  defaultVariants: { size: "sm", tone: "default", measure: "none" },
+  defaultVariants: { size: "sm", tone: "default", measure: "none", weight: "normal" },
 });
 
 export type TextProps = Omit<ComponentProps<"p">, "color"> &
@@ -58,8 +62,8 @@ export type TextProps = Omit<ComponentProps<"p">, "color"> &
     as?: "p" | "span" | "div";
   };
 
-export function Text({ as: Tag = "p", size, tone, measure, className, ...props }: TextProps) {
-  return <Tag data-slot="text" className={cn(textVariants({ size, tone, measure }), className)} {...props} />;
+export function Text({ as: Tag = "p", size, tone, measure, weight, className, ...props }: TextProps) {
+  return <Tag data-slot="text" className={cn(textVariants({ size, tone, measure, weight }), className)} {...props} />;
 }
 
 export function Eyebrow({ className, ...props }: ComponentProps<"p">) {
