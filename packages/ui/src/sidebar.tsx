@@ -55,13 +55,13 @@ export function SidebarNav({ className, children, ref, ...props }: ComponentProp
         if (typeof ref === "function") ref(node);
         else if (ref) ref.current = node;
       }}
-      className={cn("relative flex min-w-0 flex-1 flex-row items-center gap-1 overflow-x-auto md:flex-col md:items-stretch md:overflow-visible", className)}
+      className={cn("group/slider relative flex min-w-0 flex-1 flex-row items-center gap-1 overflow-x-auto md:flex-col md:items-stretch md:overflow-visible", className)}
       {...props}
     >
       <span
         aria-hidden
         data-slot="sidebar-indicator"
-        className="pointer-events-none absolute top-0 left-0 h-(--indicator-h) w-(--indicator-w) translate-x-(--indicator-x) translate-y-(--indicator-y) rounded-md bg-accent motion-safe:transition-[translate,width,height] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.25,1,0.5,1)]"
+        className="pointer-events-none absolute top-0 left-0 h-(--indicator-h) w-(--indicator-w) translate-x-(--indicator-x) translate-y-(--indicator-y) rounded-md bg-accent group-data-[ready]/slider:motion-safe:transition-[translate,width,height] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.25,1,0.5,1)]"
       />
       {children}
     </nav>
