@@ -5,10 +5,10 @@ Shared CI and publish pipelines live in this repo as reusable workflows: `.githu
 ## Rules
 
 - Consumer repos have thin callers only. Never copy a workflow body from here.
-- Pin `uses:` to the floating major tag (`@v1`). Never `@main`. An exact pin (`@v1.2.3`) opts out of new `check` rules until bumped by hand.
+- Pin `uses:` to the floating major tag (`@v2`). Never `@main`. An exact pin (`@v1.2.3`) opts out of new `check` rules until bumped by hand.
 - The caller owns `on:` triggers and `paths-ignore`.
 - Wire `publish` after `ci` with `needs`. `publish` has no internal CI gate.
-- Grant `contents: read` and `packages: write` on the calling publish job. Reusable workflows can't elevate permissions.
+- Grant `contents: write` and `packages: write` on the calling publish job (`contents: write` lets `publish` create the GitHub release). Reusable workflows can't elevate permissions.
 - Prefer defaults. Add an input only when a consumer genuinely differs.
 - Changes to inputs are additive only, with defaults that preserve current behaviour. Breaking changes need a new major tag.
 
@@ -19,6 +19,8 @@ Shared CI and publish pipelines live in this repo as reusable workflows: `.githu
 `e2e.yml`: `node-version` (`24`), `web-directory` (`web`), `go-version-file` (`go.mod`), `script` (`test:e2e`). Installs Playwright chromium and runs the script. Call it as its own job alongside `ci`.
 
 `publish.yml`: `image` (`ghcr.io/<lowercased repository>`), `context` (`.`), `dockerfile`, `platforms` (`linux/amd64`), `build-args` (appended after `VERSION`).
+
+On a version tag, `publish.yml` also creates a GitHub release with generated notes after the image push: stable tags are Latest, suffixed tags are pre-releases, and an existing release is left alone. See ADR 0004.
 
 `publish.yml` always passes `VERSION` (the git tag, else `edge-<sha7>`). The Dockerfile must declare `ARG VERSION`.
 
@@ -37,7 +39,7 @@ on:
     paths-ignore: ["docs/**", ".scratch/**", ".claude/**", "**.md"]
 jobs:
   ci:
-    uses: ReidMason/devkit/.github/workflows/ci.yml@v1
+    uses: ReidMason/devkit/.github/workflows/ci.yml@v2
 ```
 
 ```yaml
@@ -50,18 +52,18 @@ on:
     paths-ignore: ["docs/**", ".scratch/**", ".claude/**", "**.md"]
 jobs:
   ci:
-    uses: ReidMason/devkit/.github/workflows/ci.yml@v1
+    uses: ReidMason/devkit/.github/workflows/ci.yml@v2
   publish:
     needs: ci
     permissions:
-      contents: read
+      contents: write
       packages: write
-    uses: ReidMason/devkit/.github/workflows/publish.yml@v1
+    uses: ReidMason/devkit/.github/workflows/publish.yml@v2
 ```
 
 ## Releasing
 
-Cut an exact tag (`v1.2.3`) and move the floating major tag (`v1`) to it.
+Cut an exact tag (`v1.2.3`) and move the floating major tag (`v2`) to it.
 
 ## UI package release
 
