@@ -6,6 +6,9 @@ import {
   Chip,
   ChipGroup,
   ConfirmDialog,
+  DescriptionDetail,
+  DescriptionList,
+  DescriptionTerm,
   Dialog,
   DialogBody,
   DialogClose,
@@ -88,7 +91,10 @@ function ServiceSheet({
                 />
                 {service.status}
               </p>
-              <p className="text-muted-foreground">Region {service.region}</p>
+              <DescriptionList>
+                <DescriptionTerm>Region</DescriptionTerm>
+                <DescriptionDetail>{service.region}</DescriptionDetail>
+              </DescriptionList>
             </SheetBody>
             <SheetFooter>
               <SheetClose asChild>
