@@ -7,7 +7,7 @@ import { Spinner } from "./spinner";
 
 export const buttonVariants = cva(
   cn(
-    "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,scale] motion-safe:duration-150 motion-safe:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60",
+    "inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-sm font-medium whitespace-nowrap motion-safe:transition-[color,background-color,border-color,scale] motion-safe:duration-press motion-safe:ease-flow motion-safe:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60",
     focusRing,
   ),
   {

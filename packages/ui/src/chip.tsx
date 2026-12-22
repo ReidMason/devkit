@@ -11,7 +11,7 @@ type GroupContext = {
 const ChipGroupContext = createContext<GroupContext | null>(null);
 
 const chipClass =
-  "inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-input bg-secondary px-3 text-sm font-medium whitespace-nowrap text-secondary-foreground select-none hover:text-foreground disabled:cursor-not-allowed disabled:opacity-60 aria-pressed:border-transparent aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:text-primary-foreground motion-safe:transition-colors motion-safe:duration-200";
+  "inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-input bg-secondary px-3 text-sm font-medium whitespace-nowrap text-secondary-foreground select-none hover:text-foreground disabled:cursor-not-allowed disabled:opacity-60 aria-pressed:border-transparent aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:text-primary-foreground motion-safe:transition-colors motion-safe:duration-press motion-safe:ease-flow";
 
 export type ChipProps = Omit<ComponentProps<"button">, "aria-pressed" | "value" | "type"> & {
   value?: string;
