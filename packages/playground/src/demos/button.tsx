@@ -2,7 +2,7 @@ import { Button, HoldToDelete, Toggle } from "@reidmason/ui";
 import { Themed } from "../themed";
 export const title = "Button";
 
-const variants = ["primary", "secondary", "tertiary", "destructive", "outline", "ghost", "link"] as const;
+const variants = ["primary", "secondary", "destructive", "outline", "ghost", "link"] as const;
 const sizes = ["sm", "md", "lg", "icon"] as const;
 
 function Matrix() {
@@ -32,7 +32,6 @@ const forcedFocus = "ring-2 ring-ring ring-offset-2 ring-offset-background";
 const forcedHover: Record<(typeof variants)[number], string> = {
   primary: "!bg-primary/90",
   secondary: "!bg-secondary/80",
-  tertiary: "!bg-tertiary/90",
   destructive: "!bg-destructive/90",
   outline: "!bg-accent !text-accent-foreground",
   ghost: "!bg-accent !text-accent-foreground",
@@ -42,7 +41,6 @@ const forcedHover: Record<(typeof variants)[number], string> = {
 const forcedPressed: Record<(typeof variants)[number], string> = {
   primary: "!bg-primary/80",
   secondary: "!bg-secondary/70",
-  tertiary: "!bg-tertiary/80",
   destructive: "!bg-destructive/80",
   outline: "!bg-accent-foreground/15",
   ghost: "!bg-accent-foreground/15",

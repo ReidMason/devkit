@@ -8,15 +8,17 @@ import {
 } from "@reidmason/ui";
 import { useEffect, useState } from "react";
 
-const accents = [
+const hues = [
+  { name: "Plum", hue: 325 },
   { name: "Indigo", hue: 265 },
   { name: "Teal", hue: 190 },
   { name: "Orange", hue: 40 },
   { name: "Rose", hue: 5 },
 ];
 
-const defaultRadius = 0.5;
 const documentRoot = () => document.documentElement;
+const themeNumber = (name: string) =>
+  parseFloat(getComputedStyle(documentRoot()).getPropertyValue(name));
 
 function setVars(vars: Record<string, string | null>) {
   for (const [name, value] of Object.entries(vars)) {
@@ -29,34 +31,22 @@ export function ThemeControls() {
   const [dark, setDark] = useState(() =>
     documentRoot().classList.contains("dark"),
   );
-  const [hue, setHue] = useState<number | null>(null);
-  const [radius, setRadius] = useState(defaultRadius);
+  const [hue, setHue] = useState(() => themeNumber("--theme-hue"));
+  const [radius, setRadius] = useState(() => themeNumber("--radius"));
 
   useEffect(() => {
     documentRoot().classList.toggle("dark", dark);
   }, [dark]);
 
-  useEffect(() => {
-    if (hue === null) return;
-    // Deliberate retheming demo exception to Token Only: hard-coded oklch accents.
-    const accent = dark ? `oklch(0.665 0.18 ${hue})` : `oklch(0.46 0.2 ${hue})`;
-    const onAccent = dark ? "oklch(0 0 0)" : "oklch(0.985 0 0)";
-    setVars({
-      "--primary": accent,
-      "--ring": accent,
-      "--primary-foreground": onAccent,
-    });
-  }, [hue, dark]);
+  const chooseHue = (next: number) => {
+    setHue(next);
+    setVars({ "--theme-hue": String(next) });
+  };
 
   const reset = () => {
-    setHue(null);
-    setRadius(defaultRadius);
-    setVars({
-      "--primary": null,
-      "--ring": null,
-      "--primary-foreground": null,
-      "--radius": null,
-    });
+    setVars({ "--theme-hue": null, "--radius": null });
+    setHue(themeNumber("--theme-hue"));
+    setRadius(themeNumber("--radius"));
   };
 
   return (
@@ -77,17 +67,18 @@ export function ThemeControls() {
         </PopoverTrigger>
         <PopoverContent className="grid w-72 gap-4">
           <div className="grid gap-2">
-            <span className="text-sm font-medium">Accent</span>
+            <span className="text-sm font-medium">Hue</span>
             <div className="flex flex-wrap gap-2">
-              {accents.map((accent) => (
+              {hues.map((option) => (
                 <Button
-                  key={accent.name}
+                  key={option.name}
                   size="sm"
-                  variant={hue === accent.hue ? "secondary" : "ghost"}
-                  aria-label={`Accent ${accent.name}`}
-                  onClick={() => setHue(accent.hue)}
+                  variant={hue === option.hue ? "secondary" : "ghost"}
+                  aria-label={`Hue ${option.name}`}
+                  aria-pressed={hue === option.hue}
+                  onClick={() => chooseHue(option.hue)}
                 >
-                  {accent.name}
+                  {option.name}
                 </Button>
               ))}
             </div>
@@ -98,7 +89,7 @@ export function ThemeControls() {
               aria-label="Radius"
               value={[radius]}
               min={0}
-              max={1}
+              max={1.5}
               step={0.125}
               formatValue={(v) => `${v}rem`}
               onValueChange={([v]) => {

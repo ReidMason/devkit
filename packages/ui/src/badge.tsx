@@ -4,12 +4,11 @@ import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
 import { StatusDot } from "./status-dot";
 
-type Variant = "neutral" | "primary" | "tertiary" | "success" | "warning" | "info" | "destructive";
+type Variant = "neutral" | "primary" | "success" | "warning" | "info" | "destructive";
 
 const solid: Record<Variant, string> = {
   neutral: "border-transparent bg-muted-foreground text-background",
   primary: "border-transparent bg-primary text-primary-foreground",
-  tertiary: "border-transparent bg-tertiary text-tertiary-foreground",
   success: "border-transparent bg-success text-success-foreground",
   warning: "border-transparent bg-warning text-warning-foreground",
   info: "border-transparent bg-info text-info-foreground",
@@ -19,7 +18,6 @@ const solid: Record<Variant, string> = {
 const subtle: Record<Variant, string> = {
   neutral: "border-border bg-muted text-foreground",
   primary: "border-primary/30 bg-primary/12 text-[color-mix(in_oklab,var(--primary)_55%,var(--foreground))]",
-  tertiary: "border-tertiary/30 bg-tertiary/12 text-[color-mix(in_oklab,var(--tertiary)_55%,var(--foreground))]",
   success: "border-success/35 bg-success/14 text-[color-mix(in_oklab,var(--success)_45%,var(--foreground))]",
   warning: "border-warning/45 bg-warning/18 text-[color-mix(in_oklab,var(--warning)_35%,var(--foreground))]",
   info: "border-info/30 bg-info/12 text-[color-mix(in_oklab,var(--info)_55%,var(--foreground))]",
@@ -30,7 +28,7 @@ export const badgeVariants = cva(
   "inline-flex shrink-0 items-center rounded-md border font-medium whitespace-nowrap select-none",
   {
     variants: {
-      variant: { neutral: "", primary: "", tertiary: "", success: "", warning: "", info: "", destructive: "" },
+      variant: { neutral: "", primary: "", success: "", warning: "", info: "", destructive: "" },
       appearance: { solid: "", subtle: "" },
       size: { sm: "h-5 gap-1 px-1.5 text-xs", md: "h-6 gap-1.5 px-2 text-sm" },
     },

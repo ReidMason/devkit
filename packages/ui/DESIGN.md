@@ -314,8 +314,7 @@ Targets WCAG 2.1 AA, enforced by computed-contrast tests in `src/contrast.test.t
 - **Don't** use status-coloured text on a status tint; mix the token into `foreground` instead.
 
 ## Implementation Status
-This document is the target. The components and `theme.css` still use the previous indigo, outlined style until they are updated to match. The `Refined` variant on the `prototype/ui-directions` branch shows the intended result.
+This document is the target. `theme.css` has the colours, radii and motion tokens, but the components keep their previous outlined shapes and motion until they are updated to match. The `Refined` variant on the `prototype/ui-directions` branch shows the intended result.
 
 Still to settle during that work:
-- **Tertiary** is still in the code and must be removed: the tokens, and the `tertiary` option on Button, Badge, Toggle, Slider and StatusDot. This is a breaking change for any app using it.
 - **Browsers:** droplets rely on SVG filters and scroll fades on scroll-driven animation. Only Chromium has been checked; Safari and Firefox need testing and a plain fallback.

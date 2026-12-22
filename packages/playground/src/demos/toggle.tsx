@@ -31,7 +31,6 @@ function ToggleDemo() {
       </span>
       <Toggle aria-label="Secondary on" color="secondary" defaultChecked />
       <Toggle aria-label="Secondary off" color="secondary" />
-      <Toggle aria-label="Tertiary" color="tertiary" defaultChecked />
       <Toggle aria-label="Destructive" color="destructive" />
       <Toggle aria-label="Disabled" disabled defaultChecked />
     </div>

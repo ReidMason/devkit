@@ -6,7 +6,6 @@ import { focusRing } from "./focus-ring";
 const rangeColor = {
   primary: "bg-primary",
   secondary: "bg-muted-foreground",
-  tertiary: "bg-tertiary",
   destructive: "bg-destructive",
 } as const;
 

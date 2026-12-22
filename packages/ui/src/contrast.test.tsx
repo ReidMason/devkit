@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Alert } from "./alert";
 import { Button } from "./button";
@@ -8,63 +7,12 @@ import { Input } from "./input";
 import { cardVariants } from "./card";
 import { RadioGroup, RadioItem } from "./radio-group";
 import { HoldToDelete } from "./hold-to-delete";
+import { blend, luminance, parse, ratio, themes, type Rgb, type Theme } from "./test-theme";
 import { Toggle } from "./toggle";
-
-type Rgb = [number, number, number];
-
-const css = readFileSync("src/theme.css", "utf8");
-
-function tokens(selector: string): Record<string, string> {
-  const open = css.indexOf("{", css.indexOf(`${selector} {`));
-  const body = css.slice(open + 1, css.indexOf("}", open));
-  return Object.fromEntries([...body.matchAll(/--([\w-]+): (oklch\([^;]+\));/g)].map((m) => [m[1], m[2]]));
-}
-
-const encode = (c: number) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
-const decode = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-const clamp = (c: number) => Math.min(1, Math.max(0, c));
-
-function parse(value: string): { rgb: Rgb; alpha: number } {
-  const m = /oklch\(([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+)%)?\)/.exec(value);
-  if (!m) throw new Error(`not an oklch colour: ${value}`);
-  const [l, c, h] = [Number(m[1]), Number(m[2]), (Number(m[3]) * Math.PI) / 180];
-  const a = c * Math.cos(h);
-  const b = c * Math.sin(h);
-  const l_ = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const m_ = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const s_ = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  const linear = [
-    4.0767416621 * l_ - 3.3077115913 * m_ + 0.2309699292 * s_,
-    -1.2684380046 * l_ + 2.6097574011 * m_ - 0.3413193965 * s_,
-    -0.0041960863 * l_ - 0.7034186147 * m_ + 1.707614701 * s_,
-  ];
-  return { rgb: linear.map((v) => encode(clamp(v))) as Rgb, alpha: m[4] === undefined ? 1 : Number(m[4]) / 100 };
-}
-
-function blend(top: Rgb, alpha: number, under: Rgb): Rgb {
-  return top.map((v, i) => v * alpha + under[i] * (1 - alpha)) as Rgb;
-}
-
-function luminance(rgb: Rgb): number {
-  const [r, g, b] = rgb.map(decode);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-function ratio(a: Rgb, b: Rgb): number {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-}
 
 const text = 4.5;
 const control = 3;
 const disabled = 2;
-
-const themes = [
-  ["light", { ...tokens(":root") }],
-  ["dark", { ...tokens(":root"), ...tokens(".dark") }],
-] as const;
-
-type Theme = Record<string, string>;
 
 function colour(theme: Theme, token: string, opacity: string | undefined, under: Rgb): Rgb {
   const { rgb, alpha } = parse(theme[token]);
@@ -76,9 +24,9 @@ function paint(theme: Theme, className: string, prefix: string, under: Rgb): Rgb
   return m ? colour(theme, m[1], m[2], under) : undefined;
 }
 
-describe.each(themes)("button contrast in %s mode", (_mode, theme) => {
+describe.each(themes)("button contrast in %s mode at hue %s", (mode, _hue, theme) => {
   const page = parse(theme.background).rgb;
-  const variants = ["primary", "secondary", "tertiary", "destructive", "outline", "ghost", "link"] as const;
+  const variants = ["primary", "secondary", "destructive", "outline", "ghost", "link"] as const;
 
   describe.each(variants)("%s", (variant) => {
     const className = () => {
@@ -161,7 +109,7 @@ describe.each(themes)("button contrast in %s mode", (_mode, theme) => {
   });
 });
 
-describe.each(themes)("theme contrast in %s mode", (_mode, theme) => {
+describe.each(themes)("theme contrast in %s mode at hue %s", (mode, _hue, theme) => {
   const page = parse(theme.background).rgb;
 
   it("has a focus ring that stands apart from the page", () => {
@@ -172,13 +120,14 @@ describe.each(themes)("theme contrast in %s mode", (_mode, theme) => {
     expect(ratio(colour(theme, "muted-foreground", undefined, page), page)).toBeGreaterThanOrEqual(text);
   });
 
-  it("has muted text that is legible on the muted fill", () => {
-    const muted = colour(theme, "muted", undefined, page);
-    expect(ratio(colour(theme, "muted-foreground", undefined, muted), muted)).toBeGreaterThanOrEqual(text);
+  it.each(["muted", "card", "popover", "well"])("has body and muted text that is legible on the %s fill", (surface) => {
+    const fill = colour(theme, surface, undefined, page);
+    expect(ratio(colour(theme, "foreground", undefined, fill), fill)).toBeGreaterThanOrEqual(text);
+    expect(ratio(colour(theme, "muted-foreground", undefined, fill), fill)).toBeGreaterThanOrEqual(text);
   });
 });
 
-describe.each(themes)("HoldToDelete contrast in %s mode", (_mode, theme) => {
+describe.each(themes)("HoldToDelete contrast in %s mode at hue %s", (mode, _hue, theme) => {
   const page = parse(theme.background).rgb;
 
   it("has legible resting text", () => {
@@ -204,10 +153,10 @@ describe.each(themes)("HoldToDelete contrast in %s mode", (_mode, theme) => {
   });
 });
 
-describe.each(themes)("toggle contrast in %s mode", (_mode, theme) => {
+describe.each(themes)("toggle contrast in %s mode at hue %s", (mode, _hue, theme) => {
   const page = parse(theme.background).rgb;
   const thumb = parse(theme.thumb).rgb;
-  const colors = ["primary", "secondary", "tertiary", "destructive"] as const;
+  const colors = ["primary", "secondary", "destructive"] as const;
 
   it("has an off track that stands apart from the page", () => {
     expect(ratio(colour(theme, "input", undefined, page), page)).toBeGreaterThanOrEqual(control);
@@ -221,12 +170,14 @@ describe.each(themes)("toggle contrast in %s mode", (_mode, theme) => {
     render(<Toggle aria-label="t" color={color} defaultChecked />);
     const m = /data-\[state=checked\]:bg-([\w-]+)/.exec(screen.getByRole("switch").className)!;
     const on = colour(theme, m[1], undefined, page);
+    const thumbClass = screen.getByRole("switch").querySelector("span")!.className;
+    const checkedThumb = mode === "dark" ? paint(theme, thumbClass, "dark:data-\\[state=checked\\]:bg-", on) : undefined;
     expect(ratio(on, page)).toBeGreaterThanOrEqual(control);
-    expect(ratio(on, thumb)).toBeGreaterThanOrEqual(control);
+    expect(ratio(on, checkedThumb ?? thumb)).toBeGreaterThanOrEqual(control);
   });
 });
 
-describe.each(themes)("alert contrast in %s mode", (_mode, theme) => {
+describe.each(themes)("alert contrast in %s mode at hue %s", (mode, _hue, theme) => {
   const page = parse(theme.card).rgb;
   const fg = parse(theme.foreground).rgb;
 
@@ -249,7 +200,7 @@ describe.each(themes)("alert contrast in %s mode", (_mode, theme) => {
   });
 });
 
-describe.each(themes)("danger card contrast in %s mode", (_mode, theme) => {
+describe.each(themes)("danger card contrast in %s mode at hue %s", (mode, _hue, theme) => {
   const page = parse(theme.background).rgb;
   const cls = cardVariants({ variant: "danger" });
 
@@ -262,7 +213,7 @@ describe.each(themes)("danger card contrast in %s mode", (_mode, theme) => {
   });
 });
 
-describe.each(themes)("radio card contrast in %s mode", (_mode, theme) => {
+describe.each(themes)("radio card contrast in %s mode at hue %s", (mode, _hue, theme) => {
   const page = parse(theme.background).rgb;
   const checked = "has-\\[\\[data-state=checked\\]\\]:";
   const invalid = "has-\\[\\[aria-invalid=true\\]\\]:";
@@ -293,7 +244,7 @@ describe.each(themes)("radio card contrast in %s mode", (_mode, theme) => {
   });
 });
 
-describe.each(themes)("controls on a card in %s mode", (_mode, theme) => {
+describe.each(themes)("controls on a card in %s mode at hue %s", (mode, _hue, theme) => {
   const card = colour(theme, "card", undefined, parse(theme.background).rgb);
   const thumb = parse(theme.thumb).rgb;
   const field = parse(theme.field).rgb;
@@ -318,7 +269,7 @@ describe.each(themes)("controls on a card in %s mode", (_mode, theme) => {
 
   it("has a field fill that is never darker than a light card or lighter than a dark card", () => {
     const lighter = luminance(field) >= luminance(card);
-    expect(_mode === "light" ? lighter : !lighter || luminance(field) === luminance(card)).toBe(true);
+    expect(mode === "light" ? lighter : !lighter || luminance(field) === luminance(card)).toBe(true);
   });
 
   it("has an input edge that stands apart from the field", () => {

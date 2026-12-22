@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Themed } from "../themed";
 export const title = "Badge and StatusDot";
 
-const variants = ["neutral", "primary", "tertiary", "success", "warning", "info", "destructive"] as const;
+const variants = ["neutral", "primary", "success", "warning", "info", "destructive"] as const;
 
 function Tags() {
   const [tags, setTags] = useState(["anime", "airing", "4k", "watchlist"]);
@@ -59,7 +59,7 @@ export default function BadgeDemoPage() {
           <Tags />
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="neutral" size="sm" onRemove={() => {}}>sm</Badge>
-            <Badge variant="tertiary" appearance="solid" onRemove={() => {}}>solid</Badge>
+            <Badge variant="primary" appearance="solid" onRemove={() => {}}>solid</Badge>
           </div>
         </div>
       </Themed>
