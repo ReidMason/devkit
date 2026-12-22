@@ -129,6 +129,7 @@ Use `Heading`, `Text`, `Eyebrow`, `InlineCode`, `TextLink` and `Prose` rather th
 - **Body** (0.875rem, 1.25rem): default interface copy. Base (1rem, 1.5rem) for long-form.
 - **Caption** (0.75rem, 1rem, muted): meta text.
 - **Label** (500, 0.875rem, 1.25rem): all button and control text.
+- **Text weight**: `normal` (default) or `medium` (500) for emphasis; always set, so nested `Text` resets an emphasised parent.
 - **Eyebrow** (600, 0.75rem, uppercase, wide tracking, muted): section labels and table headers.
 
 ## Layout
@@ -149,7 +150,7 @@ A single `--radius` of 0.625rem drives the scale: sm 6px, md 8px, lg 10px, xl 14
 Compact and solid. Seven variants: primary, secondary, tertiary, destructive (filled), outline, ghost, link. Secondary carries a 1px border (secondary-foreground at 50%) so it reads on the page. Hover shifts the fill to 90% (secondary 80%) opacity, or to the accent tone for outline and ghost. Pressed goes one step deeper (primary, tertiary, destructive 80%; secondary 70%; outline and ghost a 15% accent-foreground wash), with a 3% press-in scale (motion-safe only). `loading` swaps the label for an inline spinner at the same width, disables the button and sets `aria-busy`; it cannot combine with `asChild`. Focus shows a 2px ring in the ring colour. Disabled drops to 60% opacity with a not-allowed cursor. Sizes: sm, md, lg, icon. Defaults to `type="button"`.
 
 ### Toggle
-A Radix Switch (`role="switch"`) pill, fixed at 48×28px; `className` cannot resize it, and thumb offsets come from CSS variables (`--toggle-inset`, `--toggle-travel`, `--toggle-squeeze`). It submits `name`/`value` in native forms. The checked track takes the chosen colour (primary, secondary, tertiary, destructive); `secondary` uses `muted-foreground` so the on track stays visible against the page. Disabled drops to 60% opacity, matching Button. The thumb stretches while pressed and flips with a 350ms leading edge and 200ms trailing edge, using an ease-out curve. Focus shows a 2px ring with a background offset.
+A Radix Switch (`role="switch"`) pill, fixed at 48×28px; `className` cannot resize it, and thumb offsets come from CSS variables (`--toggle-inset`, `--toggle-travel`, `--toggle-squeeze`). It submits `name`/`value` in native forms. The checked track takes the chosen colour (primary, secondary, tertiary, destructive); `secondary` uses `muted-foreground` so the on track stays visible against the page. Disabled drops to 60% opacity, matching Button. The thumb stretches while pressed and flips with a 350ms leading edge and 200ms trailing edge, using an ease-out curve. Focus shows a 2px ring with a background offset. Optional `label` and `description` sit beside the switch like Checkbox: the label (14px, weight 500) toggles it, the muted description is linked by `aria-describedby`, and a disabled toggle dims both to 60%.
 
 ### HoldToDelete (signature)
 A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm, md, lg). A fill slides across while held, an optional tremor adds a 0.5px shake, and completion plays a pop (scale 0.97 to 1.06 to 1) with a ring pulse. A visually hidden `hint` (default "Hold to confirm") is linked with `aria-describedby`. While held, by pointer or keyboard, the label swaps to `holdingLabel` (default "Release to cancel"), stacked with the resting label in one grid cell so width never changes, and mirrored in the inverted fill layer. It is visual only (`aria-hidden`), so the accessible name and hint stay stable. The hint renders as a sibling `sr-only` span after the button, so it adds a node next to the button in layout wrappers.
@@ -195,6 +196,8 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 **Table.** Flat scroll wrapper (focusable) on the card surface with the xl radius, a muted uppercase header, hairline row dividers and `comfortable` or `compact` density. Rows highlight on hover; `selected` adds a 10% tint and a 2px inset bar. `numeric` cells are right-aligned with tabular numbers. `SortableHead` sets `aria-sort` and is controlled; there is no built-in sorting.
 
 **EmptyState, PageHeader, Breadcrumbs.** EmptyState is a dashed outline (an empty slot on the bench) with an inset icon tile, full or compact. PageHeader has an `h1`, a prose-width description, wrapping actions and a breadcrumbs slot. Breadcrumbs take children so any router's link works through `asChild`, collapse the middle past `maxItems`, and mark the current page.
+
+**DescriptionList.** Semantic `dl` of label/value pairs on a grid: muted `dt` terms, foreground `dd` details, baseline-aligned with a 12px column and 6px row gap. `columns` sets term/detail pairs per row (default 1).
 
 ### Small parts
 **Kbd** is a flat keycap with a 2px bottom edge and mono text; `KbdGroup` lays out combos. **Separator** is a 1px hairline, decorative by default, with an optional centred label. **Avatar** shows initials until an image loads, with a background picked deterministically from the name among six status-token mixes; `AvatarGroup` overlaps by 8px and shows `+N`.

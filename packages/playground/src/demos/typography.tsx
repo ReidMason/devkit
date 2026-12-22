@@ -21,6 +21,7 @@ function Scale() {
       <Text size="xs" tone="muted">
         Extra small text for captions and meta.
       </Text>
+      <Text weight="medium">Medium weight for emphasis.</Text>
       <Text tone="destructive">Destructive tone for errors.</Text>
       <Text>
         Inline <InlineCode>code</InlineCode> and a <TextLink href="#">text link</TextLink> sit in a sentence.

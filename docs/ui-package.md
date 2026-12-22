@@ -1,6 +1,6 @@
 # Using the UI package
 
-`@reidmason/ui` is the **UI package**: shared React components and a base theme, published to npmjs.com (public, no auth). It needs React 19 and Tailwind 4. v1 ships `Button`, `HoldToDelete` and `Toggle`.
+`@reidmason/ui` is the **UI package**: shared React components and a base theme, published to npmjs.com (public, no auth). It needs React 19 and Tailwind 4. It ships form controls, feedback, overlays, layout and typography components; the sections below cover `Button`, `HoldToDelete`, `Toggle`, `Text` and `DescriptionList` in detail.
 
 ## Install
 
@@ -60,7 +60,7 @@ import { Button } from "@reidmason/ui";
 - `defaultChecked`: initial state when uncontrolled (default `false`).
 - `color`: Theme token for the on track: `primary` (default), `secondary`, `tertiary` or `destructive`. `secondary` paints the track with `muted-foreground` so it stays visible on the page. Disabled toggles drop to 60% opacity, like `Button`.
 - `name` / `value`: submit with a native form (a hidden input is rendered inside a `<form>`; sent only when on, `value` defaults to `"on"`). Also `required` and `form`.
-- `label` / `description`: Optional visible text beside the switch, laid out and linked like `Checkbox` (the label toggles it, `description` feeds `aria-describedby`, `id` is generated unless given). With a `label`, `className` styles the wrapper. Without one, pass `aria-label`. Other native `<button>` props are accepted.
+- `label` / `description`: Optional visible text beside the switch, laid out and linked like `Checkbox` (the label toggles it, `description` feeds `aria-describedby`, merged with any `aria-describedby` you pass; `id` is generated unless given). `description` renders only alongside a `label`. With a `label`, `className` styles the wrapper (the switch keeps its fixed size); without one, `className` goes to the switch and you pass `aria-label`. Other native `<button>` props are accepted.
 
 ```tsx
 <Toggle aria-label="Notifications" checked={on} onCheckedChange={setOn} />

@@ -38,10 +38,21 @@ function ToggleDemo() {
   );
 }
 
+function LabelDemo() {
+  return (
+    <div className="flex flex-col gap-4">
+      <Toggle label="Email notifications" />
+      <Toggle label="Weekly digest" description="A summary of activity, sent on Mondays." defaultChecked />
+      <Toggle label="Disabled" description="Unavailable on this plan." disabled />
+    </div>
+  );
+}
+
 export default function ToggleDemoPage() {
   return (
     <>
       <Themed title="Toggle"><ToggleDemo /></Themed>
+      <Themed title="Toggle: label and description"><LabelDemo /></Themed>
       <Themed title="Toggle: native form"><FormDemo /></Themed>
     </>
   );

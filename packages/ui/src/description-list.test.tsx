@@ -39,4 +39,10 @@ describe("DescriptionList", () => {
     render(<DescriptionList aria-label="Info" className="mt-4" />);
     expect(screen.getByLabelText("Info")).toHaveClass("mt-4");
   });
+
+  it.each([0, -2, Number.NaN, 2.7])("clamps columns=%s to a positive integer", (columns) => {
+    render(<DescriptionList aria-label="Info" columns={columns} />);
+    const expected = columns === 2.7 ? "auto 1fr auto 1fr" : "auto 1fr";
+    expect(screen.getByLabelText("Info").style.gridTemplateColumns).toBe(expected);
+  });
 });

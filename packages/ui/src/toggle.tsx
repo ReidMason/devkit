@@ -16,15 +16,26 @@ export type ToggleProps = Omit<ComponentProps<typeof Switch.Root>, "color" | "ch
   description?: ReactNode;
 };
 
-export function Toggle({ color = "primary", label, description, id, className, disabled, ...props }: ToggleProps) {
+export function Toggle({
+  color = "primary",
+  label,
+  description,
+  id,
+  className,
+  disabled,
+  "aria-describedby": describedBy,
+  ...props
+}: ToggleProps) {
   const generatedId = useId();
   const controlId = id ?? generatedId;
   const descriptionId = `${controlId}-description`;
+  const hasDescription = Boolean(label && description);
+  const ariaDescribedBy = [describedBy, hasDescription ? descriptionId : undefined].filter(Boolean).join(" ") || undefined;
 
   const control = (
     <Switch.Root
-      aria-describedby={description ? descriptionId : undefined}
       {...props}
+      aria-describedby={ariaDescribedBy}
       id={controlId}
       disabled={disabled}
       className={cn(
