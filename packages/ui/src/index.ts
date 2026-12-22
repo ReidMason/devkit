@@ -177,3 +177,9 @@ export {
   type BulkSelection,
   type SelectAllCheckboxProps,
 } from "./bulk-select";
+export {
+  DescriptionDetail,
+  DescriptionList,
+  DescriptionTerm,
+  type DescriptionListProps,
+} from "./description-list";

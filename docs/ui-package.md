@@ -1,6 +1,6 @@
 # Using the UI package
 
-`@reidmason/ui` is the **UI package**: shared React components and a base theme, published to npmjs.com (public, no auth). It needs React 19 and Tailwind 4. v1 ships `Button`, `HoldToDelete` and `Toggle`.
+`@reidmason/ui` is the **UI package**: shared React components and a base theme, published to npmjs.com (public, no auth). It needs React 19 and Tailwind 4. It ships form controls, feedback, overlays, layout and typography components; the sections below cover `Button`, `HoldToDelete`, `Toggle`, `Text` and `DescriptionList` in detail.
 
 ## Install
 
@@ -59,10 +59,21 @@ import { Button } from "@reidmason/ui";
 - `defaultChecked`: initial state when uncontrolled (default `false`).
 - `color`: Theme token for the on track: `primary` (default), `secondary`, `tertiary` or `destructive`. `secondary` paints the track with `muted-foreground` so it stays visible on the page. Disabled toggles drop to 60% opacity, like `Button`.
 - `name` / `value`: submit with a native form (a hidden input is rendered inside a `<form>`; sent only when on, `value` defaults to `"on"`). Also `required` and `form`.
-- It has no label; wrap it in a `<label>` or pass `aria-label`. Other native `<button>` props are accepted.
+- `label` / `description`: Optional visible text beside the switch, laid out and linked like `Checkbox` (the label toggles it, `description` feeds `aria-describedby`, merged with any `aria-describedby` you pass; `id` is generated unless given). `description` renders only alongside a `label`. With a `label`, `className` styles the wrapper (the switch keeps its fixed size); without one, `className` goes to the switch and you pass `aria-label`. Other native `<button>` props are accepted.
 
 ```tsx
 <Toggle aria-label="Notifications" checked={on} onCheckedChange={setOn} />
+```
+
+`Text` takes `size`, `tone`, `measure` and `weight` (`normal` default, or `medium`). Weight is always set, so nested `Text` resets an emphasised parent without `className`.
+
+`DescriptionList`, `DescriptionTerm` and `DescriptionDetail` render semantic `dl`/`dt`/`dd` label/value pairs with muted terms. `DescriptionList` takes `columns` (term/detail pairs per row, default `1`); terms and details are direct children in order.
+
+```tsx
+<DescriptionList columns={2}>
+  <DescriptionTerm>Status</DescriptionTerm>
+  <DescriptionDetail>Airing</DescriptionDetail>
+</DescriptionList>
 ```
 
 Import only from `@reidmason/ui`. Do not add a local copy of a component the package provides.
