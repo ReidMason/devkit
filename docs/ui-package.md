@@ -66,6 +66,15 @@ import { Button } from "@reidmason/ui";
 <Toggle aria-label="Notifications" checked={on} onCheckedChange={setOn} />
 ```
 
+`DescriptionList`, `DescriptionTerm` and `DescriptionDetail` render semantic `dl`/`dt`/`dd` label/value pairs with muted terms. `DescriptionList` takes `columns` (term/detail pairs per row, default `1`); terms and details are direct children in order.
+
+```tsx
+<DescriptionList columns={2}>
+  <DescriptionTerm>Status</DescriptionTerm>
+  <DescriptionDetail>Airing</DescriptionDetail>
+</DescriptionList>
+```
+
 Import only from `@reidmason/ui`. Do not add a local copy of a component the package provides.
 
 ## Customise
