@@ -133,7 +133,7 @@ function ToastItem({ record, open, defaultDuration }: { record: ToastRecord; ope
                 <ToastPrimitive.Action
                   altText={action.label}
                   onClick={action.onClick}
-                  className={cn(buttonVariants({ variant: "outline", size: "sm" }), "mt-1 w-fit rounded-full")}
+                  className={cn(buttonVariants({ variant: "outline", size: "sm" }), "mt-1 w-fit")}
                 >
                   {action.label}
                 </ToastPrimitive.Action>
