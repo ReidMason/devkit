@@ -1,6 +1,7 @@
 import { useRef, useState, type ComponentProps } from "react";
 import { cn } from "./cn";
 import { Input, type InputProps } from "./input";
+import { mergeRefs } from "./merge-refs";
 
 export type SearchInputProps = Omit<InputProps, "leading" | "trailing" | "type"> & {
   clearLabel?: string;
@@ -39,12 +40,6 @@ export function SearchInput({ clearLabel = "Clear search", className, value, def
   const current = value === undefined ? inner : String(value);
   const editable = !props.disabled && !props.readOnly;
 
-  function setRef(node: HTMLInputElement | null) {
-    inputRef.current = node;
-    if (typeof ref === "function") ref(node);
-    else if (ref) ref.current = node;
-  }
-
   function clear() {
     const input = inputRef.current;
     if (!input) return;
@@ -56,7 +51,7 @@ export function SearchInput({ clearLabel = "Clear search", className, value, def
   return (
     <Input
       {...props}
-      ref={setRef}
+      ref={mergeRefs(inputRef, ref)}
       type="search"
       className={cn(hideNativeClear, className)}
       value={value}

@@ -176,6 +176,7 @@
 }
 
 @utility scroll-fade-x {
+  --edge-fade-width: 40px;
   overflow-x: auto;
   scrollbar-width: thin;
 
@@ -184,17 +185,17 @@
     mask-image: linear-gradient(to right, transparent, #000 var(--edge-fade-start), #000 calc(100% - var(--edge-fade-end)), transparent);
     animation: edge-fade-start 1ms linear both, edge-fade-end 1ms linear both;
     animation-timeline: scroll(self inline);
-    animation-range: 0px 40px, calc(100% - 40px) 100%;
+    animation-range: 0px var(--edge-fade-width), calc(100% - var(--edge-fade-width)) 100%;
   }
 }
 
 @keyframes edge-fade-start {
   from { --edge-fade-start: 0px; }
-  to { --edge-fade-start: 40px; }
+  to { --edge-fade-start: var(--edge-fade-width); }
 }
 
 @keyframes edge-fade-end {
-  from { --edge-fade-end: 40px; }
+  from { --edge-fade-end: var(--edge-fade-width); }
   to { --edge-fade-end: 0px; }
 }
 

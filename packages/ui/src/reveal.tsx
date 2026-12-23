@@ -1,4 +1,6 @@
-import { useCallback, useLayoutEffect, useRef, useState, type ComponentProps, type Ref, type RefCallback } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type Ref, type RefCallback } from "react";
+import { mergeRefs } from "./merge-refs";
+import { prefersReducedMotion } from "./reduced-motion";
 
 const closed = {
   height: "0px",
@@ -37,7 +39,7 @@ function motionTokens(node: HTMLElement) {
 }
 
 function canAnimate(node: HTMLElement) {
-  return typeof node.animate === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return typeof node.animate === "function" && !prefersReducedMotion();
 }
 
 function animateShape(node: HTMLElement, from: Shape, to: Shape, fadeOnly: boolean): Animation[] {
@@ -108,14 +110,7 @@ export function useReveal({ show, appear = false, fadeOnly = false, onHidden, re
     );
   }, [show, fadeOnly, onHidden]);
 
-  const attach: RefCallback<HTMLElement> = useCallback(
-    (el: HTMLElement | null) => {
-      node.current = el;
-      if (typeof ref === "function") return ref(el);
-      if (ref) ref.current = el;
-    },
-    [ref],
-  );
+  const attach = useMemo(() => mergeRefs(node, ref), [ref]);
 
   return { present, props: { ref: attach, ...(show ? {} : { inert: true, "aria-hidden": true }) } };
 }

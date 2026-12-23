@@ -2,6 +2,8 @@ import { Slot } from "@radix-ui/react-slot";
 import type { ComponentProps } from "react";
 import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
+import { mergeRefs } from "./merge-refs";
+import { prefersReducedMotion } from "./reduced-motion";
 import { SlidingIndicator, useSlidingIndicator } from "./sliding-indicator";
 
 export type NavItemProps = ComponentProps<"a"> & { asChild?: boolean; active?: boolean };
@@ -46,15 +48,14 @@ export function SidebarBrand({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
-const fadeWidth = 40;
-
 // Scrolls only the nav, because scrollIntoView would also move the page.
 function bringIntoView(item: HTMLElement, changed: boolean) {
   const nav = item.closest<HTMLElement>("[data-slot=sidebar-nav]");
   if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+  const fadeWidth = parseFloat(getComputedStyle(nav).getPropertyValue("--edge-fade-width")) || 0;
   const start = item.offsetLeft - nav.scrollLeft;
   if (start >= fadeWidth && start + item.offsetWidth <= nav.clientWidth - fadeWidth) return;
-  const smooth = changed && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const smooth = changed && !prefersReducedMotion();
   nav.scrollTo({
     left: item.offsetLeft - (nav.clientWidth - item.offsetWidth) / 2,
     behavior: smooth ? "smooth" : "instant",
@@ -66,11 +67,7 @@ export function SidebarNav({ className, children, ref, ...props }: ComponentProp
   return (
     <nav
       data-slot="sidebar-nav"
-      ref={(node) => {
-        navRef.current = node;
-        if (typeof ref === "function") ref(node);
-        else if (ref) ref.current = node;
-      }}
+      ref={mergeRefs(navRef, ref)}
       className={cn("group/slider relative flex min-w-0 flex-1 flex-row items-center gap-1 max-md:-m-1 max-md:scroll-fade-x max-md:p-1 md:flex-col md:items-stretch", className)}
       {...props}
     >

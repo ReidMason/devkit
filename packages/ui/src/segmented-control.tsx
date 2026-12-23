@@ -2,6 +2,7 @@ import * as RadioGroup from "@radix-ui/react-radio-group";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
+import { mergeRefs } from "./merge-refs";
 import { SlidingIndicator, useSlidingIndicator } from "./sliding-indicator";
 
 const size = {
@@ -35,11 +36,7 @@ export function SegmentedControl({
     <RadioGroup.Root
       {...props}
       orientation="horizontal"
-      ref={(node) => {
-        trackRef.current = node;
-        if (typeof ref === "function") ref(node);
-        else if (ref) ref.current = node;
-      }}
+      ref={mergeRefs(trackRef, ref)}
       className={cn(
         "group/slider relative max-w-full gap-0 overflow-x-auto rounded-full bg-muted p-1",
         fullWidth ? "flex w-full" : "inline-flex",

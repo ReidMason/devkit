@@ -1,10 +1,10 @@
 import { flushSync } from "react-dom";
+import { prefersReducedMotion } from "./reduced-motion";
 
 let latest: ViewTransition | undefined;
 
 const canAnimate = () =>
-  typeof document.startViewTransition === "function" &&
-  !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  typeof document.startViewTransition === "function" && !prefersReducedMotion();
 
 const isOver = (element: Element, { clientX, clientY }: MouseEvent) => {
   const { left, right, top, bottom } = element.getBoundingClientRect();

@@ -2,6 +2,7 @@ import * as TabsPrimitive from "@radix-ui/react-tabs";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
+import { mergeRefs } from "./merge-refs";
 import { SlidingIndicator, useSlidingIndicator } from "./sliding-indicator";
 
 export type TabsProps = ComponentProps<typeof TabsPrimitive.Root>;
@@ -18,11 +19,7 @@ export function TabsList({ className, children, ref, ...props }: TabsListProps) 
     <div className={cn("scroll-fade-x overscroll-x-contain border-b border-border", className)}>
       <TabsPrimitive.List
         {...props}
-        ref={(node) => {
-          listRef.current = node;
-          if (typeof ref === "function") ref(node);
-          else if (ref) ref.current = node;
-        }}
+        ref={mergeRefs(listRef, ref)}
         className="group/slider relative flex w-max min-w-full"
       >
         {children}
