@@ -110,6 +110,29 @@ test("buttons and chips are pills, and a held button presses in", async ({
   await expect(save).toHaveCSS("scale", "none");
 });
 
+test("a button that opens an overlay keeps its size while pressed", async ({ page }) => {
+  await page.goto("/#/list");
+  for (const name of ["View", "About search", "New service"]) {
+    await test.step(name, async () => {
+      const opener = (await page
+        .getByRole("button", { name, exact: true })
+        .elementHandle())!;
+      const size = await opener.evaluate((el) => el.getBoundingClientRect().width);
+      await opener.hover();
+      await page.mouse.down();
+      const pressed = await opener.evaluate((el) => {
+        el.getAnimations().forEach((animation) => animation.finish());
+        return { active: el.matches(":active"), width: el.getBoundingClientRect().width };
+      });
+      expect(pressed).toEqual({ active: true, width: size });
+      await page.mouse.up();
+      await expect(page.locator("[role=menu], [role=dialog]")).toHaveCount(1);
+      await page.keyboard.press("Escape");
+      await expect(page.locator("[role=menu], [role=dialog]")).toHaveCount(0);
+    });
+  }
+});
+
 test.describe("with reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
 
