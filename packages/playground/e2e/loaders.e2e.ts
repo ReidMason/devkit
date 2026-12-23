@@ -55,13 +55,39 @@ async function strongPixels(loader: Locator): Promise<number> {
   }, png);
 }
 
-const dropletGaps = (loader: Locator, frames: number) =>
-  loader.evaluate(async (root, count) => {
+const pass = 2200;
+
+/** Holds the loader's motion part-way through a pass, after every delay has run out. Returns how many motions it holds. */
+const holdAt = (loader: Locator, part: number) =>
+  loader.evaluate(
+    (root, time) => {
+      const motions = root.getAnimations({ subtree: true });
+      for (const motion of motions) {
+        motion.pause();
+        motion.currentTime = time;
+      }
+      return motions.length;
+    },
+    pass * (2 + part),
+  );
+
+const release = (loader: Locator) =>
+  loader.evaluate((root) =>
+    root.getAnimations({ subtree: true }).forEach((motion) => motion.play()),
+  );
+
+/** How far apart the droplets are, in droplet widths, at even steps through two passes. */
+const dropletGaps = (loader: Locator) =>
+  loader.evaluate((root, pass) => {
     const drops = [...root.querySelectorAll("circle, rect")];
     if (drops.length !== 2) throw new Error(`${drops.length} droplets`);
+    const motions = root.getAnimations({ subtree: true });
+    if (motions.length === 0 || motions.some((motion) => motion.playState !== "running"))
+      throw new Error("the loader is not running");
+    motions.forEach((motion) => motion.pause());
     const gaps: number[] = [];
-    for (let i = 0; i < count; i++) {
-      await new Promise(requestAnimationFrame);
+    for (let step = 0; step < 80; step++) {
+      motions.forEach((motion) => (motion.currentTime = pass * (1 + step / 40)));
       const [a, b] = drops.map((drop) => drop.getBoundingClientRect());
       const between = Math.hypot(
         a.x + a.width / 2 - b.x - b.width / 2,
@@ -69,19 +95,28 @@ const dropletGaps = (loader: Locator, frames: number) =>
       );
       gaps.push(between / ((a.width + b.width) / 2));
     }
+    motions.forEach((motion) => motion.play());
     return gaps;
-  }, frames);
+  }, pass);
 
-async function expectVisible(page: Page) {
+async function expectVisible(
+  page: Page,
+  { modes = ["light", "dark"], progressSteps = 4 } = {},
+) {
   for (const [name, matches] of loaders(page)) {
-    for (const [mode, loader] of [
-      ["light", matches.first()],
-      ["dark", matches.last()],
-    ] as const) {
+    for (const mode of modes) {
+      const loader = mode === "light" ? matches.first() : matches.last();
       await test.step(`${name} in ${mode}`, async () => {
-        await expect
-          .poll(() => strongPixels(loader), { timeout: 20_000 })
-          .toBeGreaterThan(0.08);
+        // Progress droplets leave the track at each end; a Spinner's never leave its box.
+        const steps = name.startsWith("Progress") ? progressSteps : 1;
+        const seen: number[] = [];
+        for (let step = 0; step < steps; step++) {
+          expect(await holdAt(loader, step / steps)).toBeGreaterThan(0);
+          seen.push(await strongPixels(loader));
+        }
+        await release(loader);
+        expect(Math.min(...seen), "at its emptiest").toBeGreaterThan(0.04);
+        expect(seen.filter((share) => share > 0.08).length).toBeGreaterThanOrEqual(steps * 0.75);
       });
     }
   }
@@ -90,12 +125,9 @@ async function expectVisible(page: Page) {
 async function expectMergingAndSplitting(page: Page) {
   for (const [name, matches] of loaders(page)) {
     await test.step(name, async () => {
-      const seen: number[] = [];
-      await expect(async () => {
-        seen.push(...(await dropletGaps(matches.first(), 30)));
-        expect(Math.min(...seen)).toBeLessThan(0.5);
-        expect(Math.max(...seen)).toBeGreaterThan(1);
-      }).toPass({ intervals: [0] });
+      const gaps = await dropletGaps(matches.first());
+      expect(Math.min(...gaps)).toBeLessThan(0.5);
+      expect(Math.max(...gaps)).toBeGreaterThan(1);
     });
   }
 }
@@ -105,9 +137,10 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("loaders are visible", async ({ page }) => {
-  await expectVisible(page);
-});
+for (const mode of ["light", "dark"])
+  test(`loaders are visible all the way through in ${mode}`, async ({ page }) => {
+    await expectVisible(page, { modes: [mode], progressSteps: 8 });
+  });
 
 test("loaders are two droplets that merge and split", async ({ page }) => {
   await expectMergingAndSplitting(page);
@@ -134,7 +167,7 @@ test("loaders stay visible but still under reduced motion", async ({ page }) => 
   await expectVisible(page);
   for (const [name, matches] of loaders(page)) {
     await test.step(name, async () => {
-      const gaps = await dropletGaps(matches.first(), 20);
+      const gaps = await dropletGaps(matches.first());
       expect(Math.max(...gaps) - Math.min(...gaps)).toBeLessThan(0.01);
     });
   }

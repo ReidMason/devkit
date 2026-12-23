@@ -83,8 +83,8 @@
 @theme static {
   --ease-flow: cubic-bezier(0.3, 0.85, 0.25, 1);
   --ease-theme-change: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-droplet-lead: cubic-bezier(0.5, 0, 0.4, 1);
-  --ease-droplet-trail: cubic-bezier(0.65, 0, 0.3, 1);
+  --ease-droplet-lead: cubic-bezier(0.3, 0.5, 0.7, 0.5);
+  --ease-droplet-trail: cubic-bezier(0.65, 0.1, 0.35, 0.9);
   --transition-duration-press: 150ms;
   --transition-duration-stretch-lead: 200ms;
   --transition-duration-stretch-trail: 380ms;
@@ -101,7 +101,7 @@
   --transition-duration-tick: 200ms;
   --transition-duration-droplet-turn: 1.7s;
   --transition-duration-droplet-pass: 2.2s;
-  --transition-delay-droplet-trail: 160ms;
+  --transition-delay-droplet-trail: 440ms;
   --transition-duration-shimmer: 1.6s;
   --transition-duration-hold-pop: 450ms;
   --transition-duration-hold-tremor: 70ms;

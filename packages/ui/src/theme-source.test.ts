@@ -59,9 +59,9 @@ describe("theme.css as a consumer imports it", () => {
     ["transition-duration-shimmer", "1.6s"],
     ["transition-duration-hold-pop", "450ms"],
     ["transition-duration-hold-tremor", "70ms"],
-    ["transition-delay-droplet-trail", "160ms"],
-    ["ease-droplet-lead", "cubic-bezier(0.5, 0, 0.4, 1)"],
-    ["ease-droplet-trail", "cubic-bezier(0.65, 0, 0.3, 1)"],
+    ["transition-delay-droplet-trail", "440ms"],
+    ["ease-droplet-lead", "cubic-bezier(0.3, 0.5, 0.7, 0.5)"],
+    ["ease-droplet-trail", "cubic-bezier(0.65, 0.1, 0.35, 0.9)"],
   ])("defines --%s for app CSS even when no class uses it", async (name, value) => {
     expect(await build()).toContain(`--${name}: ${value};`);
   });
