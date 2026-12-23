@@ -142,7 +142,7 @@ describe("SidebarNav", () => {
         <NavItem href="#b">Sync</NavItem>
       </SidebarNav>,
     );
-    const indicator = container.querySelector('[data-slot="sidebar-indicator"]');
+    const indicator = container.querySelector('[data-slot="sliding-indicator"]');
     expect(indicator).toHaveAttribute("aria-hidden", "true");
     expect(screen.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
   });

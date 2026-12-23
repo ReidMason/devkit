@@ -4,8 +4,8 @@ export const title = "Sidebar";
 
 function Shell() {
   return (
-    <div className="overflow-hidden rounded-md border border-border md:flex md:h-96">
-      <Sidebar className="md:static md:h-auto">
+    <div className="md:flex md:h-96">
+      <Sidebar className="md:static md:m-0 md:h-auto">
         <SidebarBrand>Plex Ani Sync</SidebarBrand>
         <SidebarNav aria-label="Main">
           <NavItem href="#servers" active>
