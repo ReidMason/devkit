@@ -76,7 +76,7 @@ export function Badge({
           aria-label={`${removeLabel} ${typeof children === "string" ? children : ""}`.trim()}
           onClick={onRemove}
           className={cn(
-            "relative inline-flex size-4 shrink-0 items-center justify-center rounded-full motion-safe:transition-colors motion-safe:duration-reveal-fade motion-safe:ease-flow before:absolute before:-inset-2 before:content-[''] hover:bg-current/20 active:bg-current/30",
+            "relative inline-flex size-4 shrink-0 items-center justify-center rounded-full motion-safe:transition-colors motion-safe:duration-press motion-safe:ease-flow before:absolute before:-inset-2 before:content-[''] hover:bg-current/20 active:bg-current/30",
             focusRing,
           )}
         >

@@ -75,7 +75,7 @@ function AlertBase({
           aria-label={dismissLabel}
           onClick={onDismiss}
           className={cn(
-            "-my-1 -mr-1 inline-flex size-9 shrink-0 items-center justify-center rounded-full text-foreground/70 motion-safe:transition-colors motion-safe:duration-reveal-fade motion-safe:ease-flow hover:bg-foreground/10 hover:text-foreground active:bg-foreground/15",
+            "-my-1 -mr-1 inline-flex size-9 shrink-0 items-center justify-center rounded-full text-foreground/70 motion-safe:transition-colors motion-safe:duration-press motion-safe:ease-flow hover:bg-foreground/10 hover:text-foreground active:bg-foreground/15",
             focusRing,
           )}
         >

@@ -82,6 +82,7 @@
 
 @theme static {
   --ease-flow: cubic-bezier(0.3, 0.85, 0.25, 1);
+  --transition-duration-press: 150ms;
   --transition-duration-stretch-lead: 200ms;
   --transition-duration-stretch-trail: 380ms;
   --transition-duration-toggle-lead: 220ms;
@@ -138,6 +139,41 @@
   --color-field: var(--field);
   --color-well: var(--well);
   --color-tint: var(--tint);
+}
+
+@property --edge-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --edge-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@utility scroll-fade-x {
+  overflow-x: auto;
+  scrollbar-width: thin;
+
+  @supports (animation-timeline: scroll()) {
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent, #000 var(--edge-fade-start), #000 calc(100% - var(--edge-fade-end)), transparent);
+    animation: edge-fade-start 1ms linear both, edge-fade-end 1ms linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0px 40px, calc(100% - 40px) 100%;
+  }
+}
+
+@keyframes edge-fade-start {
+  from { --edge-fade-start: 0px; }
+  to { --edge-fade-start: 40px; }
+}
+
+@keyframes edge-fade-end {
+  from { --edge-fade-end: 40px; }
+  to { --edge-fade-end: 0px; }
 }
 
 @keyframes hold-tremor {
