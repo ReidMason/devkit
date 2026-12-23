@@ -4,9 +4,9 @@ import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
 
 const trackColor = {
-  primary: "data-[state=checked]:bg-primary",
-  secondary: "data-[state=checked]:bg-muted-foreground",
-  destructive: "data-[state=checked]:bg-destructive",
+  primary: "before:bg-primary",
+  secondary: "before:bg-muted-foreground",
+  destructive: "before:bg-destructive",
 } as const;
 
 export type ToggleProps = Omit<ComponentProps<typeof Switch.Root>, "color" | "children" | "asChild"> & {
@@ -38,7 +38,9 @@ export function Toggle({
       id={controlId}
       disabled={disabled}
       className={cn(
-        "group relative inline-flex shrink-0 cursor-pointer items-center rounded-full bg-input shadow-[inset_0_1px_3px_color-mix(in_oklab,var(--foreground)_35%,transparent)] disabled:cursor-not-allowed disabled:opacity-60 motion-safe:transition-colors motion-safe:duration-300",
+        "group relative inline-flex shrink-0 cursor-pointer items-center rounded-full bg-input disabled:cursor-not-allowed disabled:opacity-60",
+        "before:absolute before:inset-0 before:rounded-full motion-safe:before:transition-[clip-path] motion-safe:before:duration-toggle-fill motion-safe:before:ease-flow",
+        "before:[clip-path:circle(0rem_at_0.875rem_50%)] data-[state=checked]:before:[clip-path:circle(2.5rem_at_calc(100%-0.875rem)_50%)]",
         focusRing,
         trackColor[color],
         !label && className,
@@ -49,9 +51,9 @@ export function Toggle({
         className={cn(
           "pointer-events-none absolute inset-y-(--toggle-inset) rounded-full bg-thumb dark:data-[state=checked]:bg-background shadow-[0_1px_3px_color-mix(in_oklab,var(--foreground)_40%,transparent)]",
           // the leading edge moves faster than the trailing one, which stretches the thumb mid-flip without leaving the track
-          "motion-safe:[transition-property:left,right,background-color] motion-safe:ease-[cubic-bezier(0.25,1,0.5,1)]",
-          "data-[state=checked]:left-[calc(var(--toggle-inset)+var(--toggle-travel))] data-[state=checked]:right-(--toggle-inset) motion-safe:data-[state=checked]:[transition-duration:350ms,200ms] motion-safe:group-active:not-group-disabled:data-[state=checked]:left-[calc(var(--toggle-inset)+var(--toggle-travel)-var(--toggle-squeeze))]",
-          "data-[state=unchecked]:left-(--toggle-inset) data-[state=unchecked]:right-[calc(var(--toggle-inset)+var(--toggle-travel))] motion-safe:data-[state=unchecked]:[transition-duration:200ms,350ms] motion-safe:group-active:not-group-disabled:data-[state=unchecked]:right-[calc(var(--toggle-inset)+var(--toggle-travel)-var(--toggle-squeeze))]",
+          "motion-safe:[transition-property:left,right,background-color] motion-safe:ease-flow",
+          "data-[state=checked]:left-[calc(var(--toggle-inset)+var(--toggle-travel))] data-[state=checked]:right-(--toggle-inset) motion-safe:data-[state=checked]:[transition-duration:var(--transition-duration-toggle-trail),var(--transition-duration-toggle-lead),var(--transition-duration-toggle-fill)] motion-safe:group-active:not-group-disabled:data-[state=checked]:left-[calc(var(--toggle-inset)+var(--toggle-travel)-var(--toggle-squeeze))]",
+          "data-[state=unchecked]:left-(--toggle-inset) data-[state=unchecked]:right-[calc(var(--toggle-inset)+var(--toggle-travel))] motion-safe:data-[state=unchecked]:[transition-duration:var(--transition-duration-toggle-lead),var(--transition-duration-toggle-trail),var(--transition-duration-toggle-fill)] motion-safe:group-active:not-group-disabled:data-[state=unchecked]:right-[calc(var(--toggle-inset)+var(--toggle-travel)-var(--toggle-squeeze))]",
         )}
       />
     </Switch.Root>
