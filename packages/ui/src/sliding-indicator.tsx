@@ -1,7 +1,10 @@
 import { useLayoutEffect, useRef } from "react";
 import { cn } from "./cn";
 
-export function useSlidingIndicator<T extends HTMLElement>(activeSelector: string) {
+type OnMove = (active: HTMLElement, changed: boolean) => void;
+
+/** `onMove` runs when the active item is first measured, resized or replaced; `changed` is true only when it was replaced. */
+export function useSlidingIndicator<T extends HTMLElement>(activeSelector: string, onMove?: OnMove) {
   const ref = useRef<T>(null);
 
   useLayoutEffect(() => {
@@ -32,7 +35,9 @@ export function useSlidingIndicator<T extends HTMLElement>(activeSelector: strin
         enableTransition();
       }
       for (const [name, value] of changes) root.style.setProperty(name, value);
+      const changed = measured !== null && active !== measured;
       measured = active;
+      if (active && (changed || changes.length > 0)) onMove?.(active, changed);
     };
     update();
     enableTransition();
@@ -48,7 +53,7 @@ export function useSlidingIndicator<T extends HTMLElement>(activeSelector: strin
       mutations.disconnect();
       sizes?.disconnect();
     };
-  }, [activeSelector]);
+  }, [activeSelector, onMove]);
 
   return ref;
 }

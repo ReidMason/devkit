@@ -46,8 +46,23 @@ export function SidebarBrand({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
+const fadeWidth = 40;
+
+// Scrolls only the nav, because scrollIntoView would also move the page.
+function bringIntoView(item: HTMLElement, changed: boolean) {
+  const nav = item.closest<HTMLElement>("[data-slot=sidebar-nav]");
+  if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+  const start = item.offsetLeft - nav.scrollLeft;
+  if (start >= fadeWidth && start + item.offsetWidth <= nav.clientWidth - fadeWidth) return;
+  const smooth = changed && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  nav.scrollTo({
+    left: item.offsetLeft - (nav.clientWidth - item.offsetWidth) / 2,
+    behavior: smooth ? "smooth" : "instant",
+  });
+}
+
 export function SidebarNav({ className, children, ref, ...props }: ComponentProps<"nav">) {
-  const navRef = useSlidingIndicator<HTMLElement>('[aria-current="page"]');
+  const navRef = useSlidingIndicator<HTMLElement>('[aria-current="page"]', bringIntoView);
   return (
     <nav
       data-slot="sidebar-nav"
