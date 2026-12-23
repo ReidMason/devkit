@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -135,5 +135,28 @@ describe("Sheet", () => {
     expect(screen.getByRole("dialog", { name: "Controlled" })).toBeInTheDocument();
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("returns focus to the button that opened it when there is no SheetTrigger", async () => {
+    function Controlled() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button onClick={() => setOpen(true)}>View billing</button>
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetContent>
+              <SheetTitle>billing</SheetTitle>
+              <SheetDescription>Owned by Sam</SheetDescription>
+              <input aria-label="Region" autoFocus />
+            </SheetContent>
+          </Sheet>
+        </>
+      );
+    }
+    const { user } = setup(<Controlled />);
+    await user.click(screen.getByRole("button", { name: "View billing" }));
+    expect(screen.getByRole("textbox", { name: "Region" })).toHaveFocus();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.getByRole("button", { name: "View billing" })).toHaveFocus());
   });
 });

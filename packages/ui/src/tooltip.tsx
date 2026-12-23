@@ -1,6 +1,7 @@
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
+import { overlayMotion } from "./overlay";
 
 export const TooltipProvider = TooltipPrimitive.Provider;
 
@@ -42,7 +43,7 @@ export function Tooltip({
           {...props}
           className={cn(
             "z-50 max-w-64 origin-(--radix-tooltip-content-transform-origin) rounded-md bg-foreground px-2.5 py-1.5 text-xs leading-snug text-balance text-background",
-            "motion-safe:data-[state=delayed-open]:animate-[overlay-in_150ms_ease-out] motion-safe:data-[state=instant-open]:animate-[overlay-in_150ms_ease-out] motion-safe:data-[state=closed]:animate-[overlay-out_100ms_ease-in]",
+            overlayMotion,
             className,
           )}
         >

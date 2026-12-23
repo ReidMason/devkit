@@ -201,7 +201,7 @@ Depth is mostly tonal: a white surface on a tinted page needs no outline.
 
 ### Named Rules
 **The Planes Not Outlines Rule.** Surfaces separate by tone and Lift, never by a border. Borders are for things you type into or choose, and hairlines are for dividing rows inside a surface.
-**The Shared Surface Rule.** Overlays use `overlaySurface`, `overlayMotion` and `menuItem` from `overlay.ts`; form controls use `controlSurface` and `controlSize` from `control.ts`. New components reuse them rather than restyling.
+**The Shared Surface Rule.** Overlays use `overlaySurface`, `overlayMotion` (`overlaySlide` for sheets), `overlayScrim` and `menuItem` from `overlay.ts`; form controls use `controlSurface` and `controlSize` from `control.ts`. New components reuse them rather than restyling.
 
 ## Shapes
 Everything is rounded, and size sets how much. Buttons, chips, badges, nav items, tracks and selections are full pills. Inputs use 14px, wells 20px, toasts 22px, cards, lists and tables 24px, and dialogs and the sidebar 28px. A dialog that docks to the bottom on mobile squares its lower corners. `--radius` (1rem) drives the scale.
@@ -220,7 +220,7 @@ Motion explains where something went or came from. Durations and curves are toke
 - **Stretch** (leading edge 200ms, trailing edge 380ms): nav, tabs and segmented selections. The leading edge sets off first, so the shape stretches and then gathers itself. It is one solid block throughout, with no blob or tail.
 - **Toggle** (thumb 220ms and 320ms, colour 300ms): the thumb stretches across while colour floods out from it.
 - **Toast** (in 400ms, content fades in after 170ms; out 200ms): a small pill rises, then widens into the toast.
-- **Overlay** (in 240ms, out 150ms): a fade with a 3% scale and 6px rise. Dialogs stay quiet.
+- **Overlay** (in 240ms, out 150ms): a fade with a 3% scale and 6px rise. Closing part-way through opening carries on from where it is. Dialogs stay quiet.
 - **Reveal** (height 300ms, fade 220ms): field errors, filtered rows and collapsible content open and close; neighbours slide instead of jumping.
 - **Tick** (200ms): a checkbox tick draws in and a radio dot scales in.
 - **Droplets** (spinner turn 1.7s, indeterminate pass 2.2s): slow and continuous while waiting.
@@ -265,7 +265,7 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 ### Overlays
 **Dialog, ConfirmDialog.** Overlay surface over a 55% black scrim; hairline-separated header and footer, only the body scrolls. Sizes sm/md/lg; below `sm` it becomes a bottom-anchored sheet. 28px radius, Overlay motion, no bounce. `dismissible={false}` disables Escape and outside click; ConfirmDialog sets it for destructive tone and while loading, supports async `onConfirm` with a loading button, and can swap the confirm button for HoldToDelete.
 
-**Sheet.** A Dialog-based panel from the right, left, top or bottom, sliding in 250ms with a scrim. Its content stays in place until the close animation ends. Sticky footer that respects the safe area, 40px close button, decorative drag handle on the bottom side. Use a Sheet for secondary tasks that keep page context and a Dialog for blocking decisions. Always give it a title.
+**Sheet.** A Dialog-based panel from the right, left, top or bottom, sliding with the Overlay timing over the same scrim. The corners facing the page are 28px; a full-width side sheet on mobile is square. Its content stays in place until the close animation ends, so keep what it shows in state separately from `open`. Sticky footer that respects the safe area, 40px close button, decorative drag handle on the bottom side. Use a Sheet for secondary tasks that keep page context and a Dialog for blocking decisions. Always give it a title.
 
 **Tooltip, Popover.** Tooltip is inverted (`foreground` on `background`), short and non-interactive, opening on hover and keyboard focus. Disabled triggers need a focusable wrapper. Popover is an overlay surface (`w-72`, `p-4`) for richer content; focus moves in and returns to the trigger.
 
