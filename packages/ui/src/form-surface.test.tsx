@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { Checkbox, Input, RadioGroup, RadioItem, Select, SelectTrigger, SelectValue, Textarea } from "./index";
 import { applyStyles, outline, shadows } from "./test-styles";
-import { parse, ratio, resolveTheme, themes, type Rgb, type Theme } from "./test-theme";
+import { blend, parse, ratio, resolveTheme, themes, type Rgb, type Theme } from "./test-theme";
 
 const selectTrigger = (props: { "aria-invalid"?: boolean }) => (
   <Select>
@@ -79,7 +79,7 @@ it("dims a disabled checkbox like the other controls", async () => {
 
 function over(theme: Theme, token: string, under: Rgb): Rgb {
   const { rgb, alpha } = parse(theme[token]);
-  return rgb.map((v, i) => v * alpha + under[i] * (1 - alpha)) as Rgb;
+  return blend(rgb, alpha, under);
 }
 
 describe.each(themes)("form edges in %s mode at hue %s", (_mode, _hue, theme) => {

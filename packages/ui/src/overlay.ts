@@ -16,7 +16,6 @@ export const overlayMotion = cn(
   "motion-safe:data-[state=closed]:opacity-0 motion-safe:data-[state=closed]:[scale:0.97] motion-safe:data-[state=closed]:[translate:0_6px]",
 );
 
-/** Slides in from the edge given by `--slide-from`. */
 export const overlaySlide = cn(
   overlayTiming,
   "motion-safe:transition-[translate] motion-safe:starting:[translate:var(--slide-from)] motion-safe:data-[state=closed]:[translate:var(--slide-from)]",

@@ -1,6 +1,5 @@
 import { compile, optimize } from "@tailwindcss/node";
 
-/** Compiles the theme for the classes currently in the document, so tests can read real computed styles. */
 export async function applyStyles(): Promise<void> {
   const compiler = await compile('@import "tailwindcss";\n@import "./theme.css";', {
     base: `${process.cwd()}/src`,
@@ -16,7 +15,7 @@ export async function applyStyles(): Promise<void> {
 
 const transparent = /^(?:transparent|rgba\(\d+, \d+, \d+, 0\)|.* \/ 0\))$/;
 
-/** The painted layers of a box-shadow, without the empty ones Tailwind always emits. */
+// Tailwind always emits empty shadow layers, so they are dropped here.
 export function shadows(el: Element): string[] {
   return getComputedStyle(el)
     .boxShadow.split(/, (?=(?:rgb|okl|color|#|inset|\d))(?![^(]*\))/)
