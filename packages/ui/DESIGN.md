@@ -148,8 +148,8 @@ One deep ink on quiet, faintly tinted neutrals. Primary and every neutral derive
 - **Page** (oklch(0.955 0.009 325); dark oklch(0.15 0.01 325)): the tinted canvas that lets white surfaces stand out.
 - **Surface** (`card`: oklch(1 0 0); dark oklch(0.2 0.013 325)): cards, lists, tables and the sidebar.
 - **Well** (oklch(0.962 0.009 325); dark oklch(0.25 0.017 325)): an area set into a surface, such as an empty state.
-- **Ink Text** (`foreground`: oklch(0.2 0.025 325); dark oklch(0.95 0.008 325)) and **Quiet Text** (`muted-foreground`: oklch(0.47 0.022 325); dark oklch(0.71 0.02 325)).
-- **Muted** (oklch(0.94 0.01 325); dark oklch(0.245 0.014 325)): slider and segmented control tracks. **Accent** (oklch(0.925 0.02 325); dark oklch(0.3 0.025 325)): hover fills and progress tracks.
+- **Ink Text** (`foreground`: oklch(0.2 0.025 325); dark oklch(0.95 0.008 325)) and **Quiet Text** (`muted-foreground`: oklch(0.47 0.022 325); dark oklch(0.73 0.02 325)).
+- **Muted** (oklch(0.94 0.01 325); dark oklch(0.245 0.014 325)): slider and segmented control tracks. **Accent** (oklch(0.925 0.02 325); dark oklch(0.325 0.025 325)): hover fills and progress tracks.
 - **Tint** (oklch(0.89 0.045 325); dark oklch(0.35 0.055 325)): droplet artwork only.
 - **Hairline** (`border`: oklch(0.9 0.01 325); dark white at 9%): dividers inside a surface. **Input Edge** (`input`: oklch(0.6 0.02 325); dark white at 35%): the boundary of form controls, outline buttons and slider tracks, at 3:1 or better.
 - `field` is white in light and the page colour in dark, so inputs read as a clean well.
@@ -158,7 +158,7 @@ One deep ink on quiet, faintly tinted neutrals. Primary and every neutral derive
 - **Alarm Red** (oklch(0.48 0.185 27); dark oklch(0.68 0.2 25)), **Go Green** (oklch(0.52 0.119 150); dark oklch(0.7 0.136 150)), **Caution Amber** (oklch(0.8 0.141 80); dark oklch(0.82 0.132 80)) and **Signal Cyan** (oklch(0.5 0.111 230); dark oklch(0.72 0.102 230)). They never follow the theme hue.
 
 ### Overlay
-- **Popover** (oklch(1 0 0); dark oklch(0.25 0.018 325)): menus, selects, popovers, dialogs, sheets and toasts.
+- **Popover** (oklch(1 0 0); dark oklch(0.28 0.018 325)): menus, selects, popovers, dialogs, sheets and toasts. In dark it is lighter than every surface it can cover, including muted list and table headers, so tone alone marks its edge.
 
 Tinted status surfaces never put status-coloured text on a tint. They mix the status token 10-18% into the surface for the fill and 35-55% into `foreground` for text and icons.
 
@@ -189,7 +189,7 @@ Use `Heading`, `Text`, `Eyebrow`, `InlineCode`, `TextLink` and `Prose` rather th
 ## Layout
 Controls use fixed heights: sm 32px, md 40px, lg 48px (16px text, others 14px), icon 40px square. Spacing follows the Tailwind 4px scale. Cards pad 24px and sit 16px apart. Components size themselves and leave page layout to the consuming app.
 
-From 768px the Sidebar floats 12px from the window edge; below that it becomes a top bar. Anything that scrolls sideways (mobile nav, tabs) fades 40px at the edge that has more to show.
+From 768px the Sidebar floats 12px from the window edge; below that it becomes a top bar. The current item is always brought into view there, without scrolling the page. Anything that scrolls sideways (mobile nav, tabs) fades 40px at the edge that has more to show; without scroll-driven animation, as in Firefox, the edge is plain and a thin scrollbar shows instead.
 
 ## Elevation & Depth
 Depth is mostly tonal: a white surface on a tinted page needs no outline.
@@ -197,7 +197,7 @@ Depth is mostly tonal: a white surface on a tinted page needs no outline.
 **Shadow Vocabulary**
 - **Lift** (`0 1px 1px` at 5%, `0 10px 24px -18px` at 22%, both in a dark theme-hue neutral): cards and the sidebar in light mode. None in dark, where tone does the work.
 - **Overlay** (`0 10px 30px -8px` at 35% black): menus, dialogs, sheets and toasts.
-- **Thumb** (`0 1px 3px` at 40% foreground): Toggle and Slider thumbs.
+- **Thumb** (`0 1px 3px` at 40% black): Toggle and Slider thumbs, the same in light and dark so it never turns into a pale halo.
 
 ### Named Rules
 **The Planes Not Outlines Rule.** Surfaces separate by tone and Lift, never by a border. Borders are for things you type into or choose, and hairlines are for dividing rows inside a surface.
@@ -206,7 +206,7 @@ Depth is mostly tonal: a white surface on a tinted page needs no outline.
 ## Shapes
 Everything is rounded, and size sets how much. Buttons, chips, badges, nav items, tracks and selections are full pills. Inputs use 14px, wells 20px, toasts 22px, cards, lists and tables 24px, and dialogs and the sidebar 28px. A dialog that docks to the bottom on mobile squares its lower corners. `--radius` (1rem) drives the scale.
 
-**The Droplet.** Circles that bud, merge and split are the signature form. A whole drop is calm, a budding drop is under strain and a split drop has come apart. Use it for Spinner, indeterminate Progress, StatusDot and EmptyState artwork, and nowhere else.
+**The Droplet.** Circles that bud, merge and split are the signature form. A whole drop is calm, a budding drop is under strain and a split drop has come apart. Use it for Spinner, indeterminate Progress, StatusDot and EmptyState artwork, and nowhere else. Browsers without the SVG merge filter show plain circles.
 
 ### Named Rules
 **The Square Check Rule.** Checkbox keeps a fixed 6px radius whatever `--radius` is, so it can never be mistaken for a radio.
@@ -215,18 +215,20 @@ Everything is rounded, and size sets how much. Buttons, chips, badges, nav items
 ## Motion
 Motion explains where something went or came from. Durations and curves are tokens, not per-component values.
 
-- **Flow** (`cubic-bezier(0.3, 0.85, 0.25, 1)`): the shared curve. It settles without overshoot.
-- **Press** (150ms): button press-in, and hover or selected colour changes on buttons, chips and the slider thumb.
+- **Flow** (`cubic-bezier(0.3, 0.85, 0.25, 1)`): the shared curve. It settles without overshoot. Exits use the standard `ease-in`.
+- **Press** (150ms): button press-in, and hover or selected colour changes on buttons, chips, links and the slider thumb.
 - **Stretch** (leading edge 200ms, trailing edge 380ms): nav, tabs and segmented selections. The leading edge sets off first, so the shape stretches and then gathers itself. It is one solid block throughout, with no blob or tail.
 - **Toggle** (thumb 220ms and 320ms, colour 300ms): the thumb stretches across while colour floods out from it.
 - **Toast** (in 400ms, content fades in after 170ms; out 200ms): a small pill rises, then widens into the toast.
 - **Overlay** (in 240ms, out 150ms): a fade with a 3% scale and 6px rise. Closing part-way through opening carries on from where it is. Dialogs stay quiet.
-- **Reveal** (height 300ms, fade 220ms): field errors, filtered rows and collapsible content open and close; neighbours slide instead of jumping.
+- **Reveal** (height 300ms, fade 220ms): field errors, filtered rows and collapsible content open and close; neighbours slide instead of jumping. SwapFade and a loaded Avatar image use the same timing.
 - **Tick** (200ms): a checkbox tick draws in and a radio dot scales in.
-- **Droplets** (spinner turn 1.7s, indeterminate pass 2.2s): slow and continuous while waiting.
-- **Theme change** (620ms, `cubic-bezier(0.65, 0, 0.35, 1)`): light and dark both open as a circle from the control that was pressed. It has its own curve so the circle gathers pace slowly enough to follow. A hue change blends over 700ms.
+- **Hold** (pop 450ms, tremor 70ms per shake): HoldToDelete only.
+- **Droplets** (spinner turn 1.7s; indeterminate pass 2.2s, second droplet 440ms behind, each droplet with its own curve): slow and continuous while waiting. The two passes overlap so the track is never empty.
+- **Shimmer** (1.6s): the Skeleton sweep.
+- **Theme change** (620ms, `cubic-bezier(0.65, 0, 0.35, 1)`): light and dark both open as a circle from the control that was pressed. It has its own curve so the circle gathers pace slowly enough to follow. A hue change blends over 700ms because `--theme-hue` is a registered number that transitions on the root.
 
-Sliders follow the pointer with no delay. Buttons only press in by 3%. Cards, forms and tables have no liquid motion.
+Sliders follow the pointer with no delay. Buttons only press in by 3%, and not at all when they open an overlay, so the overlay is placed against a still button. Cards, forms and tables have no liquid motion.
 
 ### Named Rules
 **The No Pop-In Rule.** Anything that appears, disappears or moves gets a transition, both ways.
@@ -234,13 +236,13 @@ Sliders follow the pointer with no delay. Buttons only press in by 3%. Cards, fo
 
 ## Components
 ### Buttons
-Solid pills. Six variants: primary, secondary, destructive (filled), outline, ghost, link. Secondary carries a 1px border (secondary-foreground at 50%) so it reads on the page. Hover shifts the fill to 90% (secondary 80%) opacity, or to the accent tone for outline and ghost. Pressed goes one step deeper (primary, destructive 80%; secondary 70%; outline and ghost a 15% accent-foreground wash), with a 3% press-in scale (motion-safe only). `loading` swaps the label for the droplet spinner at the same width, disables the button and sets `aria-busy`; it cannot combine with `asChild`. Focus shows a 2px ring in the ring colour. Disabled drops to 60% opacity with a not-allowed cursor. Sizes: sm, md, lg, icon. Defaults to `type="button"`.
+Solid pills. Six variants: primary, secondary, destructive (filled), outline, ghost, link. Secondary carries a 1px border (secondary-foreground at 50%) so it reads on the page. Hover shifts the fill to 90% (secondary 80%) opacity, or to the accent tone for outline and ghost. Pressed goes one step deeper (primary, destructive 80%; secondary 70%; outline and ghost a 15% accent-foreground wash), with a 3% press-in scale (motion-safe only). A button that opens a menu, popover, dialog or sheet (`aria-haspopup`) changes colour but keeps its size. `loading` swaps the label for the droplet spinner at the same width, disables the button and sets `aria-busy`; it cannot combine with `asChild`. Focus shows a 2px ring in the ring colour. Disabled drops to 60% opacity with a not-allowed cursor. Sizes: sm, md, lg, icon. Defaults to `type="button"`.
 
 ### Toggle
 A Radix Switch (`role="switch"`) pill, fixed at 48×28px; `className` cannot resize it, and thumb offsets come from CSS variables (`--toggle-inset`, `--toggle-travel`, `--toggle-squeeze`). It submits `name`/`value` in native forms. The checked track takes the chosen colour (primary, secondary, destructive); `secondary` uses `muted-foreground` so the on track stays visible against the page. Disabled drops to 60% opacity, matching Button. The thumb stretches while pressed and flips with the Toggle timing, and the checked colour floods out from it. Focus shows a 2px ring with a background offset. Optional `label` and `description` sit beside the switch like Checkbox: the label (14px, weight 500) toggles it, the muted description is linked by `aria-describedby`, and a disabled toggle dims both to 60%.
 
 ### HoldToDelete (signature)
-A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm, md, lg). A fill slides across while held, an optional tremor adds a 0.5px shake, and completion plays a pop (scale 0.97 to 1.02 to 1) with a ring pulse. A visually hidden `hint` (default "Hold to confirm") is linked with `aria-describedby`. While held, by pointer or keyboard, the label swaps to `holdingLabel` (default "Release to cancel"), stacked with the resting label in one grid cell so width never changes, and mirrored in the inverted fill layer. It is visual only (`aria-hidden`), so the accessible name and hint stay stable. The hint renders as a sibling `sr-only` span after the button, so it adds a node next to the button in layout wrappers.
+A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm, md, lg). At rest it is an opaque 15% destructive tint, or the plain card colour inside a danger Card, so its text keeps 4.5:1 on any surface. A fill slides across while held, an optional tremor adds a 0.5px shake, and completion plays a pop (scale 0.97 to 1.02 to 1) with a ring pulse. A visually hidden `hint` (default "Hold to confirm") is linked with `aria-describedby`. While held, by pointer or keyboard, the label swaps to `holdingLabel` (default "Release to cancel"), stacked with the resting label in one grid cell so width never changes, and mirrored in the inverted fill layer. It is visual only (`aria-hidden`), so the accessible name and hint stay stable. The hint renders as a sibling `sr-only` span after the button, so it adds a node next to the button in layout wrappers.
 
 ### Forms
 **Input, Textarea, Field.** Clean wells with an Input Edge border, 14px radius, 2px focus ring, heights sm/md/lg (32/40/48px). `invalid` gives a destructive border and `aria-invalid`; `readOnly` goes flat on a muted fill; disabled drops to 60%. `leading`/`trailing` adornments (icon, unit, button) sit inside a shell that carries the surface, with the ring on `focus-within`. `Textarea` has `autoGrow`. `Field` wires label, hint and error to the control (`htmlFor`, `aria-describedby`, `aria-invalid`, required marker) through context; one control per Field. Errors open and close with Reveal.
@@ -249,7 +251,7 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 
 **Select.** Trigger matches Input (same sizes, radius, `aria-invalid`), not Button, with a chevron that rotates on open. Content is an overlay with scroll buttons, collision handling and trigger-width sizing; selected item shows a primary check on the right.
 
-**Slider.** Single or range. An 8px muted track with an Input Edge outline and a solid ink fill, a plain round thumb that scales to 110% while pressed, a 44px touch height, optional value bubble and ticks, and `color` matching Toggle. The fill follows the pointer with no delay or swelling. Horizontal only.
+**Slider.** Single or range. An 8px muted track with an Input Edge outline and a solid ink fill, a plain round thumb that scales to 110% while pressed, a 44px touch height, optional ticks and value bubble (inverted like Tooltip), and `color` matching Toggle. The fill follows the pointer with no delay or swelling. Horizontal only.
 
 ### Feedback
 **Badge, StatusDot.** Badges are flat pills, h-5 or h-6. `subtle` tints the status token with a 1px mixed border and keeps 4.5:1 text; `solid` uses the token with its foreground. Removable badges carry a labelled X. StatusDot uses the droplet so health never relies on colour alone: a whole drop for success, info and neutral, a budding drop for warning, a split drop for destructive. `pulse` pings, motion-safe. It must still be paired with text or an `aria-label`.
@@ -260,7 +262,7 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 
 **Progress, Spinner, Skeleton.** Progress is a pill track with a solid fill and `tone` primary, success, warning or destructive; with no `value`, two droplets run along the track, merging and splitting. Spinner is two `currentColor` droplets orbiting, joining and parting (Button uses it). Skeleton is a muted block with a soft shimmer, static under reduced motion.
 
-**SwapFade.** Wraps content that follows a selection (a detail panel, a tab body). When `swapKey` changes it remounts and fades in while rising 4px over 350ms; motion-safe only.
+**SwapFade.** Wraps content that follows a selection (a detail panel, a tab body). When `swapKey` changes it remounts and fades in while rising 4px with the Reveal timing; motion-safe only.
 
 ### Overlays
 **Dialog, ConfirmDialog.** Overlay surface over a 55% black scrim; hairline-separated header and footer, only the body scrolls. Sizes sm/md/lg; below `sm` it becomes a bottom-anchored sheet. 28px radius, Overlay motion, no bounce. `dismissible={false}` disables Escape and outside click; ConfirmDialog sets it for destructive tone and while loading, supports async `onConfirm` with a loading button, and can swap the confirm button for HoldToDelete.
@@ -269,12 +271,12 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 
 **Tooltip, Popover.** Tooltip is inverted (`foreground` on `background`), short and non-interactive, opening on hover and keyboard focus. Disabled triggers need a focusable wrapper. Popover is an overlay surface (`w-72`, `p-4`) for richer content; focus moves in and returns to the trigger.
 
-**DropdownMenu.** Same surface as Select. 36px items with an accent highlight, a 16px gutter for check and radio indicators, right-aligned mono shortcuts, submenus, and a destructive tone (14% destructive tint). Works with `Button asChild`, including icon buttons.
+**DropdownMenu.** Same surface as Select. 36px items with an accent highlight, a 16px gutter for check and radio indicators, right-aligned mono shortcuts, submenus, and a destructive tone (highlight: 14% destructive tint, with text mixed 55% into `foreground`). Works with `Button asChild`, including icon buttons.
 
 ### Structure
-**Card.** A solid `bg-card` surface with a 24px radius, Lift and no outline; density through `--card-pad` (md 24px, sm 16px). Variants: default, muted, interactive (accent hover, `asChild` link or button), selected (2px inset primary ring and 5% tint; consumers add `aria-pressed` or `aria-current`) and danger (destructive hairlines between rows). Header is a two-column grid with a top-right `CardAction`.
+**Card.** A solid `bg-card` surface with a 24px radius, Lift and no outline; density through `--card-pad` (md 24px, sm 16px). Variants: default, muted, interactive (accent hover, `asChild` link or button), selected (2px inset primary ring and 5% tint; consumers add `aria-pressed` or `aria-current`) and danger (a flat 10% destructive tint with destructive hairlines between rows, so a single row still reads as danger). Header is a two-column grid with a top-right `CardAction`.
 
-**Sidebar.** A floating card-coloured panel (28px radius, 12px from the window edge) with a brand, nav and footer. The current item is one solid ink pill that stretches to the next item. Below 768px it is a top bar whose nav scrolls sideways with faded edges.
+**Sidebar.** A floating card-coloured panel (28px radius, 12px from the window edge) with a brand, nav and footer. The current item is one solid ink pill that stretches to the next item. Below 768px it is a top bar whose nav scrolls sideways with faded edges and keeps the current item in view.
 
 **Tabs, SegmentedControl.** Tabs have a hairline under the list and a 3px rounded ink underline that stretches to the next tab; triggers are 44px, the list scrolls with faded edges, and `count` shows a pill. SegmentedControl is a muted pill track with no outline and a solid ink pill that stretches; 2 to 5 options, sm/md/lg, native form value.
 
@@ -291,7 +293,7 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 **DescriptionList.** Semantic `dl` of label/value pairs on a grid: muted `dt` terms, foreground `dd` details, baseline-aligned with a 12px column and 6px row gap. `columns` sets term/detail pairs per row (default 1).
 
 ### Small parts
-**Kbd** is a flat keycap with a 2px bottom edge and mono text; `KbdGroup` lays out combos. **Separator** is a 1px hairline, decorative by default, with an optional centred label. **Avatar** shows initials until an image loads, with a background picked deterministically from the name among five theme-token mixes (primary and the status colours); `AvatarGroup` overlaps by 8px and shows `+N`.
+**Kbd** is a flat keycap with a 2px bottom edge and mono text; `KbdGroup` lays out combos. **Separator** is a 1px hairline, decorative by default, with an optional centred label. **Avatar** shows initials until an image loads, with a background picked deterministically from the name among five opaque theme-token mixes (primary and the status colours) and no outline; `AvatarGroup` overlaps by 8px and shows `+N`. **InlineCode** is mono text on a 7% foreground fill, with no outline.
 
 ## Accessibility
 Targets WCAG 2.1 AA, enforced by computed-contrast tests in `src/contrast.test.tsx` for light and dark: 4.5:1 for text (rest, hover and pressed, resting and filled HoldToDelete), 3:1 for control boundaries and Toggle tracks and thumb. Subtle badges, alerts and toast icons are checked with the same colour mixing used in CSS (`badge-contrast.test.tsx` and `contrast.test.tsx`). Disabled controls are WCAG-exempt but must keep at least 2:1; the loading spinner must keep 3:1 against its fill. Known gaps: the amber StatusDot and the warning Progress fill sit below 3:1 against the page, so they must be paired with text or a boundary. The themed tokens are checked at several hues, not only plum, because contrast shifts with hue. White surfaces on the page sit near 1.15:1, which is fine for grouping but never enough to mark a control or a state. Pressed fills darken the page-blended colour, so primary and destructive tokens sit far enough from their foregrounds to hold 4.5:1 at 80%; dark foregrounds on those fills are pure black. Dark destructive uses dark text, like the other dark fills.
@@ -314,9 +316,3 @@ Targets WCAG 2.1 AA, enforced by computed-contrast tests in `src/contrast.test.t
 - **Don't** use a pastel tint alone to show what is selected.
 - **Don't** add a second brand colour or a second typeface.
 - **Don't** use status-coloured text on a status tint; mix the token into `foreground` instead.
-
-## Implementation Status
-This document is the target. `theme.css` has the colours, radii and motion tokens, but the components keep their previous outlined shapes and motion until they are updated to match. The `Refined` variant on the `prototype/ui-directions` branch shows the intended result.
-
-Still to settle during that work:
-- **Browsers:** Droplets are done: Spinner, Progress and StatusDot are tested in Chromium, Firefox and WebKit, and show plain circles where the SVG merge filter isn't supported. Edge fades (`scroll-fade-x`) are done: without scroll-driven animation, as in Firefox, the edge is plain and a thin scrollbar shows instead.

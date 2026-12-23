@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T00:00:00Z",
+  "generatedAt": "2026-12-23T00:00:00Z",
   "title": "Design System: @reidmason/ui",
   "extensions": {
     "colorMeta": {
@@ -299,8 +299,8 @@
       },
       {
         "name": "thumb",
-        "value": "0 1px 3px color-mix(in oklab, var(--foreground) 40%, transparent)",
-        "purpose": "Toggle and Slider thumbs."
+        "value": "0 1px 3px rgb(0 0 0 / 40%)",
+        "purpose": "Toggle and Slider thumbs, the same in light and dark."
       }
     ],
     "motion": [
@@ -308,6 +308,11 @@
         "name": "flow",
         "value": "cubic-bezier(0.3, 0.85, 0.25, 1)",
         "purpose": "Shared curve. Settles without overshoot."
+      },
+      {
+        "name": "press",
+        "value": "150ms",
+        "purpose": "Button press-in, and hover or selected colour changes."
       },
       {
         "name": "stretch",
@@ -327,22 +332,42 @@
       {
         "name": "overlay",
         "value": "240ms in, 150ms out",
-        "purpose": "Dialogs and menus."
+        "purpose": "Dialogs, sheets, menus and popovers."
       },
       {
         "name": "reveal",
         "value": "300ms height, 220ms fade",
-        "purpose": "Errors, filtered rows and collapsible content."
+        "purpose": "Errors, filtered rows, collapsible content, swapped content and loaded images."
+      },
+      {
+        "name": "tick",
+        "value": "200ms",
+        "purpose": "Checkbox tick and radio dot."
+      },
+      {
+        "name": "hold",
+        "value": "450ms pop, 70ms per tremor shake",
+        "purpose": "HoldToDelete."
       },
       {
         "name": "droplets",
-        "value": "1.7s turn, 2.2s pass",
+        "value": "1.7s turn, 2.2s pass with the second droplet 440ms behind",
         "purpose": "Spinner and indeterminate Progress."
       },
       {
+        "name": "shimmer",
+        "value": "1.6s",
+        "purpose": "Skeleton sweep."
+      },
+      {
         "name": "theme-change",
-        "value": "620ms",
+        "value": "620ms cubic-bezier(0.65, 0, 0.35, 1)",
         "purpose": "Circular dark mode reveal."
+      },
+      {
+        "name": "hue-change",
+        "value": "700ms",
+        "purpose": "Blend to a new theme hue."
       }
     ],
     "breakpoints": [
@@ -371,7 +396,7 @@
       "refersTo": "button-secondary",
       "description": "Quieter action beside a primary.",
       "html": "<button class=\"ds-btn-2\">Cancel</button>",
-      "css": ".ds-btn-2{font:500 14px/20px 'Geist Variable',system-ui,sans-serif;height:40px;padding:8px 16px;border:0;border-radius:9999px;background:oklch(0.94 0.012 325);color:oklch(0.25 0.02 325);cursor:pointer;transition:background-color .15s,scale .15s;border:1px solid oklch(0.25 0.02 325 / .5);}.ds-btn-2:hover{background:color-mix(in oklab,oklch(0.94 0.012 325) 90%,transparent)}.ds-btn-2:active{scale:.97}.ds-btn-2:focus-visible{outline:2px solid oklch(0.36 0.125 325);outline-offset:2px}@media(prefers-reduced-motion:reduce){.ds-btn-2{transition:none}.ds-btn-2:active{scale:none}}"
+      "css": ".ds-btn-2{font:500 14px/20px 'Geist Variable',system-ui,sans-serif;height:40px;padding:8px 16px;border:0;border-radius:9999px;background:oklch(0.94 0.012 325);color:oklch(0.25 0.02 325);cursor:pointer;transition:background-color .15s,scale .15s;border:1px solid oklch(0.25 0.02 325 / .5);}.ds-btn-2:hover{background:color-mix(in oklab,oklch(0.94 0.012 325) 80%,transparent)}.ds-btn-2:active{scale:.97}.ds-btn-2:focus-visible{outline:2px solid oklch(0.36 0.125 325);outline-offset:2px}@media(prefers-reduced-motion:reduce){.ds-btn-2{transition:none}.ds-btn-2:active{scale:none}}"
     },
     {
       "name": "Destructive Button",
@@ -387,7 +412,7 @@
       "refersTo": "toggle",
       "description": "Switch whose colour floods out from the thumb.",
       "html": "<button class=\"ds-toggle\" role=\"switch\" aria-checked=\"true\" aria-label=\"Notifications\"><span></span></button>",
-      "css": ".ds-toggle{position:relative;width:48px;height:28px;padding:0;border:0;border-radius:9999px;background:oklch(0.36 0.125 325);cursor:pointer}.ds-toggle span{position:absolute;top:2px;bottom:2px;left:22px;right:2px;border-radius:9999px;background:#fff;box-shadow:0 1px 3px color-mix(in oklab,oklch(0.2 0.025 325) 40%,transparent);transition:left .32s cubic-bezier(0.3,0.85,0.25,1)}.ds-toggle:active span{left:18px}.ds-toggle:focus-visible{outline:2px solid oklch(0.36 0.125 325);outline-offset:2px}@media(prefers-reduced-motion:reduce){.ds-toggle span{transition:none}}"
+      "css": ".ds-toggle{position:relative;width:48px;height:28px;padding:0;border:0;border-radius:9999px;background:oklch(0.36 0.125 325);cursor:pointer}.ds-toggle span{position:absolute;top:2px;bottom:2px;left:22px;right:2px;border-radius:9999px;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / 40%);transition:left .32s cubic-bezier(0.3,0.85,0.25,1)}.ds-toggle:active span{left:18px}.ds-toggle:focus-visible{outline:2px solid oklch(0.36 0.125 325);outline-offset:2px}@media(prefers-reduced-motion:reduce){.ds-toggle span{transition:none}}"
     },
     {
       "name": "Input",
@@ -433,7 +458,7 @@
       "name": "Droplet Spinner",
       "kind": "custom",
       "description": "Two droplets orbit, join and part while something loads.",
-      "html": "<span class=\"ds-spin\" role=\"status\" aria-label=\"Loading\"><svg width=\"0\" height=\"0\" aria-hidden=\"true\"><filter id=\"ds-liquid\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feGaussianBlur stdDeviation=\"1.1\"/><feColorMatrix values=\"1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9\"/></filter></svg><i></i></span>",
+      "html": "<span class=\"ds-spin\" role=\"status\" aria-label=\"Loading\"><svg width=\"0\" height=\"0\" aria-hidden=\"true\"><filter id=\"ds-liquid\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feGaussianBlur stdDeviation=\"1.1\"/><feColorMatrix values=\"1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 5.5 -1.865\"/></filter></svg><i></i></span>",
       "css": ".ds-spin i{position:relative;display:block;width:24px;height:24px;color:oklch(0.36 0.125 325);filter:url(#ds-liquid);animation:ds-turn 1.7s linear infinite}.ds-spin i::before,.ds-spin i::after{content:\"\";position:absolute;inset:25%;border-radius:50%;background:currentColor;animation:ds-a .85s ease-in-out infinite alternate}.ds-spin i::after{scale:.8;animation-name:ds-b}@keyframes ds-turn{to{rotate:360deg}}@keyframes ds-a{from{translate:-62% 0}to{translate:-8% 0}}@keyframes ds-b{from{translate:62% 0}to{translate:8% 0}}@media(prefers-reduced-motion:reduce){.ds-spin i{animation:none}.ds-spin i::before,.ds-spin i::after{animation:none}.ds-spin i::before{translate:-50% 0}.ds-spin i::after{translate:50% 0}}"
     }
   ],
@@ -475,7 +500,7 @@
       },
       {
         "name": "The Shared Surface Rule",
-        "body": "Overlays use `overlaySurface`, `overlayMotion` and `menuItem` from `overlay.ts`; form controls use `controlSurface` and `controlSize` from `control.ts`. New components reuse them rather than restyling.",
+        "body": "Overlays use `overlaySurface`, `overlayMotion` (`overlaySlide` for sheets), `overlayScrim` and `menuItem` from `overlay.ts`; form controls use `controlSurface` and `controlSize` from `control.ts`. New components reuse them rather than restyling.",
         "section": "elevation"
       },
       {
@@ -521,6 +546,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "cb299b687f84ad6bedea10f6cd00836a971e020071c52e94516902fc693056d6"
+    "digest": "2618a89e15aa93fb473ba2b3edce19f752968b1bc6ef495a0213b35b2f6f7a55"
   }
 }

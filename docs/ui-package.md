@@ -91,7 +91,7 @@ From least to most invasive:
    }
    ```
 
-   `--theme-chroma` (default `0.125`) is optional and softens harsh hues such as green. Both only work on the root, because the light theme is resolved there. A `.dark` section inside a light page picks up the hue.
+   `--theme-chroma` (default `0.125`) is optional and softens harsh hues such as green. Both only work on the root, because the light theme is resolved there. A `.dark` section inside a light page picks up the hue. `--theme-hue` must be a plain number: changing it at runtime blends to the new hue over 700ms, passing through the hues between, so go the short way round (from `325` to `365` rather than `5`).
 
 2. Override individual **Theme tokens** the same way:
 
@@ -105,11 +105,11 @@ From least to most invasive:
 3. Pass `className`. It is merged last and wins over built-in classes.
 4. Use `asChild` to change the rendered element.
 
-Tokens: `background`, `foreground`, `primary`, `secondary`, `destructive`, `success`, `warning`, `muted`, `accent` (each colour with a `-foreground` partner except `background`/`foreground`), plus `card` and `popover` (each with a `-foreground` partner), `field` (the fill for form controls, so they sit cleanly inside cards), `well` (an area set into a surface), `tint` (droplet artwork), `border`, `input`, `ring`, `lift` (the `shadow-lift` utility) and `radius` (default `1rem`, drives `rounded-sm` to `rounded-4xl`). There are no `sidebar` tokens; apps that need them define their own. Token names are public API; values are not. Components use tokens only, so do not hardcode colours in their place.
+Tokens: `background`, `foreground`, `primary`, `secondary`, `destructive`, `success`, `warning`, `info`, `muted`, `accent` (each colour with a `-foreground` partner except `background`/`foreground`), plus `card` and `popover` (each with a `-foreground` partner), `field` (the fill for form controls, so they sit cleanly inside cards), `well` (an area set into a surface), `tint` (droplet artwork), `border`, `input`, `ring`, `thumb` (Toggle and Slider thumbs), `lift` (the `shadow-lift` utility) and `radius` (default `1rem`, drives `rounded-sm` to `rounded-4xl`). There are no `sidebar` tokens; apps that need them define their own. Token names are public API; values are not. Components use tokens only, so do not hardcode colours in their place.
 
 ## Motion
 
-`theme.css` ships the curve and durations the components share, as CSS variables and Tailwind utilities: `ease-flow` (`--ease-flow`), `ease-theme-change` (`--ease-theme-change`), `delay-toast-content` (`--transition-delay-toast-content`) and `duration-<name>` (`--transition-duration-<name>`), where `<name>` is `press`, `stretch-lead`, `stretch-trail`, `toggle-lead`, `toggle-trail`, `toggle-fill`, `toast-in`, `toast-out`, `overlay-in`, `overlay-out`, `reveal`, `reveal-fade`, `tick`, `droplet-turn`, `droplet-pass`, `theme-change` or `hue-change`. Use them behind `motion-safe:`.
+`theme.css` ships the curve and durations the components share, as CSS variables and Tailwind utilities: `ease-flow` (`--ease-flow`), `ease-theme-change` (`--ease-theme-change`), `ease-droplet-lead` and `ease-droplet-trail`, `delay-toast-content` and `delay-droplet-trail` (`--transition-delay-<name>`) and `duration-<name>` (`--transition-duration-<name>`), where `<name>` is `press`, `stretch-lead`, `stretch-trail`, `toggle-lead`, `toggle-trail`, `toggle-fill`, `toast-in`, `toast-out`, `overlay-in`, `overlay-out`, `reveal`, `reveal-fade`, `tick`, `droplet-turn`, `droplet-pass`, `shimmer`, `hold-pop`, `hold-tremor`, `theme-change` or `hue-change`. Use them behind `motion-safe:`.
 
 ## Dark mode
 
@@ -138,5 +138,7 @@ Strict semver. The version is the git tag: pushing `ui-vX.Y.Z` publishes version
 - Minor: new variants, props or tokens.
 - Patch: fixes and visual-only tweaks.
 - Deprecated API is marked `@deprecated` in the types for at least one minor release before removal in a major, so editors warn early.
+
+Release notes and upgrade steps for releases that need them are in [ui-releases.md](ui-releases.md).
 
 A component missing from the package is built in the app first and promoted here once a second app needs it. Releases are described in [agents/pipelines.md](agents/pipelines.md#ui-package-release).
