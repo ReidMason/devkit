@@ -95,7 +95,7 @@ async function expectMergingAndSplitting(page: Page) {
         seen.push(...(await dropletGaps(matches.first(), 30)));
         expect(Math.min(...seen)).toBeLessThan(0.5);
         expect(Math.max(...seen)).toBeGreaterThan(1);
-      }).toPass();
+      }).toPass({ intervals: [0] });
     });
   }
 }
