@@ -116,6 +116,25 @@ function LongSheet() {
   );
 }
 
+function BesidePage() {
+  return (
+    <>
+      <Sheet modal={false}>
+        <SheetTrigger asChild>
+          <Button variant="outline">Beside the page</Button>
+        </SheetTrigger>
+        <SheetContent size="sm" aria-describedby={undefined}>
+          <SheetHeader>
+            <SheetTitle>Keyboard help</SheetTitle>
+          </SheetHeader>
+          <SheetBody>The page stays usable while this is open.</SheetBody>
+        </SheetContent>
+      </Sheet>
+      <Input aria-label="Quick note" placeholder="Quick note" className="max-w-48" />
+    </>
+  );
+}
+
 export default function SheetDemoPage() {
   return (
     <>
@@ -139,6 +158,11 @@ export default function SheetDemoPage() {
         <div className="flex flex-wrap gap-2">
           <ActionSheet />
           <LongSheet />
+        </div>
+      </Themed>
+      <Themed title="Sheet: not modal">
+        <div className="flex flex-wrap gap-2">
+          <BesidePage />
         </div>
       </Themed>
     </>
