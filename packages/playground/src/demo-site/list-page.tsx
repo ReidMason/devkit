@@ -69,13 +69,15 @@ import {
 
 function ServiceSheet({
   service,
-  onClose,
+  open,
+  onOpenChange,
 }: {
   service: Service | null;
-  onClose: () => void;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }) {
   return (
-    <Sheet open={service !== null} onOpenChange={(open) => !open && onClose()}>
+    <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent>
         {service ? (
           <>
@@ -83,7 +85,7 @@ function ServiceSheet({
               <SheetTitle>{service.name}</SheetTitle>
               <SheetDescription>Owned by {service.owner}</SheetDescription>
             </SheetHeader>
-            <SheetBody className="grid gap-2 text-sm">
+            <SheetBody className="grid content-start gap-2 text-sm">
               <p className="flex items-center gap-2">
                 <StatusDot
                   variant={serviceTone[service.status]}
@@ -218,6 +220,7 @@ const statusOrder = { down: 0, degraded: 1, healthy: 2 } as const;
 export function ListPage() {
   const [query, setQuery] = useState("");
   const [detail, setDetail] = useState<Service | null>(null);
+  const [detailOpen, setDetailOpen] = useState(false);
   const [restartOpen, setRestartOpen] = useState(false);
   const [status, setStatus] = useState<ServiceStatus | undefined>();
   const [showOwner, setShowOwner] = useState(true);
@@ -257,7 +260,7 @@ export function ListPage() {
               About search
             </Button>
           </PopoverTrigger>
-          <PopoverContent aria-label="About search">
+          <PopoverContent aria-label="About search" className="grid justify-items-start gap-3">
             <p className="text-sm">
               Search matches service names. Combine it with the status filters
               below.
@@ -339,7 +342,10 @@ export function ListPage() {
                 size="sm"
                 variant="ghost"
                 aria-label={`View ${service.name}`}
-                onClick={() => setDetail(service)}
+                onClick={() => {
+                  setDetail(service);
+                  setDetailOpen(true);
+                }}
               >
                 View
               </Button>
@@ -347,7 +353,7 @@ export function ListPage() {
           </ListItem>
         ))}
       </List>
-      <ServiceSheet service={detail} onClose={() => setDetail(null)} />
+      <ServiceSheet service={detail} open={detailOpen} onOpenChange={setDetailOpen} />
       <ConfirmDialog
         open={restartOpen}
         onOpenChange={setRestartOpen}

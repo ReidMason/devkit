@@ -110,6 +110,7 @@
   --radius-3xl: calc(var(--radius) + 8px);
   --radius-4xl: calc(var(--radius) + 12px);
   --shadow-lift: var(--lift);
+  --shadow-overlay: 0 10px 30px -8px color-mix(in oklab, black 35%, transparent);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -189,44 +190,8 @@
   100% { scale: 1; box-shadow: 0 0 0 10px transparent; }
 }
 
-@keyframes overlay-in {
-  from { opacity: 0; scale: 0.97; translate: 0 4px; }
-  to { opacity: 1; scale: 1; translate: 0 0; }
-}
-
-@keyframes overlay-out {
-  from { opacity: 1; scale: 1; }
-  to { opacity: 0; scale: 0.97; }
-}
-
-@keyframes dialog-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes dialog-fade-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-
-@keyframes dialog-in {
-  from { opacity: 0; scale: 0.96; }
-  to { opacity: 1; scale: 1; }
-}
-
-@keyframes dialog-out {
-  from { opacity: 1; scale: 1; }
-  to { opacity: 0; scale: 0.98; }
-}
-
-@keyframes dialog-sheet-in {
-  from { opacity: 0; translate: 0 2rem; }
-  to { opacity: 1; translate: 0 0; }
-}
-
-@keyframes dialog-sheet-out {
-  from { opacity: 1; translate: 0 0; }
-  to { opacity: 0; translate: 0 1rem; }
+@keyframes overlay-close {
+  to { visibility: visible; }
 }
 
 @keyframes toast-in {
@@ -282,24 +247,4 @@
 
 @keyframes droplet-fade {
   to { opacity: 0.7; }
-}
-
-@keyframes sheet-in {
-  from { translate: var(--sheet-from-x, 0) var(--sheet-from-y, 0); }
-  to { translate: 0 0; }
-}
-
-@keyframes sheet-out {
-  from { translate: 0 0; }
-  to { translate: var(--sheet-from-x, 0) var(--sheet-from-y, 0); }
-}
-
-@keyframes scrim-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes scrim-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
 }

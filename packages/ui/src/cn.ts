@@ -5,7 +5,7 @@ const isDurationName = (value: string) => /^[a-z][a-z-]*$/.test(value);
 
 const twMerge = extendTailwindMerge({
   extend: {
-    theme: { ease: ["flow"], shadow: ["lift"] },
+    theme: { ease: ["flow"], shadow: ["lift", "overlay"] },
     classGroups: { duration: [{ duration: [isDurationName] }] },
   },
 });

@@ -41,11 +41,7 @@ export function PopoverContent({
       >
         {children}
         {arrow && (
-          <PopoverPrimitive.Arrow
-            width={12}
-            height={6}
-            className="fill-popover stroke-border [paint-order:stroke]"
-          />
+          <PopoverPrimitive.Arrow width={12} height={6} className="fill-popover" />
         )}
       </PopoverPrimitive.Content>
     </PopoverPrimitive.Portal>
