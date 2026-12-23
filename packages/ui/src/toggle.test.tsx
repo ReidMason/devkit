@@ -78,21 +78,11 @@ describe("Toggle", () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 
-  it("uses the chosen Theme token for the on track", () => {
-    const { toggle } = setup(<Toggle aria-label="Notifications" color="destructive" />);
-    expect(toggle.className).toContain("data-[state=checked]:bg-destructive");
-  });
-
-  it("keeps the secondary on track distinct from the page background", () => {
-    const { toggle } = setup(<Toggle aria-label="Notifications" color="secondary" defaultChecked />);
-    expect(toggle.className).toContain("data-[state=checked]:bg-muted-foreground");
-  });
-
-  it("draws the thumb with the thumb token so it stays light in dark mode", () => {
+  it("draws the resting thumb with the thumb token so it stays light in dark mode", () => {
     const { toggle } = setup();
     const thumb = toggle.querySelector("span")!;
     expect(thumb.className).toContain("bg-thumb");
-    expect(thumb.className).not.toContain("bg-background");
+    expect(thumb.className).not.toMatch(/(?:^|\s)bg-background/);
   });
 
   it("submits its name and value in a native form only when on", async () => {

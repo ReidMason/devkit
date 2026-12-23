@@ -1,5 +1,11 @@
 import {
   Button,
+  Dialog,
+  DialogBody,
+  DialogCloseButton,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
@@ -129,6 +135,31 @@ function Submenu() {
   );
 }
 
+function OpensDialog() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="secondary">Library actions</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem onSelect={() => setOpen(true)}>Show details</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent size="sm" aria-describedby={undefined}>
+          <DialogHeader>
+            <DialogTitle>Library details</DialogTitle>
+          </DialogHeader>
+          <DialogBody>248 episodes in 12 folders.</DialogBody>
+          <DialogCloseButton />
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+
 function ForcedOpen() {
   const [host, setHost] = useState<HTMLDivElement | null>(null);
   return (
@@ -152,6 +183,9 @@ export default function DropdownMenuDemoPage() {
       </Themed>
       <Themed title="Dropdown menu: sub menu">
         <Submenu />
+      </Themed>
+      <Themed title="Dropdown menu: opens a dialog">
+        <OpensDialog />
       </Themed>
     </>
   );

@@ -1,6 +1,7 @@
 import { useRef, useState, type ComponentProps } from "react";
 import { cn } from "./cn";
 import { Input, type InputProps } from "./input";
+import { mergeRefs } from "./merge-refs";
 
 export type SearchInputProps = Omit<InputProps, "leading" | "trailing" | "type"> & {
   clearLabel?: string;
@@ -28,7 +29,7 @@ function ClearIcon() {
 }
 
 // React ignores assigning .value directly; the prototype setter bypasses its tracker so the input event fires onChange.
-const hideNativeClear = "[&_input::-webkit-search-cancel-button]:appearance-none";
+const hideNativeClear = "[&_input::-webkit-search-cancel-button]:hidden";
 
 const valueSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
 
@@ -38,12 +39,6 @@ export function SearchInput({ clearLabel = "Clear search", className, value, def
   const [inner, setInner] = useState(String(defaultValue ?? ""));
   const current = value === undefined ? inner : String(value);
   const editable = !props.disabled && !props.readOnly;
-
-  function setRef(node: HTMLInputElement | null) {
-    inputRef.current = node;
-    if (typeof ref === "function") ref(node);
-    else if (ref) ref.current = node;
-  }
 
   function clear() {
     const input = inputRef.current;
@@ -56,7 +51,7 @@ export function SearchInput({ clearLabel = "Clear search", className, value, def
   return (
     <Input
       {...props}
-      ref={setRef}
+      ref={mergeRefs(inputRef, ref)}
       type="search"
       className={cn(hideNativeClear, className)}
       value={value}

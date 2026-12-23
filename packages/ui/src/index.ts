@@ -97,6 +97,7 @@ export {
 } from "./popover";
 export { Tooltip, TooltipProvider, type TooltipProps } from "./tooltip";
 export { SwapFade, type SwapFadeProps } from "./swap-fade";
+export { changeThemeFrom } from "./theme-change";
 export { Skeleton, SkeletonAvatar, type SkeletonAvatarProps, SkeletonText, type SkeletonTextProps } from "./skeleton";
 export { Spinner, type SpinnerProps } from "./spinner";
 export { Avatar, AvatarGroup, type AvatarGroupProps, type AvatarProps } from "./avatar";

@@ -1,44 +1,117 @@
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { act, render, screen } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./dialog";
-import { overlaySurface } from "./overlay";
-import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "./sheet";
+import {
+  ConfirmDialog,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+} from "./index";
+import { applyStyles, outline, shadows } from "./test-styles";
 
-describe("overlays in dark mode", () => {
-  it("shadows menus, popovers and toasts with black, not the near-white foreground", () => {
-    expect(overlaySurface).not.toContain("var(--foreground)");
-  });
+const overlays: [string, string, ReactNode][] = [
+  [
+    "Dialog",
+    "dialog",
+    <Dialog defaultOpen>
+      <DialogContent>
+        <DialogTitle>Rename</DialogTitle>
+        <DialogDescription>Pick a name.</DialogDescription>
+      </DialogContent>
+    </Dialog>,
+  ],
+  ["ConfirmDialog", "dialog", <ConfirmDialog defaultOpen title="Restart?" description="It takes a minute." onConfirm={() => {}} />],
+  [
+    "Sheet",
+    "dialog",
+    <Sheet defaultOpen>
+      <SheetContent>
+        <SheetTitle>Settings</SheetTitle>
+        <SheetDescription>Tune.</SheetDescription>
+      </SheetContent>
+    </Sheet>,
+  ],
+  [
+    "Popover",
+    "dialog",
+    <Popover defaultOpen>
+      <PopoverTrigger>Schedule</PopoverTrigger>
+      <PopoverContent aria-label="Schedule">Every day</PopoverContent>
+    </Popover>,
+  ],
+  [
+    "DropdownMenu",
+    "menu",
+    <DropdownMenu defaultOpen>
+      <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem>Edit</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>,
+  ],
+  [
+    "Select",
+    "listbox",
+    <Select defaultOpen defaultValue="a">
+      <SelectTrigger aria-label="Engine">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="a">A</SelectItem>
+      </SelectContent>
+    </Select>,
+  ],
+];
 
-  it("shadows sheets with black, not the near-white foreground", async () => {
-    const user = userEvent.setup({ delay: null });
-    render(
-      <Sheet>
-        <SheetTrigger>Open</SheetTrigger>
-        <SheetContent>
-          <SheetTitle>Settings</SheetTitle>
-          <SheetDescription>Tune.</SheetDescription>
-        </SheetContent>
-      </Sheet>,
-    );
-    await user.click(screen.getByRole("button", { name: "Open" }));
-    expect(screen.getByRole("dialog").className).not.toContain("var(--foreground)");
-  });
+beforeAll(() => {
+  Element.prototype.scrollIntoView = () => {};
+});
 
-  it("dims the page behind a dialog with a black scrim, not a foreground wash", async () => {
-    const user = userEvent.setup({ delay: null });
-    render(
-      <Dialog>
-        <DialogTrigger>Open</DialogTrigger>
-        <DialogContent>
-          <DialogTitle>Rename</DialogTitle>
-          <DialogDescription>Pick a name.</DialogDescription>
-        </DialogContent>
-      </Dialog>,
-    );
-    await user.click(screen.getByRole("button", { name: "Open" }));
-    const scrim = document.body.querySelector("[data-state='open'].fixed.inset-0");
-    expect(scrim).not.toBeNull();
-    expect(scrim!.className).not.toMatch(/bg-foreground/);
+afterEach(() => document.documentElement.classList.remove("dark"));
+
+describe.each(["light", "dark"] as const)("overlays in %s mode", (mode) => {
+  it.each(overlays)("%s is a solid shape with no outline and one black shadow", async (_name, role, ui) => {
+    document.documentElement.classList.toggle("dark", mode === "dark");
+    await act(async () => {
+      render(
+        <>
+          {ui}
+          <span data-testid="popover" className="bg-popover" />
+        </>,
+      );
+    });
+    await applyStyles();
+    const overlay = screen.getByRole(role);
+
+    expect(getComputedStyle(overlay).backgroundColor).toBe(getComputedStyle(screen.getByTestId("popover")).backgroundColor);
+    expect(outline(overlay)).toEqual([]);
+    expect(shadows(overlay)).toHaveLength(1);
+    expect(shadows(overlay)[0]).toMatch(/10px 30px -8px/);
+    expect(shadows(overlay)[0]).toMatch(/^oklab\(0 none none \/ 0\.35\)/);
   });
+});
+
+it("dims the page behind a dialog with black in dark mode", async () => {
+  document.documentElement.classList.add("dark");
+  render(overlays[0]![2]);
+  await applyStyles();
+  const scrim = document.querySelector("[data-slot=dialog-overlay]")!;
+  expect(getComputedStyle(scrim).backgroundColor).toBe("oklab(0 none none / 0.55)");
 });

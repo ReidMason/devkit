@@ -3,24 +3,32 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
+import { titleType } from "./typography";
+
+const stateChange = "motion-safe:transition-[background-color,box-shadow] motion-safe:duration-reveal-fade motion-safe:ease-flow";
 
 export const cardVariants = cva(
-  "flex flex-col gap-(--card-pad) rounded-xl border py-(--card-pad) text-card-foreground",
+  "flex flex-col gap-(--card-pad) rounded-3xl py-(--card-pad) text-card-foreground shadow-lift",
   {
     variants: {
       variant: {
-        default: "border-border bg-card",
-        muted: "border-border bg-muted",
+        default: "bg-card",
+        muted: "bg-muted",
         interactive: cn(
-          "cursor-pointer border-border bg-card hover:border-input hover:bg-accent/60 active:bg-accent motion-safe:transition-colors motion-safe:duration-200",
+          "cursor-pointer bg-card inset-ring-0 inset-ring-primary hover:bg-accent active:bg-[color-mix(in_oklab,var(--accent-foreground)_5%,var(--accent))]",
+          stateChange,
           focusRing,
         ),
-        danger: "gap-0 divide-y divide-destructive/40 border-destructive bg-card py-0",
-        selected: "border-primary bg-primary/5 ring-1 ring-primary",
+        danger: "gap-0 divide-y divide-destructive/40 bg-[color-mix(in_oklab,var(--destructive)_10%,var(--card))] py-0",
+        selected: cn(
+          "bg-[color-mix(in_oklab,var(--primary)_5%,var(--card))] inset-ring-2 inset-ring-primary",
+          stateChange,
+          focusRing,
+        ),
       },
       size: {
-        sm: "[--card-pad:0.75rem]",
-        md: "[--card-pad:1rem]",
+        sm: "[--card-pad:1rem]",
+        md: "[--card-pad:1.5rem]",
       },
     },
     defaultVariants: { variant: "default", size: "md" },
@@ -64,7 +72,7 @@ export function CardTitle({ asChild = false, className, ...props }: CardTitlePro
   return (
     <Comp
       data-slot="card-title"
-      className={cn("col-start-1 text-base leading-6 font-medium text-balance", className)}
+      className={cn(titleType, "col-start-1 text-balance", className)}
       {...props}
     />
   );

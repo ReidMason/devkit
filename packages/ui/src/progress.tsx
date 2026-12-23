@@ -2,19 +2,22 @@ import * as RadixProgress from "@radix-ui/react-progress";
 import { cva, type VariantProps } from "class-variance-authority";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "./cn";
+import { Droplets } from "./droplets";
 
-const trackVariants = cva("relative w-full overflow-hidden rounded-full border border-border bg-muted", {
+const trackVariants = cva("relative w-full overflow-hidden rounded-full bg-accent", {
   variants: { size: { sm: "h-1.5", md: "h-2.5", lg: "h-4" } },
   defaultVariants: { size: "md" },
 });
 
-const fillVariants = cva("h-full rounded-full", {
+const dropletRadius = { sm: "0.1875rem", md: "0.3125rem", lg: "0.5rem" };
+
+const fillVariants = cva("h-full", {
   variants: {
     tone: {
-      primary: "bg-primary",
-      success: "bg-success",
-      warning: "bg-warning",
-      destructive: "bg-destructive",
+      primary: "text-primary",
+      success: "text-success",
+      warning: "text-warning",
+      destructive: "text-destructive",
     },
   },
   defaultVariants: { tone: "primary" },
@@ -76,14 +79,31 @@ export function Progress({
       >
         {determinate ? (
           <RadixProgress.Indicator
-            className={cn(fillVariants({ tone }), "w-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out")}
+            className={cn(fillVariants({ tone }), "w-full rounded-full bg-current motion-safe:transition-transform motion-safe:duration-reveal motion-safe:ease-flow")}
             style={{ transform: `translateX(-${100 - (clamped / max) * 100}%)` }}
           />
         ) : (
-          <RadixProgress.Indicator
-            data-indeterminate
-            className={cn(fillVariants({ tone }), "absolute inset-y-0 left-[30%] w-2/5 motion-safe:left-0 motion-safe:animate-[progress-indeterminate_1.4s_ease-in-out_infinite]")}
-          />
+          <RadixProgress.Indicator data-indeterminate className={fillVariants({ tone })}>
+            <Droplets
+              blur={1.1}
+              className="motion-reduce:animate-[droplet-fade_var(--transition-duration-droplet-turn)_ease-in-out_infinite_alternate]"
+            >
+              <rect
+                x="30%"
+                width="28%"
+                height="100%"
+                rx={dropletRadius[size ?? "md"]}
+                className="[--pass-from:-28%] motion-safe:animate-[droplet-pass_var(--transition-duration-droplet-pass)_var(--ease-droplet-lead)_infinite]"
+              />
+              <rect
+                x="62%"
+                width="12%"
+                height="100%"
+                rx={dropletRadius[size ?? "md"]}
+                className="[--pass-from:-12%] motion-safe:animate-[droplet-pass_var(--transition-duration-droplet-pass)_var(--ease-droplet-trail)_var(--transition-delay-droplet-trail)_infinite_backwards]"
+              />
+            </Droplets>
+          </RadixProgress.Indicator>
         )}
       </RadixProgress.Root>
     </div>

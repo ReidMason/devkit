@@ -2,7 +2,8 @@ import * as TabsPrimitive from "@radix-ui/react-tabs";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
-import { useSlidingIndicator } from "./sliding-indicator";
+import { mergeRefs } from "./merge-refs";
+import { SlidingIndicator, useSlidingIndicator } from "./sliding-indicator";
 
 export type TabsProps = ComponentProps<typeof TabsPrimitive.Root>;
 
@@ -15,21 +16,14 @@ export type TabsListProps = ComponentProps<typeof TabsPrimitive.List>;
 export function TabsList({ className, children, ref, ...props }: TabsListProps) {
   const listRef = useSlidingIndicator<HTMLDivElement>('[role="tab"][data-state="active"]');
   return (
-    <div className={cn("overflow-x-auto overscroll-x-contain border-b border-border [scrollbar-width:thin]", className)}>
+    <div className={cn("scroll-fade-x overscroll-x-contain border-b border-border", className)}>
       <TabsPrimitive.List
         {...props}
-        ref={(node) => {
-          listRef.current = node;
-          if (typeof ref === "function") ref(node);
-          else if (ref) ref.current = node;
-        }}
+        ref={mergeRefs(listRef, ref)}
         className="group/slider relative flex w-max min-w-full"
       >
         {children}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute bottom-0 left-0 h-0.5 w-(--indicator-w) translate-x-(--indicator-x) rounded-full bg-primary group-data-[ready]/slider:motion-safe:transition-[translate,width] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.25,1,0.5,1)]"
-        />
+        <SlidingIndicator shape="underline" />
       </TabsPrimitive.List>
     </div>
   );
@@ -44,7 +38,7 @@ export function TabsTrigger({ className, children, count, ...props }: TabsTrigge
     <TabsPrimitive.Trigger
       {...props}
       className={cn(
-        "group inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 px-4 text-sm font-medium whitespace-nowrap text-muted-foreground select-none hover:text-foreground disabled:cursor-not-allowed disabled:opacity-60 data-[state=active]:text-foreground motion-safe:transition-colors motion-safe:duration-200",
+        "group inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 px-4 text-sm font-medium whitespace-nowrap text-muted-foreground select-none hover:text-foreground disabled:cursor-not-allowed disabled:opacity-60 data-[state=active]:text-primary motion-safe:transition-colors motion-safe:duration-stretch-lead motion-safe:ease-flow",
         focusRing,
         "focus-visible:ring-inset focus-visible:ring-offset-0",
         className,
@@ -52,7 +46,7 @@ export function TabsTrigger({ className, children, count, ...props }: TabsTrigge
     >
       {children}
       {count !== undefined && (
-        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-secondary px-1.5 text-xs font-medium text-secondary-foreground tabular-nums motion-safe:transition-colors motion-safe:duration-200 group-data-[state=active]:bg-accent group-data-[state=active]:text-accent-foreground">
+        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-secondary px-1.5 text-xs font-medium text-secondary-foreground tabular-nums motion-safe:transition-colors motion-safe:duration-stretch-lead motion-safe:ease-flow group-data-[state=active]:bg-accent group-data-[state=active]:text-accent-foreground">
           {count}
         </span>
       )}

@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { NavItem, SidebarNav } from "./sidebar";
 import { SegmentedControl } from "./segmented-control";
 import { Tabs, TabsList, TabsTrigger } from "./tabs";
+import { applyStyles } from "./test-styles";
 
 const consumers = [
   {
@@ -79,5 +80,25 @@ describe("sliding indicator without ResizeObserver", () => {
     expect(group.style.getPropertyValue("--indicator-x")).toBe("50px");
     await userEvent.click(screen.getByRole("radio", { name: "Y" }));
     await vi.waitFor(() => expect(group.style.getPropertyValue("--indicator-x")).toBe("200px"));
+  });
+});
+
+describe("with nothing selected", () => {
+  const nav = (active: boolean) => (
+    <SidebarNav>
+      <NavItem href="#a" active={active}>Overview</NavItem>
+    </SidebarNav>
+  );
+  const opacity = () =>
+    getComputedStyle(screen.getByRole("navigation").querySelector("[data-slot=sliding-indicator]")!).opacity;
+
+  it("hides the selection, and shows it again with the next choice", async () => {
+    const { rerender } = render(nav(false));
+    await applyStyles();
+    expect(opacity()).toBe("0");
+    rerender(nav(true));
+    await vi.waitFor(() => expect(opacity()).toBe("1"));
+    rerender(nav(false));
+    await vi.waitFor(() => expect(opacity()).toBe("0"));
   });
 });

@@ -65,6 +65,27 @@ jobs:
 
 Cut an exact tag (`v1.2.3`) and move the floating major tag (`v2`) to it.
 
+## UI package browser tests
+
+`.github/workflows/ui.yml` runs the playground suite (component gallery and Demo site, `packages/playground/e2e/*.e2e.ts`) in Chromium, Firefox and WebKit. Locally:
+
+```sh
+pnpm --filter @reidmason/ui-playground exec playwright install chromium firefox webkit
+pnpm test:e2e
+```
+
+The suite builds and serves the playground itself on port 4199; set `E2E_PORT` if that is taken. To run one file or one engine, call `pnpm --filter @reidmason/ui-playground test:e2e checkbox --project=webkit`.
+
+On NixOS the downloaded browsers may not run, so use the ones from nixpkgs instead of `playwright install`. WebKit also needs Mesa's EGL driver:
+
+```sh
+PLAYWRIGHT_BROWSERS_PATH=$(nix build --no-link --print-out-paths nixpkgs#playwright-driver.browsers) \
+__EGL_VENDOR_LIBRARY_FILENAMES=$(nix build --no-link --print-out-paths nixpkgs#mesa.out)/share/glvnd/egl_vendor.d/50_mesa.json \
+pnpm test:e2e
+```
+
+`@playwright/test` is pinned exactly because it must match `nix eval --raw nixpkgs#playwright-driver.version`. If they differ, use a nixpkgs revision that has the pinned version.
+
 ## UI package release
 
 `.github/workflows/release.yml` publishes `@reidmason/ui` to npmjs.com when a `ui-vX.Y.Z` tag is pushed. It runs typecheck, lint, test and build, sets the `packages/ui` version from the tag, publishes with provenance, then creates a GitHub release with generated notes. The playground is private, so it never publishes.

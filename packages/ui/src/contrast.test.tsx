@@ -1,70 +1,23 @@
-import { render, screen } from "@testing-library/react";
-import { readFileSync } from "node:fs";
+import { act, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Alert } from "./alert";
 import { Button } from "./button";
 import { Checkbox } from "./checkbox";
+import { Chip } from "./chip";
 import { Input } from "./input";
 import { cardVariants } from "./card";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "./dropdown-menu";
 import { RadioGroup, RadioItem } from "./radio-group";
 import { HoldToDelete } from "./hold-to-delete";
+import { Slider } from "./slider";
+import { blend, luminance, parse, ratio, themes, toRgb, type Lab, type Rgb, type Theme } from "./test-theme";
+import { toast, Toaster } from "./toast";
+import { toastStore } from "./toast-store";
 import { Toggle } from "./toggle";
-
-type Rgb = [number, number, number];
-
-const css = readFileSync("src/theme.css", "utf8");
-
-function tokens(selector: string): Record<string, string> {
-  const open = css.indexOf("{", css.indexOf(`${selector} {`));
-  const body = css.slice(open + 1, css.indexOf("}", open));
-  return Object.fromEntries([...body.matchAll(/--([\w-]+): (oklch\([^;]+\));/g)].map((m) => [m[1], m[2]]));
-}
-
-const encode = (c: number) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
-const decode = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-const clamp = (c: number) => Math.min(1, Math.max(0, c));
-
-function parse(value: string): { rgb: Rgb; alpha: number } {
-  const m = /oklch\(([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+)%)?\)/.exec(value);
-  if (!m) throw new Error(`not an oklch colour: ${value}`);
-  const [l, c, h] = [Number(m[1]), Number(m[2]), (Number(m[3]) * Math.PI) / 180];
-  const a = c * Math.cos(h);
-  const b = c * Math.sin(h);
-  const l_ = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const m_ = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const s_ = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  const linear = [
-    4.0767416621 * l_ - 3.3077115913 * m_ + 0.2309699292 * s_,
-    -1.2684380046 * l_ + 2.6097574011 * m_ - 0.3413193965 * s_,
-    -0.0041960863 * l_ - 0.7034186147 * m_ + 1.707614701 * s_,
-  ];
-  return { rgb: linear.map((v) => encode(clamp(v))) as Rgb, alpha: m[4] === undefined ? 1 : Number(m[4]) / 100 };
-}
-
-function blend(top: Rgb, alpha: number, under: Rgb): Rgb {
-  return top.map((v, i) => v * alpha + under[i] * (1 - alpha)) as Rgb;
-}
-
-function luminance(rgb: Rgb): number {
-  const [r, g, b] = rgb.map(decode);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-function ratio(a: Rgb, b: Rgb): number {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-}
 
 const text = 4.5;
 const control = 3;
 const disabled = 2;
-
-const themes = [
-  ["light", { ...tokens(":root") }],
-  ["dark", { ...tokens(":root"), ...tokens(".dark") }],
-] as const;
-
-type Theme = Record<string, string>;
 
 function colour(theme: Theme, token: string, opacity: string | undefined, under: Rgb): Rgb {
   const { rgb, alpha } = parse(theme[token]);
@@ -76,9 +29,9 @@ function paint(theme: Theme, className: string, prefix: string, under: Rgb): Rgb
   return m ? colour(theme, m[1], m[2], under) : undefined;
 }
 
-describe.each(themes)("button contrast in %s mode", (_mode, theme) => {
+describe.each(themes)("button contrast in %s mode at hue %s", (mode, _hue, theme) => {
   const page = parse(theme.background).rgb;
-  const variants = ["primary", "secondary", "tertiary", "destructive", "outline", "ghost", "link"] as const;
+  const variants = ["primary", "secondary", "destructive", "outline", "ghost", "link"] as const;
 
   describe.each(variants)("%s", (variant) => {
     const className = () => {
@@ -161,7 +114,7 @@ describe.each(themes)("button contrast in %s mode", (_mode, theme) => {
   });
 });
 
-describe.each(themes)("theme contrast in %s mode", (_mode, theme) => {
+describe.each(themes)("theme contrast in %s mode at hue %s", (mode, _hue, theme) => {
   const page = parse(theme.background).rgb;
 
   it("has a focus ring that stands apart from the page", () => {
@@ -172,28 +125,33 @@ describe.each(themes)("theme contrast in %s mode", (_mode, theme) => {
     expect(ratio(colour(theme, "muted-foreground", undefined, page), page)).toBeGreaterThanOrEqual(text);
   });
 
-  it("has muted text that is legible on the muted fill", () => {
-    const muted = colour(theme, "muted", undefined, page);
-    expect(ratio(colour(theme, "muted-foreground", undefined, muted), muted)).toBeGreaterThanOrEqual(text);
+  it.each(["muted", "card", "popover", "well"])("has body and muted text that is legible on the %s fill", (surface) => {
+    const fill = colour(theme, surface, undefined, page);
+    expect(ratio(colour(theme, "foreground", undefined, fill), fill)).toBeGreaterThanOrEqual(text);
+    expect(ratio(colour(theme, "muted-foreground", undefined, fill), fill)).toBeGreaterThanOrEqual(text);
   });
 });
 
-describe.each(themes)("HoldToDelete contrast in %s mode", (_mode, theme) => {
+describe.each(themes)("HoldToDelete contrast in %s mode at hue %s", (_mode, _hue, theme) => {
   const page = parse(theme.background).rgb;
-
-  it("has legible resting text", () => {
+  const looks = () => {
     render(<HoldToDelete onComplete={() => {}}>Delete</HoldToDelete>);
     const cls = screen.getByRole("button").className;
-    const bg = paint(theme, cls, "bg-", page)!;
-    const fg = paint(theme, cls, "text-", bg)!;
+    return { cls, bg: mixed(theme, cls, "bg-"), fg: colour(theme, "destructive", undefined, page) };
+  };
+
+  it("has legible resting text on any surface", () => {
+    const { bg, fg } = looks();
     expect(ratio(fg, bg)).toBeGreaterThanOrEqual(text);
   });
 
+  it("has legible resting text inside a danger card", () => {
+    const { cls, fg } = looks();
+    expect(ratio(fg, paint(theme, cls, "in-data-\\[variant=danger\\]:bg-", page)!)).toBeGreaterThanOrEqual(text);
+  });
+
   it("keeps resting text legible when disabled", () => {
-    render(<HoldToDelete onComplete={() => {}} disabled>Delete</HoldToDelete>);
-    const cls = screen.getByRole("button").className;
-    const bg = paint(theme, cls, "bg-", page)!;
-    const fg = paint(theme, cls, "text-", bg)!;
+    const { cls, bg, fg } = looks();
     const opacity = Number(/disabled:opacity-(\d+)/.exec(cls)![1]) / 100;
     const faded = (c: Rgb) => blend(c, opacity, page);
     expect(ratio(faded(fg), faded(bg))).toBeGreaterThanOrEqual(disabled);
@@ -204,10 +162,38 @@ describe.each(themes)("HoldToDelete contrast in %s mode", (_mode, theme) => {
   });
 });
 
-describe.each(themes)("toggle contrast in %s mode", (_mode, theme) => {
+describe.each(themes)("menu contrast in %s mode at hue %s", (_mode, _hue, theme) => {
+  const popover = parse(theme.popover).rgb;
+  const item = (tone: "default" | "destructive") => {
+    render(
+      <DropdownMenu open>
+        <DropdownMenuContent>
+          <DropdownMenuItem tone={tone}>Go</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+    return screen.getByRole("menuitem").className;
+  };
+
+  it("has legible destructive items, highlighted or not", () => {
+    const cls = item("destructive");
+    expect(ratio(paint(theme, cls, "text-", popover)!, popover)).toBeGreaterThanOrEqual(text);
+    const highlighted = "data-\\[highlighted\\]:";
+    expect(ratio(mixed(theme, cls, `${highlighted}text-`), mixed(theme, cls, `${highlighted}bg-`))).toBeGreaterThanOrEqual(text);
+  });
+
+  it("has a highlight and a List header that stand apart from the overlay by tone", () => {
+    const surface = item("default");
+    const highlight = paint(theme, surface, "data-\\[highlighted\\]:bg-", popover)!;
+    expect(ratio(highlight, popover)).toBeGreaterThanOrEqual(1.1);
+    expect(ratio(parse(theme.muted).rgb, popover)).toBeGreaterThanOrEqual(1.1);
+  });
+});
+
+describe.each(themes)("toggle contrast in %s mode at hue %s", (mode, _hue, theme) => {
   const page = parse(theme.background).rgb;
   const thumb = parse(theme.thumb).rgb;
-  const colors = ["primary", "secondary", "tertiary", "destructive"] as const;
+  const colors = ["primary", "secondary", "destructive"] as const;
 
   it("has an off track that stands apart from the page", () => {
     expect(ratio(colour(theme, "input", undefined, page), page)).toBeGreaterThanOrEqual(control);
@@ -219,50 +205,137 @@ describe.each(themes)("toggle contrast in %s mode", (_mode, theme) => {
 
   it.each(colors)("has a %s on track that stands apart from the page and the thumb", (color) => {
     render(<Toggle aria-label="t" color={color} defaultChecked />);
-    const m = /data-\[state=checked\]:bg-([\w-]+)/.exec(screen.getByRole("switch").className)!;
+    const m = /before:bg-([\w-]+)/.exec(screen.getByRole("switch").className)!;
     const on = colour(theme, m[1], undefined, page);
+    const thumbClass = screen.getByRole("switch").querySelector("span")!.className;
+    const checkedThumb = mode === "dark" ? paint(theme, thumbClass, "dark:data-\\[state=checked\\]:bg-", on) : undefined;
     expect(ratio(on, page)).toBeGreaterThanOrEqual(control);
-    expect(ratio(on, thumb)).toBeGreaterThanOrEqual(control);
+    expect(ratio(on, checkedThumb ?? thumb)).toBeGreaterThanOrEqual(control);
   });
 });
 
-describe.each(themes)("alert contrast in %s mode", (_mode, theme) => {
-  const page = parse(theme.card).rgb;
+describe.each(themes)("slider contrast in %s mode at hue %s", (_mode, _hue, theme) => {
+  const page = parse(theme.background).rgb;
+  const colors = ["primary", "secondary", "destructive"] as const;
+  const surfaces = ["background", "card"] as const;
+
+  function trackOf(color: (typeof colors)[number]) {
+    const { container } = render(<Slider aria-label="s" color={color} defaultValue={[50]} />);
+    const range = container.querySelector("[data-orientation] > [data-orientation] > [data-orientation]")!;
+    return { track: range.parentElement!.className, range: range.className };
+  }
+
+  it.each(surfaces)("outlines the track so it stands apart from the %s", (surface) => {
+    const under = colour(theme, surface, undefined, page);
+    const { track } = trackOf("primary");
+    const fill = paint(theme, track, "bg-", under)!;
+    expect(ratio(paint(theme, track, "inset-ring-", fill)!, under)).toBeGreaterThanOrEqual(control);
+  });
+
+  it.each(colors)("has a %s fill that stands apart from the track", (color) => {
+    const { track, range } = trackOf(color);
+    const fill = paint(theme, track, "bg-", page)!;
+    expect(ratio(paint(theme, range, "bg-", fill)!, fill)).toBeGreaterThanOrEqual(control);
+  });
+});
+
+describe.each(themes)("chip contrast in %s mode at hue %s", (_mode, _hue, theme) => {
+  const page = parse(theme.background).rgb;
+  const chip = (pressed: boolean) => {
+    render(<Chip defaultPressed={pressed}>New</Chip>);
+    return screen.getByRole("button").className;
+  };
+
+  it.each(["background", "card"])("has an unselected edge that stands apart from the %s", (surface) => {
+    const under = colour(theme, surface, undefined, page);
+    const cls = chip(false);
+    const fill = paint(theme, cls, "bg-", under)!;
+    expect(ratio(paint(theme, cls, "border-", fill)!, under)).toBeGreaterThanOrEqual(control);
+  });
+
+  it("has legible text, selected or not", () => {
+    const cls = chip(false);
+    const rest = paint(theme, cls, "bg-", page)!;
+    const selected = paint(theme, cls, "aria-pressed:bg-", page)!;
+    expect(ratio(paint(theme, cls, "text-", rest)!, rest)).toBeGreaterThanOrEqual(text);
+    expect(ratio(paint(theme, cls, "aria-pressed:text-", selected)!, selected)).toBeGreaterThanOrEqual(text);
+  });
+});
+
+describe.each(themes)("alert contrast in %s mode at hue %s", (_mode, _hue, theme) => {
   const fg = parse(theme.foreground).rgb;
 
   describe.each(["info", "success", "warning", "destructive"] as const)("%s", (variant) => {
-    const tone = parse(theme[variant]).rgb;
-    const tint = blend(tone, 0.05, page);
-
-    it("keeps title and description text legible on the tint", () => {
+    const toned = { ...theme, tone: theme[variant] };
+    const alert = () => {
       render(<Alert variant={variant}>Body</Alert>);
-      expect(screen.getByRole(variant === "warning" || variant === "destructive" ? "alert" : "status").className).toContain(
-        "color-mix(in_oklab,var(--tone)_5%,var(--card))",
-      );
+      return screen.getByRole(variant === "warning" || variant === "destructive" ? "alert" : "status");
+    };
+
+    it("is a 10% tint that keeps title and description text legible", () => {
+      const tint = mixed(toned, alert().className, "bg-");
+      const [tone, card] = [parse(theme[variant]).lab, parse(theme.card).lab];
+      expect(tint).toEqual(toRgb(tone.map((v, i) => v * 0.1 + card[i] * 0.9) as Lab));
       expect(ratio(fg, tint)).toBeGreaterThanOrEqual(text);
-      expect(ratio(blend(fg, 0.8, tint), tint)).toBeGreaterThanOrEqual(text);
     });
 
     it("keeps the icon distinguishable from the tint", () => {
-      expect(ratio(blend(tone, 0.55, fg), tint)).toBeGreaterThanOrEqual(control);
+      const el = alert();
+      const icon = mixed(toned, el.querySelector("svg")!.getAttribute("class")!, "text-");
+      expect(ratio(icon, mixed(toned, el.className, "bg-"))).toBeGreaterThanOrEqual(control);
     });
   });
 });
 
-describe.each(themes)("danger card contrast in %s mode", (_mode, theme) => {
-  const page = parse(theme.background).rgb;
-  const cls = cardVariants({ variant: "danger" });
+describe.each(themes)("toast contrast in %s mode at hue %s", (_mode, _hue, theme) => {
+  const popover = parse(theme.popover).rgb;
 
-  it("has a border that stands apart from the page", () => {
-    expect(ratio(paint(theme, cls, "border-", page)!, page)).toBeGreaterThanOrEqual(control);
-  });
-
-  it("has row dividers that stay visible on the page", () => {
-    expect(ratio(paint(theme, cls, "divide-", page)!, page)).toBeGreaterThanOrEqual(1.5);
+  it.each([
+    ["info", "info"],
+    ["success", "success"],
+    ["warning", "warning"],
+    ["error", "destructive"],
+  ] as const)("keeps the %s icon distinguishable from the surface", (variant, token) => {
+    act(() => toastStore.reset());
+    render(<Toaster />);
+    act(() => void toast[variant]("Heads up"));
+    const item = screen.getByText("Heads up").closest("li")!;
+    expect(item.className).toContain(`[--tone:var(--${token})]`);
+    const icon = mixed({ ...theme, tone: theme[token] }, item.querySelector("svg")!.getAttribute("class")!, "text-");
+    expect(ratio(icon, popover)).toBeGreaterThanOrEqual(control);
   });
 });
 
-describe.each(themes)("radio card contrast in %s mode", (_mode, theme) => {
+function mixed(theme: Theme, className: string, prefix: string): Rgb {
+  const m = new RegExp(`(?:^|\\s)${prefix}\\[color-mix\\(in_oklab,var\\(--([\\w-]+)\\)_(\\d+)%,var\\(--([\\w-]+)\\)\\)\\]`).exec(className)!;
+  const [top, under] = [parse(theme[m[1]]).lab, parse(theme[m[3]]).lab];
+  const share = Number(m[2]) / 100;
+  return toRgb(top.map((v, i) => v * share + under[i] * (1 - share)) as Lab);
+}
+
+describe.each(themes)("card state contrast in %s mode at hue %s", (_mode, _hue, theme) => {
+  const page = parse(theme.background).rgb;
+  const interactive = cardVariants({ variant: "interactive" });
+  const fills: [string, Rgb][] = [
+    ["hovered", paint(theme, interactive, "hover:bg-", page)!],
+    ["pressed", mixed(theme, interactive, "active:bg-")],
+    ["selected", mixed(theme, cardVariants({ variant: "selected" }), "bg-")],
+    ["dangerous", mixed(theme, cardVariants({ variant: "danger" }), "bg-")],
+  ];
+
+  it.each(fills)("keeps body and muted text legible when %s", (_state, fill) => {
+    expect(ratio(parse(theme.foreground).rgb, fill)).toBeGreaterThanOrEqual(text);
+    expect(ratio(parse(theme["muted-foreground"]).rgb, fill)).toBeGreaterThanOrEqual(text);
+  });
+
+  it("has danger row dividers that stay visible on the card", () => {
+    const cls = cardVariants({ variant: "danger" });
+    const card = mixed(theme, cls, "bg-");
+    expect(ratio(paint(theme, cls, "divide-", card)!, card)).toBeGreaterThanOrEqual(1.5);
+  });
+});
+
+describe.each(themes)("radio card contrast in %s mode at hue %s", (mode, _hue, theme) => {
   const page = parse(theme.background).rgb;
   const checked = "has-\\[\\[data-state=checked\\]\\]:";
   const invalid = "has-\\[\\[aria-invalid=true\\]\\]:";
@@ -293,7 +366,7 @@ describe.each(themes)("radio card contrast in %s mode", (_mode, theme) => {
   });
 });
 
-describe.each(themes)("controls on a card in %s mode", (_mode, theme) => {
+describe.each(themes)("controls on a card in %s mode at hue %s", (mode, _hue, theme) => {
   const card = colour(theme, "card", undefined, parse(theme.background).rgb);
   const thumb = parse(theme.thumb).rgb;
   const field = parse(theme.field).rgb;
@@ -318,7 +391,7 @@ describe.each(themes)("controls on a card in %s mode", (_mode, theme) => {
 
   it("has a field fill that is never darker than a light card or lighter than a dark card", () => {
     const lighter = luminance(field) >= luminance(card);
-    expect(_mode === "light" ? lighter : !lighter || luminance(field) === luminance(card)).toBe(true);
+    expect(mode === "light" ? lighter : !lighter || luminance(field) === luminance(card)).toBe(true);
   });
 
   it("has an input edge that stands apart from the field", () => {

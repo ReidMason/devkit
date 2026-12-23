@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, type ComponentProps } from "react";
 import { cn } from "./cn";
 import { controlSurface } from "./control";
 import { useFieldControl } from "./field";
+import { mergeRefs } from "./merge-refs";
 
 export type TextareaProps = ComponentProps<"textarea"> & {
   invalid?: boolean;
@@ -27,18 +28,14 @@ export function Textarea({ invalid, autoGrow = false, className, ref, onInput, .
       {...props}
       {...control}
       data-invalid={isInvalid || undefined}
-      ref={(node) => {
-        inner.current = node;
-        if (typeof ref === "function") ref(node);
-        else if (ref) ref.current = node;
-      }}
+      ref={mergeRefs(inner, ref)}
       onInput={(e) => {
         fit();
         onInput?.(e);
       }}
       className={cn(
         controlSurface,
-        "min-h-20 w-full px-3 py-2 read-only:bg-muted read-only:shadow-none motion-safe:transition-colors motion-safe:duration-200",
+        "min-h-20 w-full px-3 py-2 read-only:bg-muted motion-safe:transition-colors motion-safe:duration-reveal-fade motion-safe:ease-flow",
         autoGrow ? "resize-none overflow-hidden" : "resize-y",
         className,
       )}

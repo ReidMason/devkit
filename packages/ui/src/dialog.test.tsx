@@ -1,5 +1,6 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import {
   Button,
   ConfirmDialog,
@@ -216,5 +217,22 @@ describe("ConfirmDialog", () => {
     await user.click(screen.getByRole("button", { name: "Cancel" }));
     expect(onOpenChange).toHaveBeenCalledWith(false);
     expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("returns focus to the button that opened it when there is no trigger", async () => {
+    function Controlled() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button onClick={() => setOpen(true)}>Restart selected</button>
+          <Confirm trigger={undefined} open={open} onOpenChange={setOpen} />
+        </>
+      );
+    }
+    const user = userEvent.setup();
+    render(<Controlled />);
+    await user.click(screen.getByRole("button", { name: "Restart selected" }));
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Restart selected" })).toHaveFocus());
   });
 });

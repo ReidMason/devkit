@@ -8,7 +8,7 @@ export function SwapFade({ swapKey, className, ...props }: SwapFadeProps) {
   return (
     <div
       key={swapKey}
-      className={cn("motion-safe:animate-[swap-in_350ms_cubic-bezier(0.22,1,0.36,1)_both]", className)}
+      className={cn("motion-safe:animate-[swap-in_var(--transition-duration-reveal)_var(--ease-flow)_both]", className)}
       {...props}
     />
   );

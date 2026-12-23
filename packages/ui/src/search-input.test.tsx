@@ -83,6 +83,6 @@ describe("SearchInput", () => {
 
   it("hides the native search cancel button so only the custom clear shows", () => {
     const { container } = render(<SearchInput aria-label="Find" />);
-    expect(container.firstElementChild?.className).toContain("[&_input::-webkit-search-cancel-button]:appearance-none");
+    expect(container.firstElementChild?.className).toContain("[&_input::-webkit-search-cancel-button]:hidden");
   });
 });

@@ -7,7 +7,7 @@ import { Spinner } from "./spinner";
 
 export const buttonVariants = cva(
   cn(
-    "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,scale] motion-safe:duration-150 motion-safe:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60",
+    "inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-sm font-medium whitespace-nowrap motion-safe:transition-[color,background-color,border-color,scale] motion-safe:duration-press motion-safe:ease-flow motion-safe:active:not-[[aria-haspopup]]:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60",
     focusRing,
   ),
   {
@@ -15,7 +15,6 @@ export const buttonVariants = cva(
       variant: {
         primary: "bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80",
         secondary: "border border-secondary-foreground/50 bg-secondary text-secondary-foreground hover:bg-secondary/80 active:bg-secondary/70",
-        tertiary: "bg-tertiary text-tertiary-foreground hover:bg-tertiary/90 active:bg-tertiary/80",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 active:bg-destructive/80",
         outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground active:bg-accent-foreground/15",
         ghost: "hover:bg-accent hover:text-accent-foreground active:bg-accent-foreground/15",

@@ -49,7 +49,7 @@ export function Breadcrumbs({
                 aria-label={`${expandLabel} (${hiddenCount})`}
                 onClick={expand}
                 className={cn(
-                  "inline-flex h-6 min-w-8 items-center justify-center rounded-sm px-1.5 text-muted-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent-foreground/15 motion-safe:transition-colors motion-safe:duration-200",
+                  "inline-flex h-6 min-w-8 items-center justify-center rounded-sm px-1.5 text-muted-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent-foreground/15 motion-safe:transition-colors motion-safe:duration-press motion-safe:ease-flow",
                   focusRing,
                 )}
               >
@@ -71,7 +71,7 @@ export function BreadcrumbLink({ asChild = false, className, ...props }: Breadcr
     <Comp
       data-slot="breadcrumb-link"
       className={cn(
-        "-mx-1 inline-block max-w-48 truncate rounded-sm px-1 py-0.5 underline-offset-4 hover:text-foreground hover:underline motion-safe:transition-colors motion-safe:duration-200",
+        "-mx-1 inline-block max-w-48 truncate rounded-sm px-1 py-0.5 underline-offset-4 hover:text-foreground hover:underline motion-safe:transition-colors motion-safe:duration-press motion-safe:ease-flow",
         focusRing,
         className,
       )}

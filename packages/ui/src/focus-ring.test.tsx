@@ -4,7 +4,7 @@ import { Button, HoldToDelete, Toggle } from "./index";
 const offsetRing = ["focus-visible:ring-2", "focus-visible:ring-offset-2", "focus-visible:ring-offset-background"];
 
 describe("focus ring", () => {
-  const variants = ["primary", "secondary", "tertiary", "destructive", "outline", "ghost", "link"] as const;
+  const variants = ["primary", "secondary", "destructive", "outline", "ghost", "link"] as const;
 
   it.each(variants)("is offset from the %s Button so it stays visible", (variant) => {
     render(<Button variant={variant}>Go</Button>);

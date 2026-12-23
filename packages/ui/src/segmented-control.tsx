@@ -2,7 +2,8 @@ import * as RadioGroup from "@radix-ui/react-radio-group";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
-import { useSlidingIndicator } from "./sliding-indicator";
+import { mergeRefs } from "./merge-refs";
+import { SlidingIndicator, useSlidingIndicator } from "./sliding-indicator";
 
 const size = {
   sm: "h-8 px-3 text-sm",
@@ -35,29 +36,23 @@ export function SegmentedControl({
     <RadioGroup.Root
       {...props}
       orientation="horizontal"
-      ref={(node) => {
-        trackRef.current = node;
-        if (typeof ref === "function") ref(node);
-        else if (ref) ref.current = node;
-      }}
+      ref={mergeRefs(trackRef, ref)}
       className={cn(
-        "group group/slider relative max-w-full gap-0 overflow-x-auto rounded-lg border border-border bg-secondary p-1",
+        "group/slider relative max-w-full gap-0 overflow-x-auto rounded-full bg-muted p-1",
         fullWidth ? "flex w-full" : "inline-flex",
         className,
       )}
     >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute top-1 bottom-1 left-1 w-(--indicator-w) translate-x-[calc(var(--indicator-x)-0.25rem)] rounded-md bg-primary shadow-[0_1px_2px_color-mix(in_oklab,var(--foreground)_20%,transparent)] group-data-[ready]/slider:motion-safe:transition-[translate,width,scale] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.25,1,0.5,1)] motion-safe:group-has-[[role=radio]:active:not(:disabled)]:scale-x-95"
-      />
+      <SlidingIndicator />
       {options.map((option) => (
         <RadioGroup.Item
           key={option.value}
           value={option.value}
           disabled={option.disabled}
           className={cn(
-            "relative z-10 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md font-medium whitespace-nowrap text-secondary-foreground select-none hover:text-foreground disabled:cursor-not-allowed disabled:opacity-60 aria-checked:text-primary-foreground aria-checked:hover:text-primary-foreground motion-safe:transition-colors motion-safe:duration-300",
+            "relative z-10 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full font-medium whitespace-nowrap text-secondary-foreground select-none hover:text-foreground disabled:cursor-not-allowed disabled:opacity-60 aria-checked:text-primary-foreground aria-checked:hover:text-primary-foreground motion-safe:transition-colors motion-safe:duration-stretch-lead motion-safe:ease-flow",
             focusRing,
+            "focus-visible:ring-offset-muted",
             size[sizeKey],
             fullWidth && "flex-1",
           )}

@@ -36,14 +36,14 @@ export function SelectTrigger({ size = "md", className, children, ...props }: Se
       className={cn(
         controlSurface,
         "group inline-flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 text-left data-[placeholder]:text-muted-foreground",
-        "motion-safe:transition-colors hover:not-disabled:bg-muted data-[state=open]:bg-muted",
+        "motion-safe:transition-colors motion-safe:duration-reveal-fade motion-safe:ease-flow hover:not-disabled:bg-muted data-[state=open]:bg-muted",
         controlSize[size],
         className,
       )}
     >
       <span className="min-w-0 flex-1 truncate">{children}</span>
       <SelectPrimitive.Icon asChild>
-        <span className="text-muted-foreground motion-safe:transition-transform motion-safe:duration-200 group-data-[state=open]:rotate-180">
+        <span className="text-muted-foreground motion-safe:transition-transform motion-safe:duration-reveal-fade motion-safe:ease-flow group-data-[state=open]:rotate-180">
           <Chevron />
         </span>
       </SelectPrimitive.Icon>

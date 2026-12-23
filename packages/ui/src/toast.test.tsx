@@ -167,6 +167,17 @@ describe("toast.promise", () => {
     expect(screen.queryByText("Syncing")).not.toBeInTheDocument();
   });
 
+  it("shows the droplet spinner while loading, without a second announcement", async () => {
+    let resolve!: () => void;
+    const promise = new Promise<void>((r) => (resolve = r));
+    render(<Toaster />);
+    act(() => void toast.promise(promise, { loading: "Syncing", success: "Synced", error: "Failed" }));
+    const spinner = toastOf("Syncing").querySelector("[data-spinner]");
+    expect(spinner).toHaveAttribute("aria-hidden", "true");
+    await act(async () => resolve());
+    expect(toastOf("Synced").querySelector("[data-spinner]")).toBeNull();
+  });
+
   it("turns into an error toast on rejection", async () => {
     let reject!: (reason: Error) => void;
     const promise = new Promise<number>((_, r) => (reject = r));

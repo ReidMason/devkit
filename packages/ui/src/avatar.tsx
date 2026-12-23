@@ -3,12 +3,11 @@ import { Children, useState, type ComponentProps } from "react";
 import { cn } from "./cn";
 
 const tones = [
-  "bg-primary/15 text-[color-mix(in_oklab,var(--primary)_55%,var(--foreground))]",
-  "bg-tertiary/15 text-[color-mix(in_oklab,var(--tertiary)_55%,var(--foreground))]",
-  "bg-success/18 text-[color-mix(in_oklab,var(--success)_45%,var(--foreground))]",
-  "bg-info/15 text-[color-mix(in_oklab,var(--info)_55%,var(--foreground))]",
-  "bg-warning/22 text-[color-mix(in_oklab,var(--warning)_35%,var(--foreground))]",
-  "bg-destructive/14 text-[color-mix(in_oklab,var(--destructive)_55%,var(--foreground))]",
+  "bg-[color-mix(in_oklab,var(--primary)_15%,var(--card))] text-[color-mix(in_oklab,var(--primary)_55%,var(--foreground))]",
+  "bg-[color-mix(in_oklab,var(--success)_18%,var(--card))] text-[color-mix(in_oklab,var(--success)_45%,var(--foreground))]",
+  "bg-[color-mix(in_oklab,var(--info)_15%,var(--card))] text-[color-mix(in_oklab,var(--info)_55%,var(--foreground))]",
+  "bg-[color-mix(in_oklab,var(--warning)_22%,var(--card))] text-[color-mix(in_oklab,var(--warning)_35%,var(--foreground))]",
+  "bg-[color-mix(in_oklab,var(--destructive)_14%,var(--card))] text-[color-mix(in_oklab,var(--destructive)_55%,var(--foreground))]",
 ];
 
 function toneFor(name: string) {
@@ -25,7 +24,7 @@ export function initialsOf(name: string) {
 }
 
 export const avatarVariants = cva(
-  "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-border font-medium select-none",
+  "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-medium select-none",
   {
     variants: {
       size: { sm: "size-8 text-xs", md: "size-10 text-sm", lg: "size-14 text-lg" },
@@ -59,7 +58,7 @@ export function Avatar({ name, src, size, className, ...props }: AvatarProps) {
           alt=""
           onLoad={() => setLoadedSrc(src)}
           onError={() => setFailedSrc(src)}
-          className={cn("absolute inset-0 size-full object-cover motion-safe:transition-opacity motion-safe:duration-200", loaded ? "opacity-100" : "opacity-0")}
+          className={cn("absolute inset-0 size-full object-cover motion-safe:transition-opacity motion-safe:duration-reveal-fade motion-safe:ease-flow", loaded ? "opacity-100" : "opacity-0")}
         />
       )}
     </span>

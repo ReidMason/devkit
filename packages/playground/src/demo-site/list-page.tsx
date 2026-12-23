@@ -58,7 +58,7 @@ import {
   StatusDot,
   useBulkSelection,
 } from "@reidmason/ui";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   isServiceStatus,
   serviceTone,
@@ -69,13 +69,15 @@ import {
 
 function ServiceSheet({
   service,
-  onClose,
+  open,
+  onOpenChange,
 }: {
   service: Service | null;
-  onClose: () => void;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }) {
   return (
-    <Sheet open={service !== null} onOpenChange={(open) => !open && onClose()}>
+    <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent>
         {service ? (
           <>
@@ -83,7 +85,7 @@ function ServiceSheet({
               <SheetTitle>{service.name}</SheetTitle>
               <SheetDescription>Owned by {service.owner}</SheetDescription>
             </SheetHeader>
-            <SheetBody className="grid gap-2 text-sm">
+            <SheetBody className="grid content-start gap-2 text-sm">
               <p className="flex items-center gap-2">
                 <StatusDot
                   variant={serviceTone[service.status]}
@@ -218,6 +220,7 @@ const statusOrder = { down: 0, degraded: 1, healthy: 2 } as const;
 export function ListPage() {
   const [query, setQuery] = useState("");
   const [detail, setDetail] = useState<Service | null>(null);
+  const [detailOpen, setDetailOpen] = useState(false);
   const [restartOpen, setRestartOpen] = useState(false);
   const [status, setStatus] = useState<ServiceStatus | undefined>();
   const [showOwner, setShowOwner] = useState(true);
@@ -238,9 +241,18 @@ export function ListPage() {
   );
   const ids = useMemo(() => visible.map((service) => service.id), [visible]);
   const selection = useBulkSelection(ids);
+  const bulkHeader = useRef<HTMLDivElement>(null);
+  const restarted = useRef(false);
+
+  // Restarting clears the selection, which removes the button that opened the dialog.
+  useEffect(() => {
+    if (restartOpen || !restarted.current) return;
+    restarted.current = false;
+    bulkHeader.current?.querySelector<HTMLElement>("[role=checkbox]")?.focus();
+  }, [restartOpen]);
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <Popover>
           <PopoverAnchor asChild>
@@ -257,7 +269,7 @@ export function ListPage() {
               About search
             </Button>
           </PopoverTrigger>
-          <PopoverContent aria-label="About search">
+          <PopoverContent aria-label="About search" className="grid justify-items-start gap-3">
             <p className="text-sm">
               Search matches service names. Combine it with the status filters
               below.
@@ -269,7 +281,7 @@ export function ListPage() {
             </PopoverClose>
           </PopoverContent>
         </Popover>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           <ViewMenu
             showOwner={showOwner}
             onShowOwnerChange={setShowOwner}
@@ -295,7 +307,7 @@ export function ListPage() {
       <List
         aria-label="Services"
         header={
-          <BulkHeader selection={selection}>
+          <BulkHeader ref={bulkHeader} selection={selection}>
             <Button size="sm" onClick={() => setRestartOpen(true)}>
               Restart selected
             </Button>
@@ -331,7 +343,7 @@ export function ListPage() {
                 {service.region}
               </span>
             </ListItemBody>
-            <ListItemTrailing>
+            <ListItemTrailing className="max-sm:flex-col max-sm:items-end">
               <Badge variant={serviceTone[service.status]}>
                 {service.status}
               </Badge>
@@ -339,7 +351,10 @@ export function ListPage() {
                 size="sm"
                 variant="ghost"
                 aria-label={`View ${service.name}`}
-                onClick={() => setDetail(service)}
+                onClick={() => {
+                  setDetail(service);
+                  setDetailOpen(true);
+                }}
               >
                 View
               </Button>
@@ -347,7 +362,7 @@ export function ListPage() {
           </ListItem>
         ))}
       </List>
-      <ServiceSheet service={detail} onClose={() => setDetail(null)} />
+      <ServiceSheet service={detail} open={detailOpen} onOpenChange={setDetailOpen} />
       <ConfirmDialog
         open={restartOpen}
         onOpenChange={setRestartOpen}
@@ -355,6 +370,7 @@ export function ListPage() {
         description="Selected services restart one at a time."
         confirmLabel="Restart"
         onConfirm={() => {
+          restarted.current = true;
           selection.clear();
         }}
       />

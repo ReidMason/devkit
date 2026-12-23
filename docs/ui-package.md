@@ -18,7 +18,7 @@ In the app's `index.css`, after `@import "tailwindcss";` and `@import "./base.cs
 @import "@reidmason/ui/theme.css";
 ```
 
-- `theme.css` defines the **Theme tokens** and exposes them to Tailwind, so utilities like `bg-tertiary` work.
+- `theme.css` defines the **Theme tokens** and exposes them to Tailwind, so utilities like `bg-primary` work.
 - `theme.css` also declares `@source` for the package, so component classes are generated in the app's build with no extra line. Apps that still have an explicit `@source` for `@reidmason/ui` can remove it.
 
 ## Use a component
@@ -32,7 +32,7 @@ import { Button } from "@reidmason/ui";
 
 `Button` props:
 
-- `variant`: `primary` (default), `secondary`, `tertiary`, `destructive`, `outline`, `ghost`, `link`.
+- `variant`: `primary` (default), `secondary`, `destructive`, `outline`, `ghost`, `link`.
 - `size`: `sm` (32px), `md` (40px, default), `lg` (48px, larger text), `icon` (40px square).
 - `loading`: shows an inline spinner in place of the label (width stays fixed), disables the button and sets `aria-busy`. Not allowed with `asChild`.
 - `asChild`: render the child element (link, router link) with button styling.
@@ -57,7 +57,7 @@ import { Button } from "@reidmason/ui";
 
 - `checked` / `onCheckedChange`: controlled use. Omit `checked` for uncontrolled use.
 - `defaultChecked`: initial state when uncontrolled (default `false`).
-- `color`: Theme token for the on track: `primary` (default), `secondary`, `tertiary` or `destructive`. `secondary` paints the track with `muted-foreground` so it stays visible on the page. Disabled toggles drop to 60% opacity, like `Button`.
+- `color`: Theme token for the on track: `primary` (default), `secondary` or `destructive`. `secondary` paints the track with `muted-foreground` so it stays visible on the page. Disabled toggles drop to 60% opacity, like `Button`.
 - `name` / `value`: submit with a native form (a hidden input is rendered inside a `<form>`; sent only when on, `value` defaults to `"on"`). Also `required` and `form`.
 - `label` / `description`: Optional visible text beside the switch, laid out and linked like `Checkbox` (the label toggles it, `description` feeds `aria-describedby`, merged with any `aria-describedby` you pass; `id` is generated unless given). `description` renders only alongside a `label`. With a `label`, `className` styles the wrapper (the switch keeps its fixed size); without one, `className` goes to the switch and you pass `aria-label`. Other native `<button>` props are accepted.
 
@@ -76,13 +76,32 @@ import { Button } from "@reidmason/ui";
 </DescriptionList>
 ```
 
+`List` animates rows in and out as they are added and removed. Pass each row as a direct child with a stable `key`: a `ListItem`, or a component that renders one. Rows inside fragments count as direct children. A single component that renders several rows still works, but `List` can't see those rows change, so they appear and disappear at once.
+
+```tsx
+<List empty={<EmptyState title="No services match" />}>
+  {services.map((service) => <ServiceRow key={service.id} service={service} />)}
+</List>
+```
+
 Import only from `@reidmason/ui`. Do not add a local copy of a component the package provides.
 
 ## Customise
 
 From least to most invasive:
 
-1. Override **Theme tokens** in the app's CSS, after the theme import:
+1. Set the theme hue on the document root, after the theme import. Primary and every neutral follow it in light and dark; status colours stay fixed. The default is plum (`325`).
+
+   ```css
+   :root {
+     --theme-hue: 150;
+     --theme-chroma: 0.08;
+   }
+   ```
+
+   `--theme-chroma` (default `0.125`) is optional and softens harsh hues such as green. Both only work on the root, because the light theme is resolved there. A `.dark` section inside a light page picks up the hue. `--theme-hue` must be a plain number: changing it at runtime blends to the new hue over 700ms, passing through the hues between, so go the short way round (from `325` to `365` rather than `5`).
+
+2. Override individual **Theme tokens** the same way:
 
    ```css
    :root {
@@ -91,14 +110,35 @@ From least to most invasive:
    }
    ```
 
-2. Pass `className`. It is merged last and wins over built-in classes.
-3. Use `asChild` to change the rendered element.
+3. Pass `className`. It is merged last and wins over built-in classes.
+4. Use `asChild` to change the rendered element.
 
-Tokens: `background`, `foreground`, `primary`, `secondary`, `tertiary`, `destructive`, `success`, `warning`, `muted`, `accent` (each colour with a `-foreground` partner except `background`/`foreground`), plus `card` and `popover` (each with a `-foreground` partner), `field` (the fill for form controls, so they sit cleanly inside cards), `border`, `input`, `ring` and `radius`. There are no `sidebar` tokens; apps that need them define their own. Token names are public API; values are not. Components use tokens only, so do not hardcode colours in their place.
+Tokens: `background`, `foreground`, `primary`, `secondary`, `destructive`, `success`, `warning`, `info`, `muted`, `accent` (each colour with a `-foreground` partner except `background`/`foreground`), plus `card` and `popover` (each with a `-foreground` partner), `field` (the fill for form controls, so they sit cleanly inside cards), `well` (an area set into a surface), `tint` (droplet artwork), `border`, `input`, `ring`, `thumb` (Toggle and Slider thumbs), `lift` (the `shadow-lift` utility) and `radius` (default `1rem`, drives `rounded-sm` to `rounded-4xl`). There are no `sidebar` tokens; apps that need them define their own. Token names are public API; values are not. Components use tokens only, so do not hardcode colours in their place.
+
+## Motion
+
+`theme.css` ships the curve and durations the components share, as CSS variables and Tailwind utilities: `ease-flow` (`--ease-flow`), `ease-theme-change` (`--ease-theme-change`), `ease-droplet-lead` and `ease-droplet-trail`, `delay-toast-content` and `delay-droplet-trail` (`--transition-delay-<name>`) and `duration-<name>` (`--transition-duration-<name>`), where `<name>` is `press`, `stretch-lead`, `stretch-trail`, `toggle-lead`, `toggle-trail`, `toggle-fill`, `toast-in`, `toast-out`, `overlay-in`, `overlay-out`, `reveal`, `reveal-fade`, `tick`, `droplet-turn`, `droplet-pass`, `shimmer`, `hold-pop`, `hold-tremor`, `theme-change` or `hue-change`. Use them behind `motion-safe:`.
+
+`theme.css` also ships three utilities the components use, and apps may too: `shadow-overlay` (the shadow under menus, dialogs and toasts), `shadow-thumb` (Toggle and Slider thumbs) and `scroll-fade-x`, which makes an element scroll sideways and fades only the edges with more to show. An `overflow-*` class in `className` replaces `scroll-fade-x`.
 
 ## Dark mode
 
-Add the `.dark` class to an ancestor (usually `<html>`). It overrides the same tokens, and `theme.css` declares `@custom-variant dark (&:is(.dark *));` so Tailwind `dark:` utilities follow the class rather than `prefers-color-scheme`. The package ships no toggle; the app owns when the class is set. Override dark values under `.dark { ... }`.
+Add the `.dark` class to an ancestor (usually `<html>`). It overrides the same tokens, and `theme.css` declares `@custom-variant dark (&:is(.dark *));` so Tailwind `dark:` utilities follow the class rather than `prefers-color-scheme`. The app owns the mode and when the class is set. Override dark values under `.dark { ... }`.
+
+`changeThemeFrom(control, update)` opens the new mode as a circle from the control that was pressed. It runs `update` straight away where view transitions aren't supported or reduced motion is on.
+
+```tsx
+const control = useRef<HTMLButtonElement>(null);
+
+<Toggle
+  ref={control}
+  aria-label="Dark mode"
+  checked={dark}
+  onCheckedChange={() => changeThemeFrom(control.current, () => setDark((current) => !current))}
+/>
+```
+
+`update` can run a frame after the press, so flip the current mode as above. Passing on the value from `onCheckedChange` loses a quick second press.
 
 ## Versioning
 
@@ -108,5 +148,7 @@ Strict semver. The version is the git tag: pushing `ui-vX.Y.Z` publishes version
 - Minor: new variants, props or tokens.
 - Patch: fixes and visual-only tweaks.
 - Deprecated API is marked `@deprecated` in the types for at least one minor release before removal in a major, so editors warn early.
+
+Release notes and upgrade steps for releases that need them are in [ui-releases.md](ui-releases.md).
 
 A component missing from the package is built in the app first and promoted here once a second app needs it. Releases are described in [agents/pipelines.md](agents/pipelines.md#ui-package-release).
