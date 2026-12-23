@@ -317,4 +317,4 @@ Targets WCAG 2.1 AA, enforced by computed-contrast tests in `src/contrast.test.t
 This document is the target. `theme.css` has the colours, radii and motion tokens, but the components keep their previous outlined shapes and motion until they are updated to match. The `Refined` variant on the `prototype/ui-directions` branch shows the intended result.
 
 Still to settle during that work:
-- **Browsers:** droplets rely on SVG filters and scroll fades on scroll-driven animation. Only Chromium has been checked; Safari and Firefox need testing and a plain fallback.
+- **Browsers:** droplets rely on SVG filters. Only Chromium has been checked; Safari and Firefox need testing and a plain fallback. Edge fades (`scroll-fade-x`) are done: without scroll-driven animation, as in Firefox, the edge is plain and a thin scrollbar shows instead.
