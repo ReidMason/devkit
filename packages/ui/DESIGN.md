@@ -20,12 +20,12 @@ colors:
   card-foreground: "oklch(0.2 0.025 325)"
   popover: "oklch(1 0 0)"
   popover-foreground: "oklch(0.2 0.025 325)"
-  well: "oklch(0.962 0.009 325)"
+  well: "oklch(0.93 0.012 325)"
   muted: "oklch(0.94 0.01 325)"
   muted-foreground: "oklch(0.47 0.022 325)"
   accent: "oklch(0.925 0.02 325)"
   accent-foreground: "oklch(0.25 0.02 325)"
-  tint: "oklch(0.89 0.045 325)"
+  tint: "oklch(0.865 0.06 325)"
   border: "oklch(0.9 0.01 325)"
   input: "oklch(0.6 0.02 325)"
   ring: "oklch(0.36 0.125 325)"
@@ -147,10 +147,10 @@ One deep ink on quiet, faintly tinted neutrals. Primary and every neutral derive
 ### Neutral
 - **Page** (oklch(0.955 0.009 325); dark oklch(0.15 0.01 325)): the tinted canvas that lets white surfaces stand out.
 - **Surface** (`card`: oklch(1 0 0); dark oklch(0.2 0.013 325)): cards, lists, tables and the sidebar.
-- **Well** (oklch(0.962 0.009 325); dark oklch(0.25 0.017 325)): an area set into a surface, such as an empty state.
+- **Well** (oklch(0.93 0.012 325); dark oklch(0.25 0.017 325)): an area set into a surface or the page, such as an empty state. It is a clear step from both, so tone alone marks its edge.
 - **Ink Text** (`foreground`: oklch(0.2 0.025 325); dark oklch(0.95 0.008 325)) and **Quiet Text** (`muted-foreground`: oklch(0.47 0.022 325); dark oklch(0.73 0.02 325)).
 - **Muted** (oklch(0.94 0.01 325); dark oklch(0.245 0.014 325)): slider and segmented control tracks. **Accent** (oklch(0.925 0.02 325); dark oklch(0.325 0.025 325)): hover fills and progress tracks.
-- **Tint** (oklch(0.89 0.045 325); dark oklch(0.35 0.055 325)): droplet artwork only.
+- **Tint** (oklch(0.865 0.06 325); dark oklch(0.35 0.055 325)): droplet artwork only.
 - **Hairline** (`border`: oklch(0.9 0.01 325); dark white at 9%): dividers inside a surface. **Input Edge** (`input`: oklch(0.6 0.02 325); dark white at 35%): the boundary of form controls, outline buttons and slider tracks, at 3:1 or better.
 - `field` is white in light and the page colour in dark, so inputs read as a clean well.
 
@@ -215,17 +215,18 @@ Everything is rounded, and size sets how much. Buttons, chips, badges, nav items
 ## Motion
 Motion explains where something went or came from. Durations and curves are tokens, not per-component values.
 
-- **Flow** (`cubic-bezier(0.3, 0.85, 0.25, 1)`): the shared curve. It settles without overshoot. Exits use the standard `ease-in`.
+- **Flow** (`cubic-bezier(0.3, 0.85, 0.25, 1)`): the shared curve. It settles without overshoot. Exits use the standard `ease-in`, except a swiped toast, which uses `ease-out` so it carries on from the speed of the finger.
 - **Press** (150ms): button press-in, and hover or selected colour changes on buttons, chips, links and the slider thumb.
-- **Stretch** (leading edge 200ms, trailing edge 380ms): nav, tabs and segmented selections. The leading edge sets off first, so the shape stretches and then gathers itself. It is one solid block throughout, with no blob or tail.
+- **Stretch** (leading edge 200ms, trailing edge 380ms): nav, tabs and segmented selections. The leading edge sets off first, so the shape stretches and then gathers itself. It is one solid block throughout, with no blob or tail. When nothing is selected it fades out where it was, and fades back in with the next choice, using the Reveal fade.
 - **Toggle** (thumb 220ms and 320ms, colour 300ms): the thumb stretches across while colour floods out from it.
 - **Toast** (in 400ms, content fades in after 170ms; out 200ms): a small pill rises, then widens into the toast.
 - **Overlay** (in 240ms, out 150ms): a fade with a 3% scale and 6px rise. Closing part-way through opening carries on from where it is. Dialogs stay quiet.
-- **Reveal** (height 300ms, fade 220ms): field errors, filtered rows and collapsible content open and close; neighbours slide instead of jumping. SwapFade and a loaded Avatar image use the same timing.
+- **Reveal** (height 300ms, fade 220ms): field errors, filtered rows and collapsible content open and close; neighbours slide instead of jumping. SwapFade and a loaded Avatar image use the same timing, and BulkHeader actions use the fade alone.
 - **Tick** (200ms): a checkbox tick draws in and a radio dot scales in.
 - **Hold** (pop 450ms, tremor 70ms per shake): HoldToDelete only.
 - **Droplets** (spinner turn 1.7s; indeterminate pass 2.2s, second droplet 440ms behind, each droplet with its own curve): slow and continuous while waiting. The two passes overlap so the track is never empty.
 - **Shimmer** (1.6s): the Skeleton sweep.
+- **Ping** (Tailwind's `animate-ping`, 1s): a pulsing StatusDot. It is the one stock animation, because it loops and nothing has to match it.
 - **Theme change** (620ms, `cubic-bezier(0.65, 0, 0.35, 1)`): light and dark both open as a circle from the control that was pressed. It has its own curve so the circle gathers pace slowly enough to follow. A hue change blends over 700ms because `--theme-hue` is a registered number that transitions on the root.
 
 Sliders follow the pointer with no delay. Buttons only press in by 3%, and not at all when they open an overlay, so the overlay is placed against a still button. Cards, forms and tables have no liquid motion.
@@ -284,7 +285,7 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 
 **List.** A divided list on the card surface with a 24px radius, Lift (dropped inside a Card) and no outline; filtered rows use Reveal; an optional header sits on the muted fill.
 
-**Accordion, Collapsible.** A divided list with hairlines and no boxes. Triggers are 44px with optional leading icon and trailing summary; the chevron rotates 180deg and content uses Reveal. Collapsible is the standalone version.
+**Accordion, Collapsible.** A divided list with hairlines and no boxes. Triggers are 44px with optional leading icon and trailing summary; the chevron rotates 180deg and content uses Reveal. The focus ring reaches 8px past the trigger on each side, so it never touches the label. Collapsible is the standalone version.
 
 **Table.** Flat scroll wrapper (focusable) on the card surface with a 24px radius and no outline, a muted uppercase header, hairline row dividers and `comfortable` or `compact` density. Rows highlight on hover; `selected` adds a 10% tint and a 2px inset bar. `numeric` cells are right-aligned with tabular numbers. `SortableHead` sets `aria-sort` and is controlled; there is no built-in sorting.
 

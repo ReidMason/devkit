@@ -36,8 +36,8 @@
   --input: oklch(0.6 calc(var(--theme-chroma) * 0.16) var(--theme-hue));
   --ring: oklch(0.36 var(--theme-chroma) var(--theme-hue));
   --thumb: oklch(1 0 0);
-  --well: oklch(0.962 calc(var(--theme-chroma) * 0.072) var(--theme-hue));
-  --tint: oklch(0.89 calc(var(--theme-chroma) * 0.36) var(--theme-hue));
+  --well: oklch(0.93 calc(var(--theme-chroma) * 0.096) var(--theme-hue));
+  --tint: oklch(0.865 calc(var(--theme-chroma) * 0.48) var(--theme-hue));
   --lift: 0 1px 1px oklch(0.2 calc(var(--theme-chroma) * 0.24) var(--theme-hue) / 5%), 0 10px 24px -18px oklch(0.2 calc(var(--theme-chroma) * 0.24) var(--theme-hue) / 22%);
   --field: oklch(1 0 0);
 }

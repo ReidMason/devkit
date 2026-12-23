@@ -1,7 +1,6 @@
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
-import { focusRing } from "./focus-ring";
 import { Reveal, type RevealProps } from "./reveal";
 
 function ChevronIcon({ className }: { className?: string }) {
@@ -39,8 +38,7 @@ export function DisclosureTrigger({ className, children, icon, summary, asChild,
       {...props}
       className={cn(
         "group flex min-h-11 w-full cursor-pointer items-center gap-3 py-3 text-left text-sm font-medium text-foreground select-none disabled:cursor-not-allowed disabled:opacity-60",
-        focusRing,
-        "rounded-md focus-visible:ring-inset focus-visible:ring-offset-0",
+        "relative outline-none focus-visible:before:absolute focus-visible:before:-inset-x-2 focus-visible:before:inset-y-0 focus-visible:before:rounded-md focus-visible:before:ring-2 focus-visible:before:ring-ring focus-visible:before:ring-inset",
         className,
       )}
     >

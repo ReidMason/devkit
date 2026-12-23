@@ -56,7 +56,7 @@ const tones = {
 
 const itemMotion = cn(
   "motion-safe:transition-[grid-template-rows] motion-safe:duration-toast-in motion-safe:ease-flow motion-safe:starting:grid-rows-[0fr]",
-  "motion-safe:data-[state=closed]:animate-[toast-out_var(--transition-duration-toast-out)_ease-in_forwards] motion-safe:data-[state=closed]:duration-toast-out motion-safe:data-[state=closed]:ease-in-out",
+  "motion-safe:data-[state=closed]:animate-[toast-out_var(--transition-duration-toast-out)_ease-in_forwards] motion-safe:data-[state=closed]:duration-toast-out motion-safe:data-[state=closed]:ease-in",
   "motion-safe:data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x) motion-safe:data-[swipe=cancel]:translate-x-0 motion-safe:data-[swipe=cancel]:transition-transform",
   "motion-safe:data-[swipe=end]:animate-[toast-swipe-out_var(--transition-duration-toast-out)_ease-out_forwards]",
 );

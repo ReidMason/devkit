@@ -67,16 +67,16 @@
       "well": {
         "role": "neutral",
         "displayName": "Well",
-        "canonical": "oklch(0.962 0.009 325)",
+        "canonical": "oklch(0.93 0.012 325)",
         "tonalRamp": [
-          "oklch(0.15 0.004 325)",
-          "oklch(0.26 0.007 325)",
-          "oklch(0.38 0.009 325)",
-          "oklch(0.5 0.009 325)",
-          "oklch(0.62 0.009 325)",
-          "oklch(0.74 0.007 325)",
-          "oklch(0.85 0.004 325)",
-          "oklch(0.95 0.002 325)"
+          "oklch(0.15 0.005 325)",
+          "oklch(0.26 0.009 325)",
+          "oklch(0.38 0.012 325)",
+          "oklch(0.5 0.012 325)",
+          "oklch(0.62 0.012 325)",
+          "oklch(0.74 0.009 325)",
+          "oklch(0.85 0.005 325)",
+          "oklch(0.95 0.003 325)"
         ]
       },
       "foreground": {
@@ -142,16 +142,16 @@
       "tint": {
         "role": "neutral",
         "displayName": "Tint",
-        "canonical": "oklch(0.89 0.045 325)",
+        "canonical": "oklch(0.865 0.06 325)",
         "tonalRamp": [
-          "oklch(0.15 0.02 325)",
-          "oklch(0.26 0.034 325)",
-          "oklch(0.38 0.045 325)",
-          "oklch(0.5 0.045 325)",
-          "oklch(0.62 0.045 325)",
-          "oklch(0.74 0.036 325)",
-          "oklch(0.85 0.022 325)",
-          "oklch(0.95 0.009 325)"
+          "oklch(0.15 0.027 325)",
+          "oklch(0.26 0.045 325)",
+          "oklch(0.38 0.06 325)",
+          "oklch(0.5 0.06 325)",
+          "oklch(0.62 0.06 325)",
+          "oklch(0.74 0.048 325)",
+          "oklch(0.85 0.029 325)",
+          "oklch(0.95 0.012 325)"
         ]
       },
       "border": {
@@ -307,7 +307,7 @@
       {
         "name": "flow",
         "value": "cubic-bezier(0.3, 0.85, 0.25, 1)",
-        "purpose": "Shared curve. Settles without overshoot."
+        "purpose": "Shared curve. Settles without overshoot. Exits use ease-in, except a swiped toast (ease-out)."
       },
       {
         "name": "press",
@@ -317,7 +317,7 @@
       {
         "name": "stretch",
         "value": "200ms leading, 380ms trailing",
-        "purpose": "Nav, tabs and segmented selections."
+        "purpose": "Nav, tabs and segmented selections. Fades with the reveal fade when nothing is selected."
       },
       {
         "name": "toggle",
@@ -337,7 +337,7 @@
       {
         "name": "reveal",
         "value": "300ms height, 220ms fade",
-        "purpose": "Errors, filtered rows, collapsible content, swapped content and loaded images."
+        "purpose": "Errors, filtered rows, collapsible content, swapped content and loaded images. Bulk actions use the fade alone."
       },
       {
         "name": "tick",
@@ -358,6 +358,11 @@
         "name": "shimmer",
         "value": "1.6s",
         "purpose": "Skeleton sweep."
+      },
+      {
+        "name": "ping",
+        "value": "1s, Tailwind's animate-ping",
+        "purpose": "Pulsing StatusDot."
       },
       {
         "name": "theme-change",
@@ -546,6 +551,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "2618a89e15aa93fb473ba2b3edce19f752968b1bc6ef495a0213b35b2f6f7a55"
+    "digest": "f25addd9e76b2f881e452c8df03b69b13cd356f0c05c322c6ada77b2845b2c32"
   }
 }

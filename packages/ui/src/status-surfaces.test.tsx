@@ -60,6 +60,11 @@ describe("EmptyState", () => {
     expect(style(empty).backgroundColor).toBe(style(screen.getByTestId("well")).backgroundColor);
   });
 
+  it.each(themes)("has a well that stands apart from the page and a card by tone in %s mode at hue %s", (_mode, _hue, theme) => {
+    for (const under of ["background", "card"])
+      expect(ratio(parse(theme.well).rgb, parse(theme[under]).rgb)).toBeGreaterThanOrEqual(1.07);
+  });
+
   it.each(themes)("has an icon colour that stands apart from its droplet in %s mode at hue %s", (_mode, _hue, theme) => {
     expect(ratio(parse(theme.foreground).rgb, parse(theme.tint).rgb)).toBeGreaterThanOrEqual(3);
   });

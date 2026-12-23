@@ -49,7 +49,7 @@ describe("one hue theming", () => {
     expect(parts(light.primary)).toEqual([0.36, 0.125, 325]);
     expect(parts(light.background)).toEqual([0.955, 0.009, 325]);
     expect(parts(light["muted-foreground"])).toEqual([0.47, 0.022, 325]);
-    expect(parts(light.tint)).toEqual([0.89, 0.045, 325]);
+    expect(parts(light.tint)).toEqual([0.865, 0.06, 325]);
     const dark = resolveTheme("dark");
     expect(parts(dark.primary)).toEqual([0.82, 0.105, 325]);
     expect(parts(dark.background)).toEqual([0.15, 0.01, 325]);
