@@ -16,7 +16,6 @@ import {
   SegmentedControl,
   Separator,
   StatusDot,
-  SwapFade,
   Text,
   TextLink,
 } from "@reidmason/ui";
@@ -92,20 +91,18 @@ export function OverviewPage() {
               ]}
             />
           </div>
-          <SwapFade swapKey={filter}>
-            <List aria-label="Recent changes">
-              {changes.map((change) => (
-                <ListItem key={change.title}>
-                  <ListItemBody>
-                    <span className="truncate">{change.title}</span>
-                  </ListItemBody>
-                  <ListItemTrailing className="text-muted-foreground tabular-nums">
-                    {change.change}
-                  </ListItemTrailing>
-                </ListItem>
-              ))}
-            </List>
-          </SwapFade>
+          <List aria-label="Recent changes">
+            {changes.map((change) => (
+              <ListItem key={change.title}>
+                <ListItemBody>
+                  <span className="truncate">{change.title}</span>
+                </ListItemBody>
+                <ListItemTrailing className="text-muted-foreground tabular-nums">
+                  {change.change}
+                </ListItemTrailing>
+              </ListItem>
+            ))}
+          </List>
           <TextLink href="#/overview">View audit log</TextLink>
         </CardContent>
       </Card>

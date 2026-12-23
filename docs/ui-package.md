@@ -109,7 +109,7 @@ Tokens: `background`, `foreground`, `primary`, `secondary`, `destructive`, `succ
 
 ## Motion
 
-`theme.css` ships the curve and durations the components share, as CSS variables and Tailwind utilities: `ease-flow` (`--ease-flow`), `delay-toast-content` (`--transition-delay-toast-content`) and `duration-<name>` (`--transition-duration-<name>`), where `<name>` is `stretch-lead`, `stretch-trail`, `toggle-lead`, `toggle-trail`, `toggle-fill`, `toast-in`, `toast-out`, `overlay-in`, `overlay-out`, `reveal`, `reveal-fade`, `droplet-turn`, `droplet-pass`, `theme-change` or `hue-change`. Use them behind `motion-safe:`.
+`theme.css` ships the curve and durations the components share, as CSS variables and Tailwind utilities: `ease-flow` (`--ease-flow`), `delay-toast-content` (`--transition-delay-toast-content`) and `duration-<name>` (`--transition-duration-<name>`), where `<name>` is `press`, `stretch-lead`, `stretch-trail`, `toggle-lead`, `toggle-trail`, `toggle-fill`, `toast-in`, `toast-out`, `overlay-in`, `overlay-out`, `reveal`, `reveal-fade`, `tick`, `droplet-turn`, `droplet-pass`, `theme-change` or `hue-change`. Use them behind `motion-safe:`.
 
 ## Dark mode
 

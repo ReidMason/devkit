@@ -50,6 +50,7 @@ describe("theme.css as a consumer imports it", () => {
     ["transition-duration-overlay-out", "150ms"],
     ["transition-duration-reveal", "300ms"],
     ["transition-duration-reveal-fade", "220ms"],
+    ["transition-duration-tick", "200ms"],
     ["transition-duration-droplet-turn", "1.7s"],
     ["transition-duration-droplet-pass", "2.2s"],
     ["transition-duration-theme-change", "620ms"],

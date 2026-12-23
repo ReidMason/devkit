@@ -222,6 +222,7 @@ Motion explains where something went or came from. Durations and curves are toke
 - **Toast** (in 400ms, content fades in after 170ms; out 200ms): a small pill rises, then widens into the toast.
 - **Overlay** (in 240ms, out 150ms): a fade with a 3% scale and 6px rise. Closing part-way through opening carries on from where it is. Dialogs stay quiet.
 - **Reveal** (height 300ms, fade 220ms): field errors, filtered rows and collapsible content open and close; neighbours slide instead of jumping.
+- **Tick** (200ms): a checkbox tick draws in and a radio dot scales in.
 - **Droplets** (spinner turn 1.7s, indeterminate pass 2.2s): slow and continuous while waiting.
 - **Theme change** (620ms): dark mode opens as a circle from the control that was pressed. A hue change blends over 700ms.
 
