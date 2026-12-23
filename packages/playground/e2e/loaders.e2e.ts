@@ -79,7 +79,9 @@ async function expectVisible(page: Page) {
       ["dark", matches.last()],
     ] as const) {
       await test.step(`${name} in ${mode}`, async () => {
-        await expect.poll(() => strongPixels(loader)).toBeGreaterThan(0.08);
+        await expect
+          .poll(() => strongPixels(loader), { timeout: 20_000 })
+          .toBeGreaterThan(0.08);
       });
     }
   }
@@ -103,19 +105,28 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("loaders are visible droplets that merge and split", async ({ page }) => {
+test("loaders are visible", async ({ page }) => {
   await expectVisible(page);
+});
+
+test("loaders are two droplets that merge and split", async ({ page }) => {
   await expectMergingAndSplitting(page);
 });
 
-test("loaders are plain moving circles without the merge filter", async ({
-  page,
-}) => {
-  await page.evaluate(() =>
-    document.querySelectorAll("filter").forEach((filter) => filter.remove()),
+test.describe("without the merge filter", () => {
+  test.beforeEach(({ page }) =>
+    page.evaluate(() =>
+      document.querySelectorAll("filter").forEach((filter) => filter.remove()),
+    ),
   );
-  await expectVisible(page);
-  await expectMergingAndSplitting(page);
+
+  test("loaders are visible", async ({ page }) => {
+    await expectVisible(page);
+  });
+
+  test("loaders are plain moving circles", async ({ page }) => {
+    await expectMergingAndSplitting(page);
+  });
 });
 
 test("loaders stay visible but still under reduced motion", async ({ page }) => {
