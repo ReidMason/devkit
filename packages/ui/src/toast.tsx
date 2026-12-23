@@ -103,7 +103,7 @@ function ToastItem({ record, open, defaultDuration }: { record: ToastRecord; ope
             data-slot="toast-surface"
             className={cn(
               overlaySurface,
-              "absolute inset-0 -z-10 overflow-hidden rounded-2xl border-0 group-focus-visible/toast:ring-2 group-focus-visible/toast:ring-ring",
+              "absolute inset-0 -z-10 overflow-hidden rounded-2xl group-focus-visible/toast:ring-2 group-focus-visible/toast:ring-ring",
               surfaceMotion,
             )}
           >
