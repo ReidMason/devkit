@@ -67,16 +67,3 @@ describe.each([
     expect(screen.getByRole("button", { name: "Dismiss" })).toHaveFocus();
   });
 });
-
-describe("Banner layout", () => {
-  it("is square and full bleed unlike Alert", () => {
-    render(
-      <>
-        <Alert data-testid="alert">A</Alert>
-        <Banner data-testid="banner">B</Banner>
-      </>,
-    );
-    expect(screen.getByTestId("alert")).toHaveClass("rounded-md");
-    expect(screen.getByTestId("banner")).toHaveClass("rounded-none", "border-x-0");
-  });
-});

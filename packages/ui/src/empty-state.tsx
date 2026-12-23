@@ -1,13 +1,14 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
+import { Droplets } from "./droplets";
 import { EmptyTrayIcon } from "./layout-icons";
 
-const emptyStateVariants = cva("flex text-foreground", {
+const emptyStateVariants = cva("flex rounded-xl bg-well text-foreground", {
   variants: {
     size: {
-      full: "flex-col items-center gap-4 rounded-lg border border-dashed border-input px-6 py-12 text-center",
-      compact: "flex-row items-start gap-3 rounded-md border border-dashed border-input px-4 py-3 text-left",
+      full: "flex-col items-center gap-4 px-6 py-12 text-center",
+      compact: "flex-row items-start gap-3 p-4 text-left",
     },
   },
   defaultVariants: { size: "full" },
@@ -40,10 +41,17 @@ export function EmptyState({
         data-slot="empty-state-icon"
         aria-hidden="true"
         className={cn(
-          "flex shrink-0 items-center justify-center border border-border bg-muted text-muted-foreground shadow-[inset_0_1px_2px_color-mix(in_oklab,var(--foreground)_12%,transparent)] [&>svg]:size-[55%]",
-          compact ? "size-9 rounded-md" : "size-14 rounded-lg",
+          "relative isolate flex shrink-0 items-center justify-center",
+          compact ? "h-10 w-13 [&>svg]:size-4" : "h-22 w-30 [&>svg]:size-7",
         )}
       >
+        <span className="absolute inset-0 -z-10 text-tint">
+          <Droplets viewBox="0 0 120 88" blur={5}>
+            <circle cx="60" cy="45" r="32" />
+            <circle cx="94" cy="23" r="13" />
+            <circle cx="24" cy="66" r="10" />
+          </Droplets>
+        </span>
         {icon ?? <EmptyTrayIcon />}
       </div>
       <div className={cn("grid min-w-0 gap-1", compact ? "flex-1" : "max-w-sm justify-items-center")}>
