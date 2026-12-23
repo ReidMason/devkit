@@ -96,6 +96,7 @@
   --transition-duration-overlay-out: 150ms;
   --transition-duration-reveal: 300ms;
   --transition-duration-reveal-fade: 220ms;
+  --transition-duration-tick: 200ms;
   --transition-duration-droplet-turn: 1.7s;
   --transition-duration-droplet-pass: 2.2s;
   --transition-duration-theme-change: 620ms;
@@ -247,11 +248,6 @@
   to { opacity: 0; translate: 0 1rem; }
 }
 
-@keyframes toast-in {
-  from { opacity: 0; translate: 0 12px; }
-  to { opacity: 1; translate: 0 0; }
-}
-
 @keyframes toast-out {
   from { opacity: 1; }
   to { opacity: 0; }
@@ -265,15 +261,6 @@
 @keyframes toast-countdown {
   from { scale: 1 1; }
   to { scale: 0 1; }
-}
-@keyframes disclosure-down {
-  from { height: 0; opacity: 0; }
-  to { height: var(--radix-accordion-content-height); opacity: 1; }
-}
-
-@keyframes disclosure-up {
-  from { height: var(--radix-accordion-content-height); opacity: 1; }
-  to { height: 0; opacity: 0; }
 }
 
 @keyframes swap-in {

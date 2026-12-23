@@ -43,50 +43,69 @@ import {
 import { useState } from "react";
 
 function GeneralCard() {
+  const [name, setName] = useState("Acme Deploys");
+  const [attempted, setAttempted] = useState(false);
+  const missingName = attempted && !name.trim();
   return (
-    <Card>
-      <CardHeader divided>
-        <CardTitle>General</CardTitle>
-        <CardDescription>
-          How your workspace appears to the team.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="grid gap-4">
-        <Field label="Workspace name" hint="Shown in the sidebar" required>
-          <Input defaultValue="Acme Deploys" />
-        </Field>
-        <Field label="Description" hint="Optional">
-          <Textarea
-            autoGrow
-            defaultValue="Deploys and services for the platform team."
-          />
-        </Field>
-        <Field label="Region">
-          <Select defaultValue="eu-west">
-            <SelectTrigger aria-label="Region">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectLabel>Europe</SelectLabel>
-                <SelectItem value="eu-west">Europe (Ireland)</SelectItem>
-              </SelectGroup>
-              <SelectSeparator />
-              <SelectGroup>
-                <SelectLabel>Rest of world</SelectLabel>
-                <SelectItem value="us-east">US East (Virginia)</SelectItem>
-                <SelectItem value="ap-south">
-                  Asia Pacific (Singapore)
-                </SelectItem>
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-        </Field>
-      </CardContent>
-      <CardFooter divided className="justify-end">
-        <Button variant="ghost">Cancel</Button>
-        <Button>Save changes</Button>
-      </CardFooter>
+    <Card asChild>
+      <form
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          setAttempted(true);
+        }}
+      >
+        <CardHeader divided>
+          <CardTitle>General</CardTitle>
+          <CardDescription>
+            How your workspace appears to the team.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-4">
+          <Field
+            label="Workspace name"
+            hint="Shown in the sidebar"
+            required
+            error={missingName && "Enter a workspace name"}
+          >
+            <Input
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+            />
+          </Field>
+          <Field label="Description" hint="Optional">
+            <Textarea
+              autoGrow
+              defaultValue="Deploys and services for the platform team."
+            />
+          </Field>
+          <Field label="Region">
+            <Select defaultValue="eu-west">
+              <SelectTrigger aria-label="Region">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  <SelectLabel>Europe</SelectLabel>
+                  <SelectItem value="eu-west">Europe (Ireland)</SelectItem>
+                </SelectGroup>
+                <SelectSeparator />
+                <SelectGroup>
+                  <SelectLabel>Rest of world</SelectLabel>
+                  <SelectItem value="us-east">US East (Virginia)</SelectItem>
+                  <SelectItem value="ap-south">
+                    Asia Pacific (Singapore)
+                  </SelectItem>
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </Field>
+        </CardContent>
+        <CardFooter divided className="justify-end">
+          <Button variant="ghost">Cancel</Button>
+          <Button type="submit">Save changes</Button>
+        </CardFooter>
+      </form>
     </Card>
   );
 }

@@ -1,4 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { Checkbox, EmptyState, List, ListItem, ListItemBody, ListItemLeading, ListItemTrailing } from "./index";
 
 describe("List", () => {
@@ -75,5 +77,56 @@ describe("List", () => {
     );
     expect(screen.getByTestId("list")).toHaveClass("extra");
     expect(screen.getByTestId("item")).toHaveClass("row");
+  });
+
+  const names = () => screen.getAllByRole("listitem").map((row) => row.textContent);
+
+  function Named({ rows, empty }: { rows: string[]; empty?: string }) {
+    return (
+      <List empty={empty && <EmptyState title={empty} />}>
+        {rows.map((row) => <ListItem key={row}>{row}</ListItem>)}
+      </List>
+    );
+  }
+
+  it("follows its rows as they are filtered, sorted and updated", () => {
+    const { rerender } = render(<Named rows={["a", "b", "c", "d"]} />);
+    rerender(<Named rows={["b", "d"]} />);
+    expect(names()).toEqual(["b", "d"]);
+    rerender(<Named rows={["d", "c", "b"]} />);
+    expect(names()).toEqual(["d", "c", "b"]);
+    rerender(<Named rows={[]} />);
+    expect(screen.queryByRole("listitem")).not.toBeInTheDocument();
+    rerender(<Named rows={["a"]} />);
+    expect(names()).toEqual(["a"]);
+  });
+
+  it("swaps between rows and the empty state as rows come and go", () => {
+    const { rerender } = render(<Named rows={["a"]} empty="Nothing" />);
+    rerender(<Named rows={[]} empty="Nothing" />);
+    expect(screen.queryByRole("list")).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Nothing" })).toBeInTheDocument();
+    rerender(<Named rows={["b", "c"]} empty="Nothing" />);
+    expect(names()).toEqual(["b", "c"]);
+    expect(screen.queryByText("Nothing")).not.toBeInTheDocument();
+  });
+
+  it("drops rows that are not ListItems as soon as they are removed", () => {
+    const { rerender } = render(<List><li key="plain">Plain</li><ListItem key="row">Row</ListItem></List>);
+    rerender(<List><ListItem key="row">Row</ListItem></List>);
+    expect(names()).toEqual(["Row"]);
+  });
+
+  it("keeps a row's own state when its neighbours leave and return", async () => {
+    function Counter({ name }: { name: string }) {
+      const [count, setCount] = useState(0);
+      return <ListItem><button type="button" onClick={() => setCount(count + 1)}>{`${name} ${count}`}</button></ListItem>;
+    }
+    const list = (rows: string[]) => <List>{rows.map((name) => <Counter key={name} name={name} />)}</List>;
+    const { rerender } = render(list(["a", "b"]));
+    await userEvent.click(screen.getByRole("button", { name: "b 0" }));
+    rerender(list(["b"]));
+    rerender(list(["a", "b"]));
+    expect(names()).toEqual(["a 0", "b 1"]);
   });
 });

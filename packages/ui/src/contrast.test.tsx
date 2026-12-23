@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Alert } from "./alert";
 import { Button } from "./button";
@@ -10,6 +10,8 @@ import { RadioGroup, RadioItem } from "./radio-group";
 import { HoldToDelete } from "./hold-to-delete";
 import { Slider } from "./slider";
 import { blend, luminance, parse, ratio, themes, toRgb, type Lab, type Rgb, type Theme } from "./test-theme";
+import { toast, Toaster } from "./toast";
+import { toastStore } from "./toast-store";
 import { Toggle } from "./toggle";
 
 const text = 4.5;
@@ -249,6 +251,25 @@ describe.each(themes)("alert contrast in %s mode at hue %s", (_mode, _hue, theme
       const icon = mixed(toned, el.querySelector("svg")!.getAttribute("class")!, "text-");
       expect(ratio(icon, mixed(toned, el.className, "bg-"))).toBeGreaterThanOrEqual(control);
     });
+  });
+});
+
+describe.each(themes)("toast contrast in %s mode at hue %s", (_mode, _hue, theme) => {
+  const popover = parse(theme.popover).rgb;
+
+  it.each([
+    ["info", "info"],
+    ["success", "success"],
+    ["warning", "warning"],
+    ["error", "destructive"],
+  ] as const)("keeps the %s icon distinguishable from the surface", (variant, token) => {
+    act(() => toastStore.reset());
+    render(<Toaster />);
+    act(() => void toast[variant]("Heads up"));
+    const item = screen.getByText("Heads up").closest("li")!;
+    expect(item.className).toContain(`[--tone:var(--${token})]`);
+    const icon = mixed({ ...theme, tone: theme[token] }, item.querySelector("svg")!.getAttribute("class")!, "text-");
+    expect(ratio(icon, popover)).toBeGreaterThanOrEqual(control);
   });
 });
 
