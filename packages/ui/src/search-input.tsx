@@ -28,7 +28,7 @@ function ClearIcon() {
 }
 
 // React ignores assigning .value directly; the prototype setter bypasses its tracker so the input event fires onChange.
-const hideNativeClear = "[&_input::-webkit-search-cancel-button]:appearance-none";
+const hideNativeClear = "[&_input::-webkit-search-cancel-button]:hidden";
 
 const valueSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
 
