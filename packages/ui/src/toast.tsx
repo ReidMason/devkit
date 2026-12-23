@@ -142,7 +142,7 @@ function ToastItem({ record, open, defaultDuration }: { record: ToastRecord; ope
             <ToastPrimitive.Close
               aria-label="Dismiss notification"
               className={cn(
-                "-my-1 inline-flex size-9 shrink-0 items-center justify-center rounded-full text-popover-foreground/70 hover:bg-foreground/10 hover:text-popover-foreground active:bg-foreground/15 motion-safe:transition-colors",
+                "-my-1 inline-flex size-9 shrink-0 items-center justify-center rounded-full text-popover-foreground/70 hover:bg-foreground/10 hover:text-popover-foreground active:bg-foreground/15 motion-safe:transition-colors motion-safe:duration-press motion-safe:ease-flow",
                 focusRing,
               )}
             >
