@@ -36,7 +36,8 @@ export type StatusDotProps = Omit<ComponentProps<"span">, "children"> &
 
 export function StatusDot({ variant, size, pulse = false, className, "aria-label": label, ...props }: StatusDotProps) {
   const labelled = label !== undefined;
-  const { drop, bud } = shapes[variant ?? "neutral"];
+  const shape = shapes[variant ?? "neutral"];
+  const { drop, bud } = shape;
   return (
     <span
       {...(labelled ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
@@ -50,10 +51,17 @@ export function StatusDot({ variant, size, pulse = false, className, "aria-label
           </svg>
         </span>
       )}
-      <Droplets viewBox="0 0 10 10" blur={0.5} className="relative">
-        {drop}
-        {bud}
-      </Droplets>
+      {shape === budding ? (
+        <Droplets viewBox="0 0 10 10" blur={0.5} className="relative">
+          {drop}
+          {bud}
+        </Droplets>
+      ) : (
+        <svg aria-hidden viewBox="0 0 10 10" fill="currentColor" className="relative block size-full overflow-visible">
+          {drop}
+          {bud}
+        </svg>
+      )}
     </span>
   );
 }
