@@ -16,6 +16,7 @@ import {
   TableRow,
   useBulkSelection,
 } from "./index";
+import { holdAnimations } from "./test-animations";
 
 const ids = ["a", "b", "c"];
 
@@ -140,6 +141,20 @@ describe("bulk select with List", () => {
     render(<ListHarness />);
     await userEvent.click(screen.getByRole("button", { name: "Skip a" }));
     expect(screen.getByRole("checkbox", { name: "Select a" })).toHaveAttribute("aria-checked", "false");
+  });
+});
+
+describe("bulk actions leaving", () => {
+  it("are out of reach until they have gone", async () => {
+    const finish = holdAnimations();
+    render(<ListHarness />);
+    await userEvent.click(screen.getByRole("checkbox", { name: "Select b" }));
+    await finish();
+    await userEvent.click(screen.getByRole("checkbox", { name: "Select b" }));
+    expect(screen.getByText("Sync selected").closest("[inert]")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Sync selected" })).not.toBeInTheDocument();
+    await finish();
+    expect(screen.queryByText("Sync selected")).not.toBeInTheDocument();
   });
 });
 

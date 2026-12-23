@@ -40,21 +40,23 @@ function canAnimate(node: HTMLElement) {
   return typeof node.animate === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function animateShape(node: HTMLElement, from: Shape, to: Shape): Animation[] {
+function animateShape(node: HTMLElement, from: Shape, to: Shape, fadeOnly: boolean): Animation[] {
   const { size, fade, easing } = motionTokens(node);
   const { opacity: fromOpacity, ...fromSize } = from;
   const { opacity: toOpacity, ...toSize } = to;
   const minHeight = "0px";
+  const fading = node.animate([{ opacity: fromOpacity }, { opacity: toOpacity }], { duration: fade, easing, fill: "forwards" });
+  if (fadeOnly) return [fading];
   return [
     node.animate([{ ...fromSize, minHeight }, { ...toSize, minHeight }], { duration: size, easing, fill: "forwards" }),
-    node.animate([{ opacity: fromOpacity }, { opacity: toOpacity }], { duration: fade, easing, fill: "forwards" }),
+    fading,
   ];
 }
 
 export type UseRevealOptions = {
   show: boolean;
-  /** Opens on mount instead of starting open. */
   appear?: boolean;
+  fadeOnly?: boolean;
   onHidden?: () => void;
   ref?: Ref<HTMLElement>;
 };
@@ -64,8 +66,7 @@ type RevealState = {
   props: { ref: RefCallback<HTMLElement>; inert?: boolean; "aria-hidden"?: boolean };
 };
 
-/** Opens and closes one element, which stays `present` but inert until it has closed. */
-export function useReveal({ show, appear = false, onHidden, ref }: UseRevealOptions): RevealState {
+export function useReveal({ show, appear = false, fadeOnly = false, onHidden, ref }: UseRevealOptions): RevealState {
   const [present, setPresent] = useState(show);
   const node = useRef<HTMLElement | null>(null);
   const shown = useRef(show && !appear);
@@ -98,14 +99,14 @@ export function useReveal({ show, appear = false, onHidden, ref }: UseRevealOpti
     const from = show && !interrupted ? closed : shapeOf(el);
     for (const animation of running.current) animation.cancel();
     const to = show ? shapeOf(el) : closed;
-    el.style.overflow = "hidden";
-    const animations = animateShape(el, from, to);
+    if (!fadeOnly) el.style.overflow = "hidden";
+    const animations = animateShape(el, from, to, fadeOnly);
     running.current = animations;
     void Promise.all(animations.map((animation) => animation.finished)).then(
       () => running.current === animations && settle(),
       () => {},
     );
-  }, [show, onHidden]);
+  }, [show, fadeOnly, onHidden]);
 
   const attach: RefCallback<HTMLElement> = useCallback(
     (el: HTMLElement | null) => {
@@ -122,7 +123,6 @@ export function useReveal({ show, appear = false, onHidden, ref }: UseRevealOpti
 export type RevealProps = ComponentProps<"div"> & {
   show: boolean;
   onHidden?: () => void;
-  /** Keeps closed content in the document, hidden. */
   keepMounted?: boolean;
 };
 

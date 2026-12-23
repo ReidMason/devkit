@@ -2,6 +2,7 @@ import { type ComponentProps, type ReactNode, useCallback, useId, useMemo, useSt
 import { Button } from "./button";
 import { Checkbox, type CheckboxProps } from "./checkbox";
 import { cn } from "./cn";
+import { useReveal } from "./reveal";
 
 export type BulkSelection<Id extends string | number = string> = {
   selected: ReadonlySet<Id>;
@@ -64,6 +65,7 @@ export type BulkHeaderProps = Omit<ComponentProps<"div">, "children"> & {
 export function BulkHeader({ selection, className, children, "aria-label": ariaLabel = "Bulk actions", ...props }: BulkHeaderProps) {
   const id = useId();
   const { count } = selection;
+  const actions = useReveal({ show: count > 0, fadeOnly: true });
   return (
     <div
       role="region"
@@ -76,8 +78,8 @@ export function BulkHeader({ selection, className, children, "aria-label": ariaL
       <label htmlFor={id} className="cursor-pointer font-medium tabular-nums">
         <span role="status">{count > 0 ? `${count} selected` : "Select all"}</span>
       </label>
-      {count > 0 ? (
-        <div className="ml-auto flex items-center gap-2">
+      {actions.present ? (
+        <div {...actions.props} className="ml-auto flex items-center gap-2">
           {children}
           <Button size="sm" variant="ghost" onClick={selection.clear}>
             Clear selection
