@@ -223,7 +223,7 @@ Motion explains where something went or came from. Durations and curves are toke
 - **Overlay** (in 240ms, out 150ms): a fade with a 3% scale and 6px rise. Dialogs stay quiet.
 - **Reveal** (height 300ms, fade 220ms): field errors, filtered rows and collapsible content open and close; neighbours slide instead of jumping.
 - **Droplets** (spinner turn 1.7s, indeterminate pass 2.2s): slow and continuous while waiting.
-- **Theme change** (620ms): dark mode opens as a circle from the control that was pressed. A hue change blends over 700ms.
+- **Theme change** (620ms, `cubic-bezier(0.65, 0, 0.35, 1)`): light and dark both open as a circle from the control that was pressed. It has its own curve so the circle gathers pace slowly enough to follow. A hue change blends over 700ms.
 
 Sliders follow the pointer with no delay. Buttons only press in by 3%. Cards, forms and tables have no liquid motion.
 
