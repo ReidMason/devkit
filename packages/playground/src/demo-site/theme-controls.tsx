@@ -5,8 +5,9 @@ import {
   PopoverTrigger,
   Slider,
   Toggle,
+  changeThemeFrom,
 } from "@reidmason/ui";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const hues = [
   { name: "Plum", hue: 325 },
@@ -28,6 +29,7 @@ function setVars(vars: Record<string, string | null>) {
 }
 
 export function ThemeControls() {
+  const darkSwitch = useRef<HTMLButtonElement>(null);
   const [dark, setDark] = useState(() =>
     documentRoot().classList.contains("dark"),
   );
@@ -54,8 +56,13 @@ export function ThemeControls() {
       <label className="flex items-center gap-2 text-sm">
         Dark mode
         <Toggle
+          ref={darkSwitch}
           checked={dark}
-          onCheckedChange={setDark}
+          onCheckedChange={() =>
+            changeThemeFrom(darkSwitch.current, () =>
+              setDark((current) => !current),
+            )
+          }
           aria-label="Dark mode"
         />
       </label>

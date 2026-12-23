@@ -109,11 +109,26 @@ Tokens: `background`, `foreground`, `primary`, `secondary`, `destructive`, `succ
 
 ## Motion
 
-`theme.css` ships the curve and durations the components share, as CSS variables and Tailwind utilities: `ease-flow` (`--ease-flow`), `delay-toast-content` (`--transition-delay-toast-content`) and `duration-<name>` (`--transition-duration-<name>`), where `<name>` is `press`, `stretch-lead`, `stretch-trail`, `toggle-lead`, `toggle-trail`, `toggle-fill`, `toast-in`, `toast-out`, `overlay-in`, `overlay-out`, `reveal`, `reveal-fade`, `tick`, `droplet-turn`, `droplet-pass`, `theme-change` or `hue-change`. Use them behind `motion-safe:`.
+`theme.css` ships the curve and durations the components share, as CSS variables and Tailwind utilities: `ease-flow` (`--ease-flow`), `ease-theme-change` (`--ease-theme-change`), `delay-toast-content` (`--transition-delay-toast-content`) and `duration-<name>` (`--transition-duration-<name>`), where `<name>` is `press`, `stretch-lead`, `stretch-trail`, `toggle-lead`, `toggle-trail`, `toggle-fill`, `toast-in`, `toast-out`, `overlay-in`, `overlay-out`, `reveal`, `reveal-fade`, `tick`, `droplet-turn`, `droplet-pass`, `theme-change` or `hue-change`. Use them behind `motion-safe:`.
 
 ## Dark mode
 
-Add the `.dark` class to an ancestor (usually `<html>`). It overrides the same tokens, and `theme.css` declares `@custom-variant dark (&:is(.dark *));` so Tailwind `dark:` utilities follow the class rather than `prefers-color-scheme`. The package ships no toggle; the app owns when the class is set. Override dark values under `.dark { ... }`.
+Add the `.dark` class to an ancestor (usually `<html>`). It overrides the same tokens, and `theme.css` declares `@custom-variant dark (&:is(.dark *));` so Tailwind `dark:` utilities follow the class rather than `prefers-color-scheme`. The app owns the mode and when the class is set. Override dark values under `.dark { ... }`.
+
+`changeThemeFrom(control, update)` opens the new mode as a circle from the control that was pressed. It runs `update` straight away where view transitions aren't supported or reduced motion is on.
+
+```tsx
+const control = useRef<HTMLButtonElement>(null);
+
+<Toggle
+  ref={control}
+  aria-label="Dark mode"
+  checked={dark}
+  onCheckedChange={() => changeThemeFrom(control.current, () => setDark((current) => !current))}
+/>
+```
+
+`update` can run a frame after the press, so flip the current mode as above. Passing on the value from `onCheckedChange` loses a quick second press.
 
 ## Versioning
 

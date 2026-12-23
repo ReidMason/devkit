@@ -13,6 +13,7 @@ describe("cn", () => {
 
   it.each([
     ["ease-flow", "ease-linear"],
+    ["ease-theme-change", "ease-linear"],
     ["ease-flow", "ease-[cubic-bezier(0,0,1,1)]"],
     ["shadow-lift", "shadow-none"],
     ["shadow-lift", "shadow-[0_1px_2px_black]"],

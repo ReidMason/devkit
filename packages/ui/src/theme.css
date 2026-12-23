@@ -82,6 +82,7 @@
 
 @theme static {
   --ease-flow: cubic-bezier(0.3, 0.85, 0.25, 1);
+  --ease-theme-change: cubic-bezier(0.65, 0, 0.35, 1);
   --transition-duration-press: 150ms;
   --transition-duration-stretch-lead: 200ms;
   --transition-duration-stretch-trail: 380ms;
@@ -176,6 +177,23 @@
 @keyframes edge-fade-end {
   from { --edge-fade-end: 40px; }
   to { --edge-fade-end: 0px; }
+}
+
+[data-theme-change]::view-transition {
+  pointer-events: none;
+}
+
+[data-theme-change]::view-transition-old(root) {
+  animation: none;
+}
+
+[data-theme-change]::view-transition-new(root) {
+  animation: theme-change-circle var(--transition-duration-theme-change) var(--ease-theme-change);
+}
+
+@keyframes theme-change-circle {
+  from { clip-path: circle(0 at var(--theme-change-x) var(--theme-change-y)); }
+  to { clip-path: circle(150vmax at var(--theme-change-x) var(--theme-change-y)); }
 }
 
 @keyframes hold-tremor {
