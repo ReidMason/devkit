@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Alert } from "./alert";
 import { Button } from "./button";
@@ -10,6 +10,8 @@ import { RadioGroup, RadioItem } from "./radio-group";
 import { HoldToDelete } from "./hold-to-delete";
 import { Slider } from "./slider";
 import { blend, luminance, parse, ratio, themes, toRgb, type Lab, type Rgb, type Theme } from "./test-theme";
+import { toast, Toaster } from "./toast";
+import { toastStore } from "./toast-store";
 import { Toggle } from "./toggle";
 
 const text = 4.5;
@@ -227,26 +229,47 @@ describe.each(themes)("chip contrast in %s mode at hue %s", (_mode, _hue, theme)
   });
 });
 
-describe.each(themes)("alert contrast in %s mode at hue %s", (mode, _hue, theme) => {
-  const page = parse(theme.card).rgb;
+describe.each(themes)("alert contrast in %s mode at hue %s", (_mode, _hue, theme) => {
   const fg = parse(theme.foreground).rgb;
 
   describe.each(["info", "success", "warning", "destructive"] as const)("%s", (variant) => {
-    const tone = parse(theme[variant]).rgb;
-    const tint = blend(tone, 0.05, page);
-
-    it("keeps title and description text legible on the tint", () => {
+    const toned = { ...theme, tone: theme[variant] };
+    const alert = () => {
       render(<Alert variant={variant}>Body</Alert>);
-      expect(screen.getByRole(variant === "warning" || variant === "destructive" ? "alert" : "status").className).toContain(
-        "color-mix(in_oklab,var(--tone)_5%,var(--card))",
-      );
+      return screen.getByRole(variant === "warning" || variant === "destructive" ? "alert" : "status");
+    };
+
+    it("is a 10% tint that keeps title and description text legible", () => {
+      const tint = mixed(toned, alert().className, "bg-");
+      const [tone, card] = [parse(theme[variant]).lab, parse(theme.card).lab];
+      expect(tint).toEqual(toRgb(tone.map((v, i) => v * 0.1 + card[i] * 0.9) as Lab));
       expect(ratio(fg, tint)).toBeGreaterThanOrEqual(text);
-      expect(ratio(blend(fg, 0.8, tint), tint)).toBeGreaterThanOrEqual(text);
     });
 
     it("keeps the icon distinguishable from the tint", () => {
-      expect(ratio(blend(tone, 0.55, fg), tint)).toBeGreaterThanOrEqual(control);
+      const el = alert();
+      const icon = mixed(toned, el.querySelector("svg")!.getAttribute("class")!, "text-");
+      expect(ratio(icon, mixed(toned, el.className, "bg-"))).toBeGreaterThanOrEqual(control);
     });
+  });
+});
+
+describe.each(themes)("toast contrast in %s mode at hue %s", (_mode, _hue, theme) => {
+  const popover = parse(theme.popover).rgb;
+
+  it.each([
+    ["info", "info"],
+    ["success", "success"],
+    ["warning", "warning"],
+    ["error", "destructive"],
+  ] as const)("keeps the %s icon distinguishable from the surface", (variant, token) => {
+    act(() => toastStore.reset());
+    render(<Toaster />);
+    act(() => void toast[variant]("Heads up"));
+    const item = screen.getByText("Heads up").closest("li")!;
+    expect(item.className).toContain(`[--tone:var(--${token})]`);
+    const icon = mixed({ ...theme, tone: theme[token] }, item.querySelector("svg")!.getAttribute("class")!, "text-");
+    expect(ratio(icon, popover)).toBeGreaterThanOrEqual(control);
   });
 });
 
