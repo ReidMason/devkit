@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState, type ComponentProps, type Ref } from "react";
+import { useCallback, useLayoutEffect, useRef, useState, type ComponentProps, type Ref, type RefCallback } from "react";
 
 const closed = {
   height: "0px",
@@ -59,8 +59,13 @@ export type UseRevealOptions = {
   ref?: Ref<HTMLElement>;
 };
 
+type RevealState = {
+  present: boolean;
+  props: { ref: RefCallback<HTMLElement>; inert?: boolean; "aria-hidden"?: boolean };
+};
+
 /** Opens and closes one element, which stays `present` but inert until it has closed. */
-export function useReveal({ show, appear = false, onHidden, ref }: UseRevealOptions) {
+export function useReveal({ show, appear = false, onHidden, ref }: UseRevealOptions): RevealState {
   const [present, setPresent] = useState(show);
   const node = useRef<HTMLElement | null>(null);
   const shown = useRef(show && !appear);
@@ -102,7 +107,7 @@ export function useReveal({ show, appear = false, onHidden, ref }: UseRevealOpti
     );
   }, [show, onHidden]);
 
-  const attach = useCallback(
+  const attach: RefCallback<HTMLElement> = useCallback(
     (el: HTMLElement | null) => {
       node.current = el;
       if (typeof ref === "function") return ref(el);
