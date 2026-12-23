@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { cn } from "./cn";
 
 const shimmer =
-  "relative overflow-hidden bg-muted before:absolute before:inset-0 before:bg-[linear-gradient(90deg,transparent,color-mix(in_oklab,var(--foreground)_7%,transparent),transparent)] before:content-[''] before:opacity-0 motion-safe:before:opacity-100 motion-safe:before:animate-[skeleton-shimmer_1.6s_ease-in-out_infinite]";
+  "relative overflow-hidden bg-muted before:absolute before:inset-0 before:bg-[linear-gradient(90deg,transparent,color-mix(in_oklab,var(--foreground)_7%,transparent),transparent)] before:content-[''] before:opacity-0 motion-safe:before:opacity-100 motion-safe:before:animate-[skeleton-shimmer_var(--transition-duration-shimmer)_ease-in-out_infinite]";
 
 export function Skeleton({ className, ...props }: ComponentProps<"div">) {
   return <div aria-hidden data-skeleton className={cn("h-4 w-full rounded-md", shimmer, className)} {...props} />;

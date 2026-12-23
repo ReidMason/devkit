@@ -90,7 +90,7 @@ export function Slider({
           aria-label={labels[index]}
           aria-labelledby={labels[index] ? undefined : ariaLabelledBy}
           className={cn(
-            "group/thumb relative block size-5 cursor-grab rounded-full bg-thumb shadow-[0_1px_3px_color-mix(in_oklab,var(--foreground)_40%,transparent)] ring-1 ring-input active:cursor-grabbing motion-safe:transition-transform motion-safe:duration-press motion-safe:ease-flow motion-safe:active:not-data-[disabled]:scale-110 data-[disabled]:cursor-not-allowed",
+            "group/thumb relative block size-5 cursor-grab rounded-full bg-thumb shadow-thumb ring-1 ring-input active:cursor-grabbing motion-safe:transition-transform motion-safe:duration-press motion-safe:ease-flow motion-safe:active:not-data-[disabled]:scale-110 data-[disabled]:cursor-not-allowed",
             focusRing,
           )}
         >
@@ -98,7 +98,7 @@ export function Slider({
             <span
               aria-hidden
               data-testid="slider-bubble"
-              className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-border bg-popover px-2 py-0.5 text-xs font-medium tabular-nums text-popover-foreground opacity-0 group-hover/thumb:opacity-100 group-focus/thumb:opacity-100 group-data-[disabled]/thumb:hidden motion-safe:transition-opacity motion-safe:duration-press motion-safe:ease-flow"
+              className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-sm bg-foreground px-2 py-0.5 text-xs font-medium tabular-nums text-background opacity-0 group-hover/thumb:opacity-100 group-focus/thumb:opacity-100 group-data-[disabled]/thumb:hidden motion-safe:transition-opacity motion-safe:duration-press motion-safe:ease-flow"
             >
               {formatValue(thumbValue)}
             </span>

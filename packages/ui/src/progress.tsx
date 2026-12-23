@@ -93,14 +93,14 @@ export function Progress({
                 width="28%"
                 height="100%"
                 rx={dropletRadius[size ?? "md"]}
-                className="[--pass-from:-28%] motion-safe:animate-[droplet-pass_var(--transition-duration-droplet-pass)_cubic-bezier(0.5,0,0.4,1)_infinite]"
+                className="[--pass-from:-28%] motion-safe:animate-[droplet-pass_var(--transition-duration-droplet-pass)_var(--ease-droplet-lead)_infinite]"
               />
               <rect
                 x="62%"
                 width="12%"
                 height="100%"
                 rx={dropletRadius[size ?? "md"]}
-                className="[--pass-from:-12%] motion-safe:animate-[droplet-pass_var(--transition-duration-droplet-pass)_cubic-bezier(0.65,0,0.3,1)_160ms_infinite_backwards]"
+                className="[--pass-from:-12%] motion-safe:animate-[droplet-pass_var(--transition-duration-droplet-pass)_var(--ease-droplet-trail)_var(--transition-delay-droplet-trail)_infinite_backwards]"
               />
             </Droplets>
           </RadixProgress.Indicator>

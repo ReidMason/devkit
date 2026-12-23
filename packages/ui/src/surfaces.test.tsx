@@ -139,6 +139,38 @@ describe("nested surfaces", () => {
   });
 });
 
+describe("small parts", () => {
+  it("have a fill and no outline", async () => {
+    await renderIn(
+      "light",
+      <>
+        <Avatar name="Ada Lovelace" />
+        <InlineCode>PORT</InlineCode>
+        <Prose><p><code>npm run dev</code></p></Prose>
+        <Slider aria-label="Volume" defaultValue={[40]} showValue />
+      </>,
+    );
+    for (const el of [screen.getByRole("img", { name: "Ada Lovelace" }), screen.getByText("PORT"), screen.getByText("npm run dev"), screen.getByTestId("slider-bubble")]) {
+      expect(outline(el)).toEqual([]);
+      expect(fill(el)).not.toBe("rgba(0, 0, 0, 0)");
+    }
+  });
+});
+
+describe("control thumbs", () => {
+  it.each(["light", "dark"] as const)("cast a dark shadow, never a light halo, in %s mode", async (mode) => {
+    await renderIn(
+      mode,
+      <>
+        <Slider aria-label="Volume" defaultValue={[40]} />
+        <Toggle aria-label="Alerts" />
+      </>,
+    );
+    for (const thumb of [screen.getByRole("slider"), screen.getByRole("switch").firstElementChild!])
+      expect(shadows(thumb).filter((layer) => /\b3px/.test(layer))).toEqual([expect.stringMatching(/^(?:rgba\(0, 0, 0, |oklab\(0 ).*0\.4\d*\)/)]);
+  });
+});
+
 describe("row hairlines", () => {
   it("divide list rows without closing off the last one", async () => {
     await renderIn("light", surfaces[0][2]);

@@ -99,8 +99,8 @@ export function HoldToDelete({
           phase === "holding" && "motion-safe:scale-[0.97]",
           phase === "holding" &&
             tremor &&
-            "motion-safe:animate-[hold-tremor_70ms_linear_calc(var(--hold-duration)*0.6)_infinite]",
-          phase === "done" && "motion-safe:animate-[hold-pop_450ms_ease-out]",
+            "motion-safe:animate-[hold-tremor_var(--transition-duration-hold-tremor)_linear_calc(var(--hold-duration)*0.6)_infinite]",
+          phase === "done" && "motion-safe:animate-[hold-pop_var(--transition-duration-hold-pop)_var(--ease-flow)]",
           className,
         )}
         onPointerDown={(e) => {

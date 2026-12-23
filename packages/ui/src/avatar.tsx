@@ -24,7 +24,7 @@ export function initialsOf(name: string) {
 }
 
 export const avatarVariants = cva(
-  "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-border font-medium select-none",
+  "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-medium select-none",
   {
     variants: {
       size: { sm: "size-8 text-xs", md: "size-10 text-sm", lg: "size-14 text-lg" },
@@ -58,7 +58,7 @@ export function Avatar({ name, src, size, className, ...props }: AvatarProps) {
           alt=""
           onLoad={() => setLoadedSrc(src)}
           onError={() => setFailedSrc(src)}
-          className={cn("absolute inset-0 size-full object-cover motion-safe:transition-opacity motion-safe:duration-200", loaded ? "opacity-100" : "opacity-0")}
+          className={cn("absolute inset-0 size-full object-cover motion-safe:transition-opacity motion-safe:duration-reveal-fade motion-safe:ease-flow", loaded ? "opacity-100" : "opacity-0")}
         />
       )}
     </span>

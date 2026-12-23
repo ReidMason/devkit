@@ -83,6 +83,8 @@
 @theme static {
   --ease-flow: cubic-bezier(0.3, 0.85, 0.25, 1);
   --ease-theme-change: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-droplet-lead: cubic-bezier(0.5, 0, 0.4, 1);
+  --ease-droplet-trail: cubic-bezier(0.65, 0, 0.3, 1);
   --transition-duration-press: 150ms;
   --transition-duration-stretch-lead: 200ms;
   --transition-duration-stretch-trail: 380ms;
@@ -99,6 +101,10 @@
   --transition-duration-tick: 200ms;
   --transition-duration-droplet-turn: 1.7s;
   --transition-duration-droplet-pass: 2.2s;
+  --transition-delay-droplet-trail: 160ms;
+  --transition-duration-shimmer: 1.6s;
+  --transition-duration-hold-pop: 450ms;
+  --transition-duration-hold-tremor: 70ms;
   --transition-duration-theme-change: 620ms;
   --transition-duration-hue-change: 700ms;
 }
@@ -112,6 +118,7 @@
   --radius-3xl: calc(var(--radius) + 8px);
   --radius-4xl: calc(var(--radius) + 12px);
   --shadow-lift: var(--lift);
+  --shadow-thumb: 0 1px 3px color-mix(in oklab, black 40%, transparent);
   --shadow-overlay: 0 10px 30px -8px color-mix(in oklab, black 35%, transparent);
   --color-background: var(--background);
   --color-foreground: var(--foreground);

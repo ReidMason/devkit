@@ -2,10 +2,10 @@ import { render, screen } from "@testing-library/react";
 import { SwapFade } from "./index";
 
 describe("SwapFade", () => {
-  it("fades and rises over 350ms, only when motion is safe", () => {
+  it("fades and rises with the reveal timing, only when motion is safe", () => {
     render(<SwapFade swapKey="a">Panel</SwapFade>);
     const className = screen.getByText("Panel").className;
-    expect(className).toContain("motion-safe:animate-[swap-in_350ms");
+    expect(className).toContain("motion-safe:animate-[swap-in_var(--transition-duration-reveal)_var(--ease-flow)");
     expect(className).not.toMatch(/(^| )animate-/);
   });
 

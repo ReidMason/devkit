@@ -49,7 +49,7 @@ export function Toggle({
     >
       <Switch.Thumb
         className={cn(
-          "pointer-events-none absolute inset-y-(--toggle-inset) rounded-full bg-thumb dark:data-[state=checked]:bg-background shadow-[0_1px_3px_color-mix(in_oklab,var(--foreground)_40%,transparent)]",
+          "pointer-events-none absolute inset-y-(--toggle-inset) rounded-full bg-thumb dark:data-[state=checked]:bg-background shadow-thumb",
           // the leading edge moves faster than the trailing one, which stretches the thumb mid-flip without leaving the track
           "motion-safe:[transition-property:left,right,background-color] motion-safe:ease-flow",
           "data-[state=checked]:left-[calc(var(--toggle-inset)+var(--toggle-travel))] data-[state=checked]:right-(--toggle-inset) motion-safe:data-[state=checked]:[transition-duration:var(--transition-duration-toggle-trail),var(--transition-duration-toggle-lead),var(--transition-duration-toggle-fill)] motion-safe:group-active:not-group-disabled:data-[state=checked]:left-[calc(var(--toggle-inset)+var(--toggle-travel)-var(--toggle-squeeze))]",
