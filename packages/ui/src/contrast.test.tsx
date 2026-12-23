@@ -3,10 +3,12 @@ import { describe, expect, it } from "vitest";
 import { Alert } from "./alert";
 import { Button } from "./button";
 import { Checkbox } from "./checkbox";
+import { Chip } from "./chip";
 import { Input } from "./input";
 import { cardVariants } from "./card";
 import { RadioGroup, RadioItem } from "./radio-group";
 import { HoldToDelete } from "./hold-to-delete";
+import { Slider } from "./slider";
 import { blend, luminance, parse, ratio, themes, toRgb, type Lab, type Rgb, type Theme } from "./test-theme";
 import { Toggle } from "./toggle";
 
@@ -168,12 +170,60 @@ describe.each(themes)("toggle contrast in %s mode at hue %s", (mode, _hue, theme
 
   it.each(colors)("has a %s on track that stands apart from the page and the thumb", (color) => {
     render(<Toggle aria-label="t" color={color} defaultChecked />);
-    const m = /data-\[state=checked\]:bg-([\w-]+)/.exec(screen.getByRole("switch").className)!;
+    const m = /before:bg-([\w-]+)/.exec(screen.getByRole("switch").className)!;
     const on = colour(theme, m[1], undefined, page);
     const thumbClass = screen.getByRole("switch").querySelector("span")!.className;
     const checkedThumb = mode === "dark" ? paint(theme, thumbClass, "dark:data-\\[state=checked\\]:bg-", on) : undefined;
     expect(ratio(on, page)).toBeGreaterThanOrEqual(control);
     expect(ratio(on, checkedThumb ?? thumb)).toBeGreaterThanOrEqual(control);
+  });
+});
+
+describe.each(themes)("slider contrast in %s mode at hue %s", (_mode, _hue, theme) => {
+  const page = parse(theme.background).rgb;
+  const colors = ["primary", "secondary", "destructive"] as const;
+  const surfaces = ["background", "card"] as const;
+
+  function trackOf(color: (typeof colors)[number]) {
+    const { container } = render(<Slider aria-label="s" color={color} defaultValue={[50]} />);
+    const range = container.querySelector("[data-orientation] > [data-orientation] > [data-orientation]")!;
+    return { track: range.parentElement!.className, range: range.className };
+  }
+
+  it.each(surfaces)("outlines the track so it stands apart from the %s", (surface) => {
+    const under = colour(theme, surface, undefined, page);
+    const { track } = trackOf("primary");
+    const fill = paint(theme, track, "bg-", under)!;
+    expect(ratio(paint(theme, track, "inset-ring-", fill)!, under)).toBeGreaterThanOrEqual(control);
+  });
+
+  it.each(colors)("has a %s fill that stands apart from the track", (color) => {
+    const { track, range } = trackOf(color);
+    const fill = paint(theme, track, "bg-", page)!;
+    expect(ratio(paint(theme, range, "bg-", fill)!, fill)).toBeGreaterThanOrEqual(control);
+  });
+});
+
+describe.each(themes)("chip contrast in %s mode at hue %s", (_mode, _hue, theme) => {
+  const page = parse(theme.background).rgb;
+  const chip = (pressed: boolean) => {
+    render(<Chip defaultPressed={pressed}>New</Chip>);
+    return screen.getByRole("button").className;
+  };
+
+  it.each(["background", "card"])("has an unselected edge that stands apart from the %s", (surface) => {
+    const under = colour(theme, surface, undefined, page);
+    const cls = chip(false);
+    const fill = paint(theme, cls, "bg-", under)!;
+    expect(ratio(paint(theme, cls, "border-", fill)!, under)).toBeGreaterThanOrEqual(control);
+  });
+
+  it("has legible text, selected or not", () => {
+    const cls = chip(false);
+    const rest = paint(theme, cls, "bg-", page)!;
+    const selected = paint(theme, cls, "aria-pressed:bg-", page)!;
+    expect(ratio(paint(theme, cls, "text-", rest)!, rest)).toBeGreaterThanOrEqual(text);
+    expect(ratio(paint(theme, cls, "aria-pressed:text-", selected)!, selected)).toBeGreaterThanOrEqual(text);
   });
 });
 

@@ -37,6 +37,7 @@ describe("theme.css as a consumer imports it", () => {
 
   it.each([
     ["ease-flow", "cubic-bezier(0.3, 0.85, 0.25, 1)"],
+    ["transition-duration-press", "150ms"],
     ["transition-duration-stretch-lead", "200ms"],
     ["transition-duration-stretch-trail", "380ms"],
     ["transition-duration-toggle-lead", "220ms"],

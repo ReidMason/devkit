@@ -216,6 +216,7 @@ Everything is rounded, and size sets how much. Buttons, chips, badges, nav items
 Motion explains where something went or came from. Durations and curves are tokens, not per-component values.
 
 - **Flow** (`cubic-bezier(0.3, 0.85, 0.25, 1)`): the shared curve. It settles without overshoot.
+- **Press** (150ms): button press-in, and hover or selected colour changes on buttons, chips and the slider thumb.
 - **Stretch** (leading edge 200ms, trailing edge 380ms): nav, tabs and segmented selections. The leading edge sets off first, so the shape stretches and then gathers itself. It is one solid block throughout, with no blob or tail.
 - **Toggle** (thumb 220ms and 320ms, colour 300ms): the thumb stretches across while colour floods out from it.
 - **Toast** (in 400ms, content fades in after 170ms; out 200ms): a small pill rises, then widens into the toast.
@@ -318,4 +319,4 @@ Targets WCAG 2.1 AA, enforced by computed-contrast tests in `src/contrast.test.t
 This document is the target. `theme.css` has the colours, radii and motion tokens, but the components keep their previous outlined shapes and motion until they are updated to match. The `Refined` variant on the `prototype/ui-directions` branch shows the intended result.
 
 Still to settle during that work:
-- **Browsers:** droplets rely on SVG filters and scroll fades on scroll-driven animation. Only Chromium has been checked; Safari and Firefox need testing and a plain fallback.
+- **Browsers:** droplets rely on SVG filters. Only Chromium has been checked; Safari and Firefox need testing and a plain fallback. Edge fades (`scroll-fade-x`) are done: without scroll-driven animation, as in Firefox, the edge is plain and a thin scrollbar shows instead.

@@ -10,7 +10,7 @@ import { buttonVariants, type ButtonProps } from "./button";
 import { cn } from "./cn";
 
 const slideIn = "translate-x-0 duration-(--hold-duration) ease-linear";
-const slideOutBase = "duration-300 ease-out motion-reduce:duration-0";
+const slideOutBase = "duration-reveal ease-flow motion-reduce:duration-0";
 const slideOut = `-translate-x-[101%] ${slideOutBase}`;
 // counter-translates the fill so the inverted label stays put while the fill slides
 const slideOutCounter = `translate-x-[101%] ${slideOutBase}`;
@@ -96,9 +96,7 @@ export function HoldToDelete({
         className={cn(
           buttonVariants({ variant: null, size }),
           "relative cursor-pointer overflow-hidden bg-destructive/15 text-destructive select-none touch-none aria-disabled:cursor-not-allowed",
-          "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)]",
-          phase === "holding" &&
-            "motion-safe:scale-[0.97] motion-safe:duration-100 motion-safe:ease-out",
+          phase === "holding" && "motion-safe:scale-[0.97]",
           phase === "holding" &&
             tremor &&
             "motion-safe:animate-[hold-tremor_70ms_linear_calc(var(--hold-duration)*0.6)_infinite]",
