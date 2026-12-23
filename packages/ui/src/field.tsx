@@ -1,5 +1,6 @@
-import { createContext, useContext, useId, type ComponentProps, type ReactNode } from "react";
+import { createContext, useContext, useId, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "./cn";
+import { Reveal } from "./reveal";
 
 type FieldContext = {
   id: string;
@@ -44,10 +45,12 @@ export function Field({ label, hint, error, required = false, disabled = false, 
   const id = useId();
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
+  const [lastError, setLastError] = useState(error);
+  if (error && error !== lastError) setLastError(error);
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
   return (
     <FieldCtx.Provider value={{ id, describedBy, invalid: Boolean(error), required, disabled }}>
-      <div {...props} className={cn("grid gap-1.5", className)}>
+      <div {...props} className={cn("flex flex-col gap-1.5", className)}>
         <label htmlFor={id} className={cn("text-sm font-medium text-foreground", disabled && "opacity-60")}>
           {label}
           {required && (
@@ -62,11 +65,11 @@ export function Field({ label, hint, error, required = false, disabled = false, 
             {hint}
           </p>
         )}
-        {error && (
+        <Reveal show={Boolean(error)} className="-mt-1.5 pt-1.5">
           <p id={errorId} className="text-sm font-medium text-destructive">
-            {error}
+            {lastError}
           </p>
-        )}
+        </Reveal>
       </div>
     </FieldCtx.Provider>
   );
