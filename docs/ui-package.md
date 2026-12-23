@@ -76,6 +76,14 @@ import { Button } from "@reidmason/ui";
 </DescriptionList>
 ```
 
+`List` animates rows in and out as they are added and removed. Pass each row as a direct child with a stable `key`: a `ListItem`, or a component that renders one. Rows inside fragments count as direct children. A single component that renders several rows still works, but `List` can't see those rows change, so they appear and disappear at once.
+
+```tsx
+<List empty={<EmptyState title="No services match" />}>
+  {services.map((service) => <ServiceRow key={service.id} service={service} />)}
+</List>
+```
+
 Import only from `@reidmason/ui`. Do not add a local copy of a component the package provides.
 
 ## Customise

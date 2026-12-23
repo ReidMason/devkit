@@ -1,7 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Checkbox, EmptyState, List, ListItem, ListItemBody, ListItemLeading, ListItemTrailing } from "./index";
+import { holdAnimations } from "./test-animations";
 
 describe("List", () => {
   it("renders semantic list markup", () => {
@@ -128,5 +129,33 @@ describe("List", () => {
     rerender(list(["b"]));
     rerender(list(["a", "b"]));
     expect(names()).toEqual(["a 0", "b 1"]);
+  });
+});
+
+describe("List rows inside fragments and components", () => {
+  function ServiceRow({ name }: { name: string }) {
+    return <ListItem>{name}</ListItem>;
+  }
+
+  const shapes: [string, (names: string[]) => ReactNode][] = [
+    ["a fragment", (names) => <>{names.map((name) => <ListItem key={name}>{name}</ListItem>)}</>],
+    ["nested fragments", (names) => <><>{names.map((name) => <ListItem key={name}>{name}</ListItem>)}</></>],
+    ["a component per row", (names) => names.map((name) => <ServiceRow key={name} name={name} />)],
+  ];
+
+  it.each(shapes)("closes a removed row in %s instead of dropping it", async (_shape, rows) => {
+    const finish = holdAnimations();
+    const { rerender } = render(<List>{rows(["a", "b", "c"])}</List>);
+    rerender(<List>{rows(["a", "c"])}</List>);
+    expect(screen.getByText("b")).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem").map((row) => row.textContent)).toEqual(["a", "c"]);
+    await finish();
+    expect(screen.queryByText("b")).not.toBeInTheDocument();
+  });
+
+  it("shows the empty state for a fragment without rows", () => {
+    render(<List empty={<EmptyState title="Nothing" />}><>{[]}</></List>);
+    expect(screen.getByRole("heading", { name: "Nothing" })).toBeInTheDocument();
+    expect(screen.queryByRole("list")).not.toBeInTheDocument();
   });
 });

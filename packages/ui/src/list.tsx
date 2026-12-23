@@ -56,7 +56,7 @@ export function ListItem({ selected = false, onSelectedChange, selectLabel, clas
   const reveal = useReveal({ show: row?.show ?? true, appear: row?.appear, onHidden: row?.onHidden, ref: ref as Ref<HTMLElement> });
 
   useLayoutEffect(() => {
-    if (row) row.claimed.current = true;
+    row?.claimExit();
   }, [row]);
 
   if (!reveal.present) return null;

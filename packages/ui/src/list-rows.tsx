@@ -1,4 +1,4 @@
-import { Children, createContext, isValidElement, useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { Children, createContext, Fragment, isValidElement, useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 type Row = { key: string; element: ReactNode; show: boolean; appear: boolean };
 
@@ -6,17 +6,24 @@ type RowContextValue = {
   show: boolean;
   appear: boolean;
   onHidden: () => void;
-  claimed: RefObject<boolean>;
+  claimExit: () => void;
 };
 
 export const RowContext = createContext<RowContextValue | null>(null);
 
+type Child = Pick<Row, "key" | "element">;
+
+function flatten(children: ReactNode, prefix = ""): Child[] {
+  return Children.toArray(children).flatMap((element, index) => {
+    const key = `${prefix}${isValidElement(element) && element.key !== null ? element.key : `index-${index}`}`;
+    if (isValidElement<{ children?: ReactNode }>(element) && element.type === Fragment) return flatten(element.props.children, `${key}/`);
+    return { key, element };
+  });
+}
+
 function reconcile(previous: Row[], children: ReactNode, appear: boolean): Row[] {
   const known = new Map(previous.map((row) => [row.key, row]));
-  const rows = Children.toArray(children).map((element, index): Row => {
-    const key = isValidElement(element) && element.key !== null ? element.key : `index-${index}`;
-    return { key, element, show: true, appear: known.get(key)?.appear ?? appear };
-  });
+  const rows = flatten(children).map(({ key, element }): Row => ({ key, element, show: true, appear: known.get(key)?.appear ?? appear }));
   const current = new Set(rows.map((row) => row.key));
   previous.forEach((row, index) => {
     if (current.has(row.key)) return;
@@ -27,9 +34,9 @@ function reconcile(previous: Row[], children: ReactNode, appear: boolean): Row[]
   return rows;
 }
 
-/** Keeps removed rows in place until they close; an emptied list with a fallback closes as one, rows intact. */
+// An emptied list with a fallback closes as one, so its rows stay as they were.
 export function useListRows(children: ReactNode, hasFallback: boolean) {
-  const isEmpty = Children.toArray(children).length === 0;
+  const isEmpty = flatten(children).length === 0;
   const closesWhole = isEmpty && hasFallback;
   const [state, setState] = useState(() => ({ children, rows: reconcile([], children, false) }));
 
@@ -53,12 +60,15 @@ export function useListRows(children: ReactNode, hasFallback: boolean) {
 }
 
 function ListRow({ row: { key, element, show, appear }, onRemove }: { row: Row; onRemove: (key: string) => void }) {
-  const claimed = useRef(false);
+  const exitClaimed = useRef(false);
   const onHidden = useCallback(() => onRemove(key), [onRemove, key]);
-  const context = useMemo(() => ({ show, appear, onHidden, claimed }), [show, appear, onHidden]);
+  const claimExit = useCallback(() => {
+    exitClaimed.current = true;
+  }, []);
+  const context = useMemo(() => ({ show, appear, onHidden, claimExit }), [show, appear, onHidden, claimExit]);
 
   useLayoutEffect(() => {
-    if (!show && !claimed.current) onHidden();
+    if (!show && !exitClaimed.current) onHidden();
   }, [show, onHidden]);
 
   return <RowContext value={context}>{element}</RowContext>;
