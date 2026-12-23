@@ -2,6 +2,7 @@ import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
+import { Reveal, type RevealProps } from "./reveal";
 
 function ChevronIcon({ className }: { className?: string }) {
   return (
@@ -37,7 +38,7 @@ export function DisclosureTrigger({ className, children, icon, summary, asChild,
     <AccordionPrimitive.Trigger
       {...props}
       className={cn(
-        "group flex min-h-11 w-full cursor-pointer items-center gap-3 py-3 text-left text-sm font-medium text-foreground select-none disabled:cursor-not-allowed disabled:opacity-60 motion-safe:transition-colors motion-safe:duration-200",
+        "group flex min-h-11 w-full cursor-pointer items-center gap-3 py-3 text-left text-sm font-medium text-foreground select-none disabled:cursor-not-allowed disabled:opacity-60",
         focusRing,
         "rounded-md focus-visible:ring-inset focus-visible:ring-offset-0",
         className,
@@ -52,20 +53,23 @@ export function DisclosureTrigger({ className, children, icon, summary, asChild,
       {summary && (
         <span className="max-w-[45%] shrink-0 truncate text-sm font-normal text-muted-foreground tabular-nums">{summary}</span>
       )}
-      <ChevronIcon className="size-5 shrink-0 text-muted-foreground group-hover:text-foreground group-disabled:group-hover:text-muted-foreground motion-safe:transition-[rotate,color] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.25,1,0.5,1)] group-data-[state=open]:rotate-180" />
+      <ChevronIcon className="size-5 shrink-0 text-muted-foreground group-hover:text-foreground group-disabled:group-hover:text-muted-foreground motion-safe:transition-[rotate,color] motion-safe:duration-reveal motion-safe:ease-flow group-data-[state=open]:rotate-180" />
     </AccordionPrimitive.Trigger>
   );
 }
 
 export type DisclosureContentProps = ComponentProps<typeof AccordionPrimitive.Content>;
 
-export function DisclosureContent({ className, children, ...props }: DisclosureContentProps) {
+function DisclosurePanel({ "data-state": state, ...props }: Omit<RevealProps, "show"> & { "data-state"?: string }) {
+  return <Reveal {...props} show={state === "open"} data-state={state} />;
+}
+
+export function DisclosureContent({ className, children, forceMount, ...props }: DisclosureContentProps) {
   return (
-    <AccordionPrimitive.Content
-      {...props}
-      className="overflow-hidden motion-safe:data-[state=closed]:animate-[disclosure-up_200ms_ease-out] motion-safe:data-[state=open]:animate-[disclosure-down_200ms_ease-out]"
-    >
-      <div className={cn("pb-4 text-sm text-muted-foreground", className)}>{children}</div>
+    <AccordionPrimitive.Content {...props} forceMount asChild>
+      <DisclosurePanel keepMounted={forceMount} className="flow-root">
+        <div className={cn("pb-4 text-sm text-muted-foreground", className)}>{children}</div>
+      </DisclosurePanel>
     </AccordionPrimitive.Content>
   );
 }
