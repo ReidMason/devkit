@@ -95,7 +95,7 @@ export function HoldToDelete({
         style={{ "--hold-duration": `${holdDuration}ms` } as CSSProperties}
         className={cn(
           buttonVariants({ variant: null, size }),
-          "relative cursor-pointer overflow-hidden bg-destructive/15 text-destructive select-none touch-none aria-disabled:cursor-not-allowed",
+          "relative cursor-pointer overflow-hidden bg-[color-mix(in_oklab,var(--destructive)_15%,var(--card))] text-destructive select-none in-data-[variant=danger]:bg-card touch-none aria-disabled:cursor-not-allowed",
           phase === "holding" && "motion-safe:scale-[0.97]",
           phase === "holding" &&
             tremor &&

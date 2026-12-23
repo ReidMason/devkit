@@ -6,6 +6,7 @@ import { Checkbox } from "./checkbox";
 import { Chip } from "./chip";
 import { Input } from "./input";
 import { cardVariants } from "./card";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "./dropdown-menu";
 import { RadioGroup, RadioItem } from "./radio-group";
 import { HoldToDelete } from "./hold-to-delete";
 import { Slider } from "./slider";
@@ -131,22 +132,26 @@ describe.each(themes)("theme contrast in %s mode at hue %s", (mode, _hue, theme)
   });
 });
 
-describe.each(themes)("HoldToDelete contrast in %s mode at hue %s", (mode, _hue, theme) => {
+describe.each(themes)("HoldToDelete contrast in %s mode at hue %s", (_mode, _hue, theme) => {
   const page = parse(theme.background).rgb;
-
-  it("has legible resting text", () => {
+  const looks = () => {
     render(<HoldToDelete onComplete={() => {}}>Delete</HoldToDelete>);
     const cls = screen.getByRole("button").className;
-    const bg = paint(theme, cls, "bg-", page)!;
-    const fg = paint(theme, cls, "text-", bg)!;
+    return { cls, bg: mixed(theme, cls, "bg-"), fg: colour(theme, "destructive", undefined, page) };
+  };
+
+  it("has legible resting text on any surface", () => {
+    const { bg, fg } = looks();
     expect(ratio(fg, bg)).toBeGreaterThanOrEqual(text);
   });
 
+  it("has legible resting text inside a danger card", () => {
+    const { cls, fg } = looks();
+    expect(ratio(fg, paint(theme, cls, "in-data-\\[variant=danger\\]:bg-", page)!)).toBeGreaterThanOrEqual(text);
+  });
+
   it("keeps resting text legible when disabled", () => {
-    render(<HoldToDelete onComplete={() => {}} disabled>Delete</HoldToDelete>);
-    const cls = screen.getByRole("button").className;
-    const bg = paint(theme, cls, "bg-", page)!;
-    const fg = paint(theme, cls, "text-", bg)!;
+    const { cls, bg, fg } = looks();
     const opacity = Number(/disabled:opacity-(\d+)/.exec(cls)![1]) / 100;
     const faded = (c: Rgb) => blend(c, opacity, page);
     expect(ratio(faded(fg), faded(bg))).toBeGreaterThanOrEqual(disabled);
@@ -154,6 +159,34 @@ describe.each(themes)("HoldToDelete contrast in %s mode at hue %s", (mode, _hue,
 
   it("has legible text once filled", () => {
     expect(ratio(parse(theme["destructive-foreground"]).rgb, parse(theme.destructive).rgb)).toBeGreaterThanOrEqual(text);
+  });
+});
+
+describe.each(themes)("menu contrast in %s mode at hue %s", (_mode, _hue, theme) => {
+  const popover = parse(theme.popover).rgb;
+  const item = (tone: "default" | "destructive") => {
+    render(
+      <DropdownMenu open>
+        <DropdownMenuContent>
+          <DropdownMenuItem tone={tone}>Go</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+    return screen.getByRole("menuitem").className;
+  };
+
+  it("has legible destructive items, highlighted or not", () => {
+    const cls = item("destructive");
+    expect(ratio(paint(theme, cls, "text-", popover)!, popover)).toBeGreaterThanOrEqual(text);
+    const highlighted = "data-\\[highlighted\\]:";
+    expect(ratio(mixed(theme, cls, `${highlighted}text-`), mixed(theme, cls, `${highlighted}bg-`))).toBeGreaterThanOrEqual(text);
+  });
+
+  it("has a highlight and a List header that stand apart from the overlay by tone", () => {
+    const surface = item("default");
+    const highlight = paint(theme, surface, "data-\\[highlighted\\]:bg-", popover)!;
+    expect(ratio(highlight, popover)).toBeGreaterThanOrEqual(1.1);
+    expect(ratio(parse(theme.muted).rgb, popover)).toBeGreaterThanOrEqual(1.1);
   });
 });
 
@@ -287,6 +320,7 @@ describe.each(themes)("card state contrast in %s mode at hue %s", (_mode, _hue, 
     ["hovered", paint(theme, interactive, "hover:bg-", page)!],
     ["pressed", mixed(theme, interactive, "active:bg-")],
     ["selected", mixed(theme, cardVariants({ variant: "selected" }), "bg-")],
+    ["dangerous", mixed(theme, cardVariants({ variant: "danger" }), "bg-")],
   ];
 
   it.each(fills)("keeps body and muted text legible when %s", (_state, fill) => {
@@ -296,7 +330,7 @@ describe.each(themes)("card state contrast in %s mode at hue %s", (_mode, _hue, 
 
   it("has danger row dividers that stay visible on the card", () => {
     const cls = cardVariants({ variant: "danger" });
-    const card = paint(theme, cls, "bg-", page)!;
+    const card = mixed(theme, cls, "bg-");
     expect(ratio(paint(theme, cls, "divide-", card)!, card)).toBeGreaterThanOrEqual(1.5);
   });
 });

@@ -59,11 +59,11 @@
   --info-foreground: oklch(0 0 0);
   --card: oklch(0.2 calc(var(--theme-chroma) * 0.104) var(--theme-hue));
   --card-foreground: oklch(0.95 calc(var(--theme-chroma) * 0.064) var(--theme-hue));
-  --popover: oklch(0.25 calc(var(--theme-chroma) * 0.144) var(--theme-hue));
+  --popover: oklch(0.28 calc(var(--theme-chroma) * 0.144) var(--theme-hue));
   --popover-foreground: oklch(0.95 calc(var(--theme-chroma) * 0.064) var(--theme-hue));
   --muted: oklch(0.245 calc(var(--theme-chroma) * 0.112) var(--theme-hue));
-  --muted-foreground: oklch(0.71 calc(var(--theme-chroma) * 0.16) var(--theme-hue));
-  --accent: oklch(0.3 calc(var(--theme-chroma) * 0.2) var(--theme-hue));
+  --muted-foreground: oklch(0.73 calc(var(--theme-chroma) * 0.16) var(--theme-hue));
+  --accent: oklch(0.325 calc(var(--theme-chroma) * 0.2) var(--theme-hue));
   --accent-foreground: oklch(0.985 0 0);
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 35%);

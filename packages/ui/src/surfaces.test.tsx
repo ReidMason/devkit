@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
-import { Card, List, ListItem, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./index";
+import { Avatar, Card, CardRow, HoldToDelete, InlineCode, List, ListItem, Prose, Slider, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Toggle } from "./index";
 import { applyStyles, outline, shadows } from "./test-styles";
 
 async function renderIn(mode: "light" | "dark", ui: ReactNode) {
@@ -49,6 +49,25 @@ describe("Card states", () => {
     expect(ringOf("selected")).toHaveLength(1);
     expect(ringOf("plain")).toEqual([]);
     expect(fill(screen.getByTestId("selected"))).not.toBe(fill(screen.getByTestId("plain")));
+  });
+});
+
+describe("danger Card", () => {
+  it.each(["light", "dark"] as const)("is told apart from a default card by its fill, even with one row, in %s mode", async (mode) => {
+    await renderIn(
+      mode,
+      <>
+        <Card data-testid="plain" />
+        <Card data-testid="danger" variant="danger">
+          <CardRow>
+            <HoldToDelete onComplete={() => {}}>Delete</HoldToDelete>
+          </CardRow>
+        </Card>
+      </>,
+    );
+    const danger = fill(screen.getByTestId("danger"));
+    expect(danger).not.toBe(fill(screen.getByTestId("plain")));
+    expect(fill(screen.getByRole("button", { name: "Delete" }))).toBe(fill(screen.getByTestId("plain")));
   });
 });
 

@@ -19,7 +19,7 @@ export const cardVariants = cva(
           stateChange,
           focusRing,
         ),
-        danger: "gap-0 divide-y divide-destructive/40 bg-card py-0",
+        danger: "gap-0 divide-y divide-destructive/40 bg-[color-mix(in_oklab,var(--destructive)_10%,var(--card))] py-0",
         selected: cn(
           "bg-[color-mix(in_oklab,var(--primary)_5%,var(--card))] inset-ring-2 inset-ring-primary",
           stateChange,

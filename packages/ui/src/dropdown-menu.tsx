@@ -12,7 +12,7 @@ export const DropdownMenuSub = MenuPrimitive.Sub;
 const itemTone = {
   default: "",
   destructive:
-    "text-destructive data-[highlighted]:bg-[color-mix(in_oklab,var(--destructive)_14%,var(--popover))] data-[highlighted]:text-destructive",
+    "text-destructive data-[highlighted]:bg-[color-mix(in_oklab,var(--destructive)_14%,var(--popover))] data-[highlighted]:text-[color-mix(in_oklab,var(--destructive)_55%,var(--foreground))]",
 } as const;
 
 const itemLayout = "min-h-9 pr-2 pl-8";
