@@ -82,7 +82,7 @@ export function InlineCode({ className, ...props }: ComponentProps<"code">) {
   return (
     <code
       data-slot="inline-code"
-      className={cn("rounded-sm bg-foreground/7 px-1 py-0.5 font-mono text-[0.875em] text-foreground", className)}
+      className={cn("rounded-sm bg-foreground/7 px-1.5 py-0.5 font-mono text-[0.875em] text-foreground", className)}
       {...props}
     />
   );
@@ -111,7 +111,7 @@ const proseClasses = [
   "[&_a]:font-medium [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary/40 [&_a]:underline-offset-4 hover:[&_a]:decoration-primary",
   "[&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li+li]:mt-1.5 [&_li]:marker:text-muted-foreground",
   "[&_blockquote]:border-l-2 [&_blockquote]:border-border [&_blockquote]:pl-4 [&_blockquote]:text-muted-foreground",
-  "[&_code]:rounded-sm [&_code]:bg-foreground/7 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.875em]",
+  "[&_code]:rounded-sm [&_code]:bg-foreground/7 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.875em]",
   "[&_hr]:border-border",
 ].join(" ");
 

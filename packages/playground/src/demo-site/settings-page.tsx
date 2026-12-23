@@ -34,7 +34,6 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-  Separator,
   Slider,
   Textarea,
   TextLink,
@@ -179,7 +178,6 @@ function HelpCard() {
             one inherits.
           </p>
         </Prose>
-        <Separator />
         <Accordion type="single" collapsible>
           <AccordionItem value="shortcuts">
             <AccordionTrigger>Keyboard shortcuts</AccordionTrigger>

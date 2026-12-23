@@ -65,7 +65,7 @@ function DeployRow({ deploy }: { deploy: Deploy }) {
           {deploy.state}
         </Badge>
       </TableCell>
-      <TableCell numeric>{deploy.at}</TableCell>
+      <TableCell numeric className="whitespace-nowrap">{deploy.at}</TableCell>
     </TableRow>
   );
 }

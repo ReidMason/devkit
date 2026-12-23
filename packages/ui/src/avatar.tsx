@@ -3,11 +3,11 @@ import { Children, useState, type ComponentProps } from "react";
 import { cn } from "./cn";
 
 const tones = [
-  "bg-primary/15 text-[color-mix(in_oklab,var(--primary)_55%,var(--foreground))]",
-  "bg-success/18 text-[color-mix(in_oklab,var(--success)_45%,var(--foreground))]",
-  "bg-info/15 text-[color-mix(in_oklab,var(--info)_55%,var(--foreground))]",
-  "bg-warning/22 text-[color-mix(in_oklab,var(--warning)_35%,var(--foreground))]",
-  "bg-destructive/14 text-[color-mix(in_oklab,var(--destructive)_55%,var(--foreground))]",
+  "bg-[color-mix(in_oklab,var(--primary)_15%,var(--card))] text-[color-mix(in_oklab,var(--primary)_55%,var(--foreground))]",
+  "bg-[color-mix(in_oklab,var(--success)_18%,var(--card))] text-[color-mix(in_oklab,var(--success)_45%,var(--foreground))]",
+  "bg-[color-mix(in_oklab,var(--info)_15%,var(--card))] text-[color-mix(in_oklab,var(--info)_55%,var(--foreground))]",
+  "bg-[color-mix(in_oklab,var(--warning)_22%,var(--card))] text-[color-mix(in_oklab,var(--warning)_35%,var(--foreground))]",
+  "bg-[color-mix(in_oklab,var(--destructive)_14%,var(--card))] text-[color-mix(in_oklab,var(--destructive)_55%,var(--foreground))]",
 ];
 
 function toneFor(name: string) {

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
-import { Avatar, Card, CardRow, HoldToDelete, InlineCode, List, ListItem, Prose, Slider, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Toggle } from "./index";
+import { Avatar, AvatarGroup, Card, CardRow, HoldToDelete, InlineCode, List, ListItem, Prose, Slider, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Toggle } from "./index";
 import { applyStyles, outline, shadows } from "./test-styles";
 
 async function renderIn(mode: "light" | "dark", ui: ReactNode) {
@@ -154,6 +154,13 @@ describe("small parts", () => {
       expect(outline(el)).toEqual([]);
       expect(fill(el)).not.toBe("rgba(0, 0, 0, 0)");
     }
+  });
+});
+
+describe("AvatarGroup", () => {
+  it("hides the part of an avatar that the next one covers", async () => {
+    await renderIn("light", <AvatarGroup>{["Ada", "Linus", "Alan", "Grace"].map((name) => <Avatar key={name} name={name} />)}</AvatarGroup>);
+    for (const avatar of screen.getAllByRole("img")) expect(fill(avatar)).not.toMatch(/\/ 0?\.\d|rgba/);
   });
 });
 
