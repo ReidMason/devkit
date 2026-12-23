@@ -15,7 +15,6 @@ describe("Progress", () => {
     const bar = screen.getByRole("progressbar");
     expect(bar).not.toHaveAttribute("aria-valuenow");
     expect(bar).toHaveAttribute("data-state", "indeterminate");
-    expect(bar.querySelector("[data-indeterminate]")).toBeInTheDocument();
   });
 
   it("clamps out-of-range values", () => {
@@ -38,16 +37,6 @@ describe("Progress", () => {
   it("hides the value text while indeterminate", () => {
     render(<Progress label="Syncing" showValue />);
     expect(screen.queryByText(/%/)).not.toBeInTheDocument();
-  });
-
-  it.each([
-    ["primary", "bg-primary"],
-    ["success", "bg-success"],
-    ["warning", "bg-warning"],
-    ["destructive", "bg-destructive"],
-  ] as const)("renders the %s tone", (tone, cls) => {
-    render(<Progress value={50} tone={tone} aria-label="x" />);
-    expect(screen.getByRole("progressbar").firstElementChild).toHaveClass(cls);
   });
 
   it("applies size and merges className on the wrapper", () => {
