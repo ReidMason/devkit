@@ -216,6 +216,7 @@ Everything is rounded, and size sets how much. Buttons, chips, badges, nav items
 Motion explains where something went or came from. Durations and curves are tokens, not per-component values.
 
 - **Flow** (`cubic-bezier(0.3, 0.85, 0.25, 1)`): the shared curve. It settles without overshoot.
+- **Press** (150ms): button press-in, and hover or selected colour changes on buttons, chips and the slider thumb.
 - **Stretch** (leading edge 200ms, trailing edge 380ms): nav, tabs and segmented selections. The leading edge sets off first, so the shape stretches and then gathers itself. It is one solid block throughout, with no blob or tail.
 - **Toggle** (thumb 220ms and 320ms, colour 300ms): the thumb stretches across while colour floods out from it.
 - **Toast** (in 400ms, content fades in after 170ms; out 200ms): a small pill rises, then widens into the toast.
