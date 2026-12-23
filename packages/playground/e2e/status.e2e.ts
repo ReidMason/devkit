@@ -107,22 +107,24 @@ async function expectStatusShapes(page: Page) {
   }).toPass({ timeout: 60_000 });
 }
 
-test.use({ deviceScaleFactor: 4 });
-
 test.beforeEach(async ({ page }) => {
   test.slow();
   await page.goto("/");
 });
 
-test("status dots differ by shape as well as colour", async ({ page }) => {
-  await expectStatusShapes(page);
-});
+test.describe("shapes", () => {
+  test.use({ deviceScaleFactor: 4 });
 
-test("status dots keep their shapes without the merge filter", async ({ page }) => {
-  await page.evaluate(() =>
-    document.querySelectorAll("filter").forEach((filter) => filter.remove()),
-  );
-  await expectStatusShapes(page);
+  test("status dots differ by shape as well as colour", async ({ page }) => {
+    await expectStatusShapes(page);
+  });
+
+  test("status dots keep their shapes without the merge filter", async ({ page }) => {
+    await page.evaluate(() =>
+      document.querySelectorAll("filter").forEach((filter) => filter.remove()),
+    );
+    await expectStatusShapes(page);
+  });
 });
 
 test("a pulsing status dot is still under reduced motion", async ({ page }) => {
