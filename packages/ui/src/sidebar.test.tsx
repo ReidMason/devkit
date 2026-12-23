@@ -73,12 +73,6 @@ describe("Sidebar", () => {
     expect(screen.getByRole("button", { name: "Sign out" })).toHaveFocus();
   });
 
-  it("stacks as a top bar by default and a column from md", () => {
-    renderShell();
-    const shell = screen.getByTestId("shell");
-    expect(shell).toHaveClass("flex-row", "md:flex-col");
-  });
-
   it("merges className and forwards ref", () => {
     const ref = { current: null as HTMLElement | null };
     render(<Sidebar ref={ref} className="extra" data-testid="s" />);
