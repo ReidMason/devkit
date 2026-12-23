@@ -3,14 +3,13 @@ import { cn } from "./cn";
 
 type OnMove = (active: HTMLElement, changed: boolean) => void;
 
-/** `onMove` runs when the active item is first measured, resized or replaced; `changed` is true only when it was replaced. */
 export function useSlidingIndicator<T extends HTMLElement>(activeSelector: string, onMove?: OnMove) {
   const ref = useRef<T>(null);
 
   useLayoutEffect(() => {
     const root = ref.current;
     if (!root) return;
-    let measured: HTMLElement | null = null;
+    let measured: HTMLElement | null | undefined;
     let frame = 0;
     // One frame can still coalesce with the paint, so wait for two before enabling the transition.
     const enableTransition = () => {
@@ -21,23 +20,28 @@ export function useSlidingIndicator<T extends HTMLElement>(activeSelector: strin
     };
     const update = () => {
       const active = root.querySelector<HTMLElement>(activeSelector);
+      root.toggleAttribute("data-unselected", !active);
+      if (!active) {
+        measured = null;
+        return;
+      }
       const position = {
-        "--indicator-x": active?.offsetLeft,
-        "--indicator-w": active?.offsetWidth,
-        "--indicator-y": active?.offsetTop,
-        "--indicator-h": active?.offsetHeight,
+        "--indicator-x": active.offsetLeft,
+        "--indicator-w": active.offsetWidth,
+        "--indicator-y": active.offsetTop,
+        "--indicator-h": active.offsetHeight,
       };
       const changes = Object.entries(position)
-        .map(([name, value]) => [name, value === undefined ? "" : `${value}px`] as const)
+        .map(([name, value]) => [name, `${value}px`] as const)
         .filter(([name, value]) => root.style.getPropertyValue(name) !== value);
       if (changes.length > 0 && active === measured) {
         root.removeAttribute("data-ready");
         enableTransition();
       }
       for (const [name, value] of changes) root.style.setProperty(name, value);
-      const changed = measured !== null && active !== measured;
+      const changed = measured !== undefined && active !== measured;
       measured = active;
-      if (active && (changed || changes.length > 0)) onMove?.(active, changed);
+      if (changed || changes.length > 0) onMove?.(active, changed);
     };
     update();
     enableTransition();
@@ -71,9 +75,12 @@ const startEdgeLeads =
 const endEdgeLeads =
   "group-data-[ready]/slider:motion-safe:duration-[var(--transition-duration-stretch-trail),var(--transition-duration-stretch-lead)]";
 
+const fade =
+  "group-data-[ready]/slider:motion-safe:transition-opacity group-data-[ready]/slider:motion-safe:duration-reveal-fade group-data-[ready]/slider:motion-safe:ease-flow";
+
 export function SlidingIndicator({ shape = "item" }: { shape?: keyof typeof verticalEdges }) {
   return (
-    <span aria-hidden data-slot="sliding-indicator" className="pointer-events-none absolute inset-0">
+    <span aria-hidden data-slot="sliding-indicator" className={cn("pointer-events-none absolute inset-0 group-data-[unselected]/slider:opacity-0", fade)}>
       <span className={cn(edges, verticalEdges[shape], startEdgeLeads)} />
       <span className={cn(edges, verticalEdges[shape], endEdgeLeads)} />
     </span>

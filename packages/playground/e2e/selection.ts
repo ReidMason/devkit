@@ -33,6 +33,13 @@ export function selectionBox(group: Locator): Promise<Box> {
   }, indicator);
 }
 
+export function selectionOpacity(group: Locator): Promise<number> {
+  return group.evaluate(
+    (root, selector) => Number(getComputedStyle(root.querySelector(selector)!).opacity),
+    indicator,
+  );
+}
+
 export function isMoving(group: Locator): Promise<boolean> {
   return group.evaluate(
     (root, selector) =>

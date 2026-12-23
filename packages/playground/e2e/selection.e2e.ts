@@ -1,10 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
+import { slowMotion } from "./motion";
 import {
   boxWithin,
   countMoves,
   holdNextMove,
   isMoving,
   selectionBox,
+  selectionOpacity,
   type Box,
 } from "./selection";
 
@@ -160,3 +162,37 @@ for (const { name, path, axis, group, role, from, to } of selections) {
     });
   });
 }
+
+const { slowDown, hold, finish } = slowMotion("reveal-fade");
+
+test("the selection fades out where it was when nothing is current, and fades back in", async ({ page }) => {
+  await page.goto("/#/dashboard");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await expect(nav).toHaveAttribute("data-ready");
+  await slowDown(page);
+  const link = nav.getByRole("link", { name: "Dashboard" });
+  const setCurrent = (current: boolean) =>
+    link.evaluate((el, on) => {
+      if (on) el.setAttribute("aria-current", "page");
+      else el.removeAttribute("aria-current");
+    }, current);
+  const place = await selectionBox(nav);
+
+  await setCurrent(false);
+  await hold(page, 0.1);
+  const leaving = await selectionOpacity(nav);
+  expect(leaving).toBeGreaterThan(0);
+  expect(leaving).toBeLessThan(1);
+  expect(await selectionBox(nav)).toEqual(place);
+  await finish(page);
+  expect(await selectionOpacity(nav)).toBe(0);
+
+  await setCurrent(true);
+  await hold(page, 0.1);
+  const arriving = await selectionOpacity(nav);
+  expect(arriving).toBeGreaterThan(0);
+  expect(arriving).toBeLessThan(1);
+  await finish(page);
+  expect(await selectionOpacity(nav)).toBe(1);
+  expect(await selectionBox(nav)).toEqual(place);
+});
