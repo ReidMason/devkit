@@ -20,23 +20,23 @@ const selections = [
   },
   {
     name: "Tabs",
-    path: "/",
+    path: "/#/dashboard",
     axis: ["left", "right"],
     group: (page: Page) =>
-      page.getByRole("tablist", { name: "Sync sections" }).first(),
+      page.getByRole("tablist", { name: "Deploy filter" }),
     role: "tab",
-    from: /Queue/,
-    to: /Failures/,
+    from: /All/,
+    to: /Failed/,
   },
   {
     name: "SegmentedControl",
-    path: "/",
+    path: "/#/dashboard",
     axis: ["left", "right"],
     group: (page: Page) =>
-      page.getByRole("radiogroup", { name: "Range" }).first(),
+      page.getByRole("radiogroup", { name: "Time range" }),
     role: "radio",
-    from: "Week",
-    to: "Year",
+    from: "24h",
+    to: "30d",
   },
 ] as const;
 
@@ -47,47 +47,45 @@ for (const { name, path, axis, group, role, from, to } of selections) {
   const [start, end] = axis;
 
   test.describe(name, () => {
-    test("the selection stretches to the chosen item, in both directions", async ({
-      page,
-    }) => {
-      await page.goto(path);
-      const root = group(page);
-      const first = root.getByRole(role, { name: from });
-      const last = root.getByRole(role, { name: to });
-      const rests = (item: Box) =>
-        expect
-          .poll(
-            async () =>
-              !(await isMoving(root)) &&
-              isAt(await selectionBox(root), item, axis),
-          )
-          .toBe(true);
-      await first.click();
-      await rests(await boxWithin(first, root));
+    for (const [direction, origin, target] of [
+      ["forwards", from, to],
+      ["back", to, from],
+    ] as const) {
+      test(`the selection stretches ${direction} to the chosen item`, async ({ page }) => {
+        await page.goto(path);
+        const root = group(page);
+        const first = root.getByRole(role, { name: origin });
+        const last = root.getByRole(role, { name: target });
+        const rests = (item: Box) =>
+          expect
+            .poll(
+              async () =>
+                !(await isMoving(root)) &&
+                isAt(await selectionBox(root), item, axis),
+            )
+            .toBe(true);
+        await first.click();
+        const before = await boxWithin(first, root);
+        const after = await boxWithin(last, root);
+        await rests(before);
 
-      for (const [origin, target] of [
-        [first, last],
-        [last, first],
-      ]) {
-        const from = await boxWithin(origin, root);
-        const to = await boxWithin(target, root);
         const move = await holdNextMove(root, 100);
-        await target.click();
+        await last.click();
         await move.held();
 
         const midway = await selectionBox(root);
-        const forwards = from[start] < to[start];
-        const [leading, trailing] = forwards ? [end, start] : [start, end];
+        const [leading, trailing] =
+          direction === "forwards" ? [end, start] : [start, end];
         const travelled = (edge: keyof Box) =>
-          (midway[edge] - from[edge]) / (to[edge] - from[edge]);
+          (midway[edge] - before[edge]) / (after[edge] - before[edge]);
         expect(travelled(trailing)).toBeGreaterThan(0.05);
         expect(travelled(leading)).toBeLessThan(1);
         expect(travelled(leading)).toBeGreaterThan(travelled(trailing) + 0.1);
 
         await move.release();
-        await rests(to);
-      }
-    });
+        await rests(after);
+      });
+    }
 
     test("the first render shows the selection in place, even when fonts load late", async ({
       page,
