@@ -14,7 +14,7 @@ const icons = {
 } as const;
 
 const alertVariants = cva(
-  "relative flex gap-3 border border-[color-mix(in_oklab,var(--tone)_28%,var(--border))] bg-[color-mix(in_oklab,var(--tone)_5%,var(--card))] text-sm text-foreground",
+  "relative flex gap-3 border border-[color-mix(in_oklab,var(--tone)_28%,var(--border))] bg-[color-mix(in_oklab,var(--tone)_10%,var(--card))] text-sm text-foreground",
   {
     variants: {
       variant: {
@@ -24,7 +24,7 @@ const alertVariants = cva(
         destructive: "[--tone:var(--destructive)]",
       },
       layout: {
-        alert: "items-start rounded-md p-3",
+        alert: "items-start rounded-xl p-4",
         banner: "items-center rounded-none border-x-0 px-4 py-2",
       },
     },
@@ -64,7 +64,7 @@ function AlertBase({
         <div className={cn("min-w-0", banner ? "flex-1 basis-60" : "grid gap-1")}>
           {title && <p className={cn("font-medium", banner && "inline")}>{title}</p>}
           {children && (
-            <div className={cn("text-foreground/80", banner && title && "ml-2 inline")}>{children}</div>
+            <div className={cn(banner && title && "ml-2 inline")}>{children}</div>
           )}
         </div>
         {action && <div className={cn("flex shrink-0 items-center gap-2", !banner && "mt-1")}>{action}</div>}
@@ -75,7 +75,7 @@ function AlertBase({
           aria-label={dismissLabel}
           onClick={onDismiss}
           className={cn(
-            "-my-1 -mr-1 inline-flex size-9 shrink-0 items-center justify-center rounded-md text-foreground/70 transition-colors hover:bg-foreground/10 hover:text-foreground active:bg-foreground/15",
+            "-my-1 -mr-1 inline-flex size-9 shrink-0 items-center justify-center rounded-full text-foreground/70 motion-safe:transition-colors motion-safe:duration-reveal-fade motion-safe:ease-flow hover:bg-foreground/10 hover:text-foreground active:bg-foreground/15",
             focusRing,
           )}
         >

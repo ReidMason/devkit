@@ -23,10 +23,9 @@ function paint(theme: Theme, className: string, prefix: string, under: Rgb): Rgb
 const variants = ["neutral", "primary", "success", "warning", "info", "destructive"] as const;
 
 describe.each(themes)("badge contrast in %s mode at hue %s", (_mode, _hue, theme) => {
-  const page = parse(theme.background).lab;
-  const pageRgb = toRgb(page);
+  describe.each(["background", "card", "well"].flatMap((surface) => [["solid", surface], ["subtle", surface]] as const))("%s on %s", (appearance, surface) => {
+    const pageRgb = toRgb(parse(theme[surface]).lab);
 
-  describe.each(["solid", "subtle"] as const)("%s", (appearance) => {
     it.each(variants)("%s text holds 4.5:1", (variant) => {
       render(<Badge variant={variant} appearance={appearance}>Label</Badge>);
       const cls = screen.getByText("Label").className;

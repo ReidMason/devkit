@@ -25,12 +25,12 @@ const subtle: Record<Variant, string> = {
 };
 
 export const badgeVariants = cva(
-  "inline-flex shrink-0 items-center rounded-md border font-medium whitespace-nowrap select-none",
+  "inline-flex shrink-0 items-center rounded-full border font-medium whitespace-nowrap select-none",
   {
     variants: {
       variant: { neutral: "", primary: "", success: "", warning: "", info: "", destructive: "" },
       appearance: { solid: "", subtle: "" },
-      size: { sm: "h-5 gap-1 px-1.5 text-xs", md: "h-6 gap-1.5 px-2 text-sm" },
+      size: { sm: "h-5 gap-1 px-2 text-xs", md: "h-6 gap-1.5 px-2.5 text-sm" },
     },
     compoundVariants: (Object.keys(solid) as Variant[]).flatMap((variant) => [
       { variant, appearance: "solid" as const, className: solid[variant] },
@@ -63,7 +63,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span className={cn(badgeVariants({ variant, appearance, size }), onRemove && (size === "sm" ? "pr-0.5" : "pr-1"), className)} {...props}>
-      {dot && <StatusDot size="sm" className="bg-current" pulse={variant === "destructive"} />}
+      {dot && <StatusDot size="sm" variant={variant} className="text-inherit" pulse={variant === "destructive"} />}
       {icon && (
         <span aria-hidden className="inline-flex shrink-0 [&>svg]:size-3.5">
           {icon}
@@ -76,7 +76,7 @@ export function Badge({
           aria-label={`${removeLabel} ${typeof children === "string" ? children : ""}`.trim()}
           onClick={onRemove}
           className={cn(
-            "relative inline-flex size-4 shrink-0 items-center justify-center rounded-sm transition-colors before:absolute before:-inset-2 before:content-[''] hover:bg-current/20 active:bg-current/30",
+            "relative inline-flex size-4 shrink-0 items-center justify-center rounded-full motion-safe:transition-colors motion-safe:duration-reveal-fade motion-safe:ease-flow before:absolute before:-inset-2 before:content-[''] hover:bg-current/20 active:bg-current/30",
             focusRing,
           )}
         >
