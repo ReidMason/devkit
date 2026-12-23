@@ -119,6 +119,8 @@ Tokens: `background`, `foreground`, `primary`, `secondary`, `destructive`, `succ
 
 `theme.css` ships the curve and durations the components share, as CSS variables and Tailwind utilities: `ease-flow` (`--ease-flow`), `ease-theme-change` (`--ease-theme-change`), `ease-droplet-lead` and `ease-droplet-trail`, `delay-toast-content` and `delay-droplet-trail` (`--transition-delay-<name>`) and `duration-<name>` (`--transition-duration-<name>`), where `<name>` is `press`, `stretch-lead`, `stretch-trail`, `toggle-lead`, `toggle-trail`, `toggle-fill`, `toast-in`, `toast-out`, `overlay-in`, `overlay-out`, `reveal`, `reveal-fade`, `tick`, `droplet-turn`, `droplet-pass`, `shimmer`, `hold-pop`, `hold-tremor`, `theme-change` or `hue-change`. Use them behind `motion-safe:`.
 
+`theme.css` also ships three utilities the components use, and apps may too: `shadow-overlay` (the shadow under menus, dialogs and toasts), `shadow-thumb` (Toggle and Slider thumbs) and `scroll-fade-x`, which makes an element scroll sideways and fades only the edges with more to show. An `overflow-*` class in `className` replaces `scroll-fade-x`.
+
 ## Dark mode
 
 Add the `.dark` class to an ancestor (usually `<html>`). It overrides the same tokens, and `theme.css` declares `@custom-variant dark (&:is(.dark *));` so Tailwind `dark:` utilities follow the class rather than `prefers-color-scheme`. The app owns the mode and when the class is set. Override dark values under `.dark { ... }`.

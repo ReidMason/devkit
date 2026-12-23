@@ -67,14 +67,14 @@ Cut an exact tag (`v1.2.3`) and move the floating major tag (`v2`) to it.
 
 ## UI package browser tests
 
-`.github/workflows/ui.yml` runs the Demo site suite (`packages/playground/e2e/*.e2e.ts`) in Chromium, Firefox and WebKit. Locally:
+`.github/workflows/ui.yml` runs the playground suite (component gallery and Demo site, `packages/playground/e2e/*.e2e.ts`) in Chromium, Firefox and WebKit. Locally:
 
 ```sh
 pnpm --filter @reidmason/ui-playground exec playwright install chromium firefox webkit
 pnpm test:e2e
 ```
 
-The suite builds and serves the Demo site itself on port 4199; set `E2E_PORT` if that is taken. To run one file or one engine, call `pnpm --filter @reidmason/ui-playground test:e2e checkbox --project=webkit`.
+The suite builds and serves the playground itself on port 4199; set `E2E_PORT` if that is taken. To run one file or one engine, call `pnpm --filter @reidmason/ui-playground test:e2e checkbox --project=webkit`.
 
 On NixOS the downloaded browsers may not run, so use the ones from nixpkgs instead of `playwright install`. WebKit also needs Mesa's EGL driver:
 

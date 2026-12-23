@@ -23,7 +23,7 @@ Component tests first: run the real core through its entry point with fake adapt
 
 - `vitest` for pure `lib/` logic in apps.
 - `packages/ui` has component tests (Testing Library), type tests (`*.test-d.tsx`, `expectTypeOf`) and theme tests that assert the token contract in `theme.css`.
-- `packages/playground/e2e` runs the Demo site in Chromium, Firefox and WebKit with Playwright, only for what jsdom can't check (layout, computed style, motion). Wait on state, never fixed delays; no screenshot comparisons. Commands are in [../agents/pipelines.md](../agents/pipelines.md#ui-package-browser-tests).
+- `packages/playground/e2e` runs the playground (component gallery and Demo site) in Chromium, Firefox and WebKit with Playwright, only for what jsdom can't check (layout, computed style, motion). Wait on state, never fixed delays; no screenshot comparisons. Commands are in [../agents/pipelines.md](../agents/pipelines.md#ui-package-browser-tests).
 - App feature components are covered through the backend component tests and manual checks until a UI test need appears.
 
 ## Naming
