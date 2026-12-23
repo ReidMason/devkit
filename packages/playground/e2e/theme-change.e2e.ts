@@ -1,13 +1,13 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const circle = "::view-transition-new(root)";
-const switchIn = (page: Page) => page.getByRole("switch", { name: "Dark mode" });
+const darkToggle = (page: Page) => page.getByRole("switch", { name: "Dark mode" });
 const isDark = (page: Page) =>
   page.evaluate(() => document.documentElement.classList.contains("dark"));
 
 async function open(page: Page) {
   await page.goto("/#/overview");
-  await expect(switchIn(page)).toBeVisible();
+  await expect(darkToggle(page)).toBeVisible();
 }
 
 async function slowDown(page: Page) {
@@ -65,11 +65,11 @@ const viewports = {
 
 for (const [name, viewport] of Object.entries(viewports)) {
   for (const input of ["pointer", "keyboard"]) {
-    test(`the ${input} opens each mode as a circle from the switch on ${name}`, async ({ page }) => {
+    test(`the ${input} opens each mode as a circle from the Toggle on ${name}`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await open(page);
       await slowDown(page);
-      const control = switchIn(page);
+      const control = darkToggle(page);
       const centre = await centreOf(control);
 
       for (const dark of [true, false]) {
@@ -98,7 +98,7 @@ for (const input of ["pointer", "label", "keyboard"]) {
     page.on("pageerror", (error) => errors.push(error));
     await open(page);
     await slowDown(page);
-    const control = switchIn(page);
+    const control = darkToggle(page);
     const centre = await centreOf(control);
     const label = await centreOf(page.getByText("Dark mode", { exact: true }));
     const press = async () => {
@@ -124,7 +124,7 @@ test("presses that land before the circle starts all count", async ({ page }) =>
   const errors: Error[] = [];
   page.on("pageerror", (error) => errors.push(error));
   await open(page);
-  const control = switchIn(page);
+  const control = darkToggle(page);
   const pressTimes = (count: number) =>
     control.evaluate(async (el: HTMLElement, times) => {
       for (let i = 0; i < times; i++) el.click();
@@ -182,8 +182,8 @@ test("the mode changes at once where view transitions are missing", async ({ pag
     delete (Document.prototype as Partial<Document>).startViewTransition;
   });
   await open(page);
-  expect(await pressAndLook(switchIn(page))).toBe(true);
-  expect(await pressAndLook(switchIn(page))).toBe(false);
+  expect(await pressAndLook(darkToggle(page))).toBe(true);
+  expect(await pressAndLook(darkToggle(page))).toBe(false);
 });
 
 test.describe("with reduced motion", () => {
@@ -204,8 +204,8 @@ test.describe("with reduced motion", () => {
     const errors: Error[] = [];
     page.on("pageerror", (error) => errors.push(error));
     await open(page);
-    expect(await pressAndLook(switchIn(page))).toBe(true);
-    expect(await pressAndLook(switchIn(page))).toBe(false);
+    expect(await pressAndLook(darkToggle(page))).toBe(true);
+    expect(await pressAndLook(darkToggle(page))).toBe(false);
     expect(errors).toEqual([]);
   });
 });

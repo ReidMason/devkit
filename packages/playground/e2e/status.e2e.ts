@@ -5,7 +5,6 @@ type Box = { x: number; y: number; width: number; height: number };
 
 const overhang = 3;
 
-/** Separate pieces painted by each element, and how much of the circle around them they fill. */
 async function outlinesOf(within: Locator, dots: Locator[]): Promise<Outline[]> {
   await within.scrollIntoViewIfNeeded();
   const frame = (await within.boundingBox())!;

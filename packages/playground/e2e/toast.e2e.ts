@@ -8,7 +8,7 @@ const toastNamed = (page: Page, title: string) => toasts(page).filter({ hasText:
 const trigger = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).first();
 const dismissButton = (toast: Locator) => toast.getByRole("button", { name: "Dismiss notification" });
 
-/** Clicks a control and freezes the motion it starts before a frame can pass, then reads the toasts at each time. */
+// Clicking and pausing in one evaluate leaves no frame to miss under load.
 async function step(control: Locator, times: number[], finish = true): Promise<Frame[]> {
   return control.evaluate(
     async (el, { times, finish }) => {

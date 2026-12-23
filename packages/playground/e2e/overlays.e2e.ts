@@ -1,39 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { slowMotion } from "./motion";
 
-const slow = 60_000;
-
-async function slowOverlays(page: Page) {
-  await page.locator("html").evaluate((root, slow) => {
-    root.style.setProperty("--transition-duration-overlay-in", `${slow}ms`);
-    root.style.setProperty("--transition-duration-overlay-out", `${slow}ms`);
-  }, slow);
-}
-
-/** Holds every running overlay motion at a point between its start (0) and end (1). */
-async function hold(page: Page, progress: number) {
-  const held = await page.evaluate(
-    ({ progress, slow }) => {
-      const running = document
-        .getAnimations()
-        .filter((a) => a.effect?.getComputedTiming().duration === slow);
-      for (const animation of running) {
-        animation.pause();
-        animation.currentTime = progress * slow;
-      }
-      return running.length;
-    },
-    { progress, slow },
-  );
-  expect(held).toBeGreaterThan(0);
-}
-
-async function finish(page: Page) {
-  await page.evaluate((slow) => {
-    for (const animation of document.getAnimations())
-      if (animation.effect?.getComputedTiming().duration === slow)
-        animation.finish();
-  }, slow);
-}
+const { slowDown, hold, finish } = slowMotion("overlay-in", "overlay-out");
 
 const look = (overlay: Locator) =>
   overlay.evaluate((el) => {
@@ -98,7 +66,7 @@ for (const { kind, path, trigger, overlay } of overlays) {
     page,
   }) => {
     await page.goto(path);
-    await slowOverlays(page);
+    await slowDown(page);
     await trigger(page).click();
     const surface = overlay(page);
     await surface.waitFor({ state: "attached" });
@@ -139,7 +107,7 @@ test("a dialog closed while opening leaves from where it is", async ({
   page,
 }) => {
   await page.goto("/#/list");
-  await slowOverlays(page);
+  await slowDown(page);
   await button(page, "New service").click();
   const dialog = page.getByRole("dialog", { name: "New service" });
   await dialog.waitFor({ state: "attached" });
@@ -161,7 +129,7 @@ test("a dialog closed while opening leaves from where it is", async ({
 
 test("a sheet keeps its content until it has closed", async ({ page }) => {
   await page.goto("/#/list");
-  await slowOverlays(page);
+  await slowDown(page);
   await button(page, "View billing").press("Enter");
   const sheet = page.getByRole("dialog", { name: "billing" });
   await sheet.waitFor({ state: "attached" });
@@ -188,7 +156,7 @@ test("a sheet closed while opening leaves from where it is", async ({
   page,
 }) => {
   await page.goto("/#/list");
-  await slowOverlays(page);
+  await slowDown(page);
   await button(page, "View billing").click();
   const sheet = page.getByRole("dialog", { name: "billing" });
   await sheet.waitFor({ state: "attached" });

@@ -15,7 +15,6 @@ const place = (page: Page) =>
     };
   });
 
-/** Every sideways position the nav is painted at, from before the app renders. */
 async function recordPositions(page: Page) {
   await page.addInitScript(() => {
     const positions: number[] = [];
@@ -43,9 +42,22 @@ test("the current nav item starts in view, without a visible scroll", async ({ p
   expect(await positions()).toEqual([scrolled]);
 });
 
-test("the current nav item stays in view when a late font widens the nav", async ({ page }) => {
-  await page.goto("/#/states");
+test("the current nav item stays in view when a late font changes its width", async ({ page }) => {
+  let loadFonts = () => {};
+  const fontsAllowed = new Promise<void>((resolve) => (loadFonts = resolve));
+  await page.route("**/*.woff2", async (route) => {
+    await fontsAllowed;
+    await route.continue();
+  });
+  const width = () => nav(page).evaluate((root) => root.scrollWidth);
+  await page.goto("/#/states", { waitUntil: "commit" });
+  await expect(nav(page)).toHaveAttribute("data-ready");
+  expect((await place(page)).inView).toBe(true);
+  const before = await width();
+
+  loadFonts();
   await page.evaluate(() => document.fonts.ready);
+  await expect.poll(width).not.toBe(before);
   await expect.poll(async () => (await place(page)).inView).toBe(true);
 });
 

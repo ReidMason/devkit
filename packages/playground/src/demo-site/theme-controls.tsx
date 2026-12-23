@@ -31,7 +31,7 @@ function setVars(vars: Record<string, string | null>) {
 }
 
 export function ThemeControls() {
-  const darkSwitch = useRef<HTMLButtonElement>(null);
+  const darkToggle = useRef<HTMLButtonElement>(null);
   const [dark, setDark] = useState(() =>
     documentRoot().classList.contains("dark"),
   );
@@ -60,10 +60,10 @@ export function ThemeControls() {
       <label className="flex items-center gap-2 text-sm">
         Dark mode
         <Toggle
-          ref={darkSwitch}
+          ref={darkToggle}
           checked={dark}
           onCheckedChange={() =>
-            changeThemeFrom(darkSwitch.current, () =>
+            changeThemeFrom(darkToggle.current, () =>
               setDark((current) => !current),
             )
           }

@@ -57,7 +57,7 @@ async function strongPixels(loader: Locator): Promise<number> {
 
 const pass = 2200;
 
-/** Holds the loader's motion part-way through a pass, after every delay has run out. Returns how many motions it holds. */
+// Two passes in, every delay has run out.
 const holdAt = (loader: Locator, part: number) =>
   loader.evaluate(
     (root, time) => {
@@ -76,7 +76,6 @@ const release = (loader: Locator) =>
     root.getAnimations({ subtree: true }).forEach((motion) => motion.play()),
   );
 
-/** How far apart the droplets are, in droplet widths, at even steps through two passes. */
 const dropletGaps = (loader: Locator) =>
   loader.evaluate((root, pass) => {
     const drops = [...root.querySelectorAll("circle, rect")];
