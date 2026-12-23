@@ -1,11 +1,12 @@
 import * as ToastPrimitive from "@radix-ui/react-toast";
 import { type ComponentProps, type ReactNode, useState, useSyncExternalStore } from "react";
 import { CloseIcon, InfoIcon, SuccessIcon, WarningIcon, DestructiveIcon } from "./alert-icons";
+import { buttonVariants } from "./button";
 import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
 import { overlaySurface } from "./overlay";
+import { Spinner } from "./spinner";
 import { toastStore, type ToastOptions, type ToastRecord, type ToastVariant } from "./toast-store";
-import { SpinnerIcon } from "./toast-icons";
 
 type Message<T> = ReactNode | ((value: T) => ReactNode);
 type PromiseMessages<T> = {
@@ -41,7 +42,7 @@ const icons = {
   error: DestructiveIcon,
   info: InfoIcon,
   warning: WarningIcon,
-  loading: SpinnerIcon,
+  loading: Spinner,
 } as const;
 
 const tones = {
@@ -53,12 +54,27 @@ const tones = {
   warning: "[--tone:var(--warning)]",
 } as const;
 
-const itemMotion =
-  "motion-safe:data-[state=open]:animate-[toast-in_250ms_cubic-bezier(0.22,1,0.36,1)] motion-safe:data-[state=closed]:animate-[toast-out_200ms_ease-in_forwards] motion-safe:data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x) motion-safe:data-[swipe=cancel]:translate-x-0 motion-safe:data-[swipe=cancel]:transition-transform motion-safe:data-[swipe=end]:animate-[toast-swipe-out_200ms_ease-out_forwards]";
+const itemMotion = cn(
+  "motion-safe:transition-[grid-template-rows] motion-safe:duration-toast-in motion-safe:ease-flow motion-safe:starting:grid-rows-[0fr]",
+  "motion-safe:data-[state=closed]:animate-[toast-out_var(--transition-duration-toast-out)_ease-in_forwards] motion-safe:data-[state=closed]:duration-toast-out motion-safe:data-[state=closed]:ease-in-out",
+  "motion-safe:data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x) motion-safe:data-[swipe=cancel]:translate-x-0 motion-safe:data-[swipe=cancel]:transition-transform",
+  "motion-safe:data-[swipe=end]:animate-[toast-swipe-out_var(--transition-duration-toast-out)_ease-out_forwards]",
+);
 
-function ToastItem({ record, defaultDuration }: { record: ToastRecord; defaultDuration: number }) {
+const pill = "[--pill:calc(100%-2.75rem)_34%_0]";
+
+const surfaceMotion = cn(
+  pill,
+  "motion-safe:transition-[inset] motion-safe:delay-[calc(var(--transition-duration-toast-in)/4)] motion-safe:duration-[calc(var(--transition-duration-toast-in)*3/4)] motion-safe:ease-flow motion-safe:starting:[inset:var(--pill)]",
+  "motion-safe:group-data-[state=closed]/toast:not-group-data-[swipe=end]/toast:[inset:var(--pill)] motion-safe:group-data-[state=closed]/toast:delay-0 motion-safe:group-data-[state=closed]/toast:duration-toast-out motion-safe:group-data-[state=closed]/toast:ease-in",
+);
+
+const contentMotion =
+  "motion-safe:transition-opacity motion-safe:delay-toast-content motion-safe:duration-reveal-fade motion-safe:starting:opacity-0 motion-safe:group-data-[state=closed]/toast:opacity-0 motion-safe:group-data-[state=closed]/toast:delay-0 motion-safe:group-data-[state=closed]/toast:duration-[calc(var(--transition-duration-toast-out)/2)]";
+
+function ToastItem({ record, open, defaultDuration }: { record: ToastRecord; open: boolean; defaultDuration: number }) {
   const [paused, setPaused] = useState(false);
-  const { id, variant, title, description, action, open } = record;
+  const { id, variant, title, description, action } = record;
   const duration = record.duration ?? defaultDuration;
   const Icon = variant === "default" ? null : icons[variant];
   const urgent = variant === "error" || variant === "warning";
@@ -75,51 +91,66 @@ function ToastItem({ record, defaultDuration }: { record: ToastRecord; defaultDu
       data-variant={variant}
       aria-busy={variant === "loading" || undefined}
       className={cn(
-        overlaySurface,
-        "group relative flex w-full touch-pan-y items-start gap-3 overflow-hidden py-3 pr-2 pl-3.5 text-sm",
+        "group/toast relative z-10 grid w-full touch-pan-y grid-cols-1 grid-rows-[1fr] text-sm outline-none data-[state=closed]:z-0 data-[state=closed]:grid-rows-[0fr]",
         tones[variant],
         itemMotion,
       )}
     >
-      {Icon && (
-        <Icon className="mt-px size-5 shrink-0 text-[color-mix(in_oklab,var(--tone)_55%,var(--foreground))]" />
-      )}
-      <div className="grid min-w-0 flex-1 gap-1">
-        <ToastPrimitive.Title className="font-medium">{title}</ToastPrimitive.Title>
-        {description && (
-          <ToastPrimitive.Description className="text-popover-foreground/80">{description}</ToastPrimitive.Description>
-        )}
-        {action && (
-          <ToastPrimitive.Action
-            altText={action.label}
-            onClick={action.onClick}
+      <div className="min-h-0">
+        <div className="relative isolate mb-2 text-popover-foreground">
+          <span
+            aria-hidden
+            data-slot="toast-surface"
             className={cn(
-              "mt-1 inline-flex h-8 w-fit items-center rounded-md border border-input bg-background px-3 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground active:bg-accent-foreground/15",
-              focusRing,
+              overlaySurface,
+              "absolute inset-0 -z-10 overflow-hidden rounded-2xl border-0 group-focus-visible/toast:ring-2 group-focus-visible/toast:ring-ring",
+              surfaceMotion,
             )}
           >
-            {action.label}
-          </ToastPrimitive.Action>
-        )}
+            {timed && (
+              <span className={cn("absolute inset-x-5.5 bottom-0 h-0.5 motion-reduce:hidden", contentMotion)}>
+                <span
+                  data-testid="toast-countdown"
+                  data-paused={paused || undefined}
+                  style={{ animationDuration: `${duration}ms` }}
+                  className="block size-full origin-left rounded-full bg-[color-mix(in_oklab,var(--tone)_70%,var(--popover))] motion-safe:animate-[toast-countdown_linear_forwards] data-[paused]:[animation-play-state:paused]"
+                />
+              </span>
+            )}
+          </span>
+          <div className={cn("flex items-start gap-3 py-3 pr-2 pl-4.5", contentMotion)}>
+            {Icon && (
+              <Icon className="mt-px size-5 shrink-0 text-[color-mix(in_oklab,var(--tone)_55%,var(--foreground))]" />
+            )}
+            <div className="grid min-w-0 flex-1 gap-1">
+              <ToastPrimitive.Title data-slot="toast-title" className="font-medium">
+                {title}
+              </ToastPrimitive.Title>
+              {description && (
+                <ToastPrimitive.Description className="text-popover-foreground/80">{description}</ToastPrimitive.Description>
+              )}
+              {action && (
+                <ToastPrimitive.Action
+                  altText={action.label}
+                  onClick={action.onClick}
+                  className={cn(buttonVariants({ variant: "outline", size: "sm" }), "mt-1 w-fit")}
+                >
+                  {action.label}
+                </ToastPrimitive.Action>
+              )}
+            </div>
+            <ToastPrimitive.Close
+              aria-label="Dismiss notification"
+              className={cn(
+                "-my-1 inline-flex size-9 shrink-0 items-center justify-center rounded-full text-popover-foreground/70 hover:bg-foreground/10 hover:text-popover-foreground active:bg-foreground/15 motion-safe:transition-colors",
+                focusRing,
+              )}
+            >
+              <CloseIcon className="size-4" />
+            </ToastPrimitive.Close>
+          </div>
+        </div>
       </div>
-      <ToastPrimitive.Close
-        aria-label="Dismiss notification"
-        className={cn(
-          "-my-1 inline-flex size-9 shrink-0 items-center justify-center rounded-md text-popover-foreground/70 transition-colors hover:bg-foreground/10 hover:text-popover-foreground active:bg-foreground/15",
-          focusRing,
-        )}
-      >
-        <CloseIcon className="size-4" />
-      </ToastPrimitive.Close>
-      {timed && (
-        <span
-          aria-hidden
-          data-testid="toast-countdown"
-          data-paused={paused || undefined}
-          style={{ animationDuration: `${duration}ms` }}
-          className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-[color-mix(in_oklab,var(--tone)_70%,var(--popover))] motion-reduce:hidden motion-safe:animate-[toast-countdown_linear_forwards] data-[paused]:[animation-play-state:paused]"
-        />
-      )}
     </ToastPrimitive.Root>
   );
 }
@@ -139,16 +170,16 @@ export function Toaster({
   ...props
 }: ToasterProps) {
   const records = useSyncExternalStore(toastStore.subscribe, toastStore.getSnapshot, toastStore.getSnapshot);
-  const visible = records.slice(-limit);
+  const visible = new Set(records.filter((record) => record.open).slice(-limit));
   return (
     <ToastPrimitive.Provider swipeDirection={swipeDirection} duration={duration} label={label}>
-      {visible.map((record) => (
-        <ToastItem key={record.id} record={record} defaultDuration={duration} />
+      {records.map((record) => (
+        <ToastItem key={record.id} record={record} open={visible.has(record)} defaultDuration={duration} />
       ))}
       <ToastPrimitive.Viewport
         label={label}
         className={cn(
-          "fixed inset-x-0 bottom-0 z-[100] m-0 flex max-h-screen list-none flex-col gap-2 p-4 outline-none sm:right-0 sm:left-auto sm:w-[26rem]",
+          "fixed inset-x-0 bottom-0 z-[100] m-0 flex max-h-screen list-none flex-col p-4 pb-2 outline-none sm:right-0 sm:left-auto sm:w-[26rem]",
           className,
         )}
         {...props}
