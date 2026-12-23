@@ -5,8 +5,8 @@ import { buttonVariants } from "./button";
 import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
 import { overlaySurface } from "./overlay";
+import { Spinner } from "./spinner";
 import { toastStore, type ToastOptions, type ToastRecord, type ToastVariant } from "./toast-store";
-import { SpinnerIcon } from "./toast-icons";
 
 type Message<T> = ReactNode | ((value: T) => ReactNode);
 type PromiseMessages<T> = {
@@ -42,7 +42,7 @@ const icons = {
   error: DestructiveIcon,
   info: InfoIcon,
   warning: WarningIcon,
-  loading: SpinnerIcon,
+  loading: Spinner,
 } as const;
 
 const tones = {
