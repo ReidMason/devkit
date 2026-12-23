@@ -58,7 +58,7 @@ import {
   StatusDot,
   useBulkSelection,
 } from "@reidmason/ui";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   isServiceStatus,
   serviceTone,
@@ -241,6 +241,15 @@ export function ListPage() {
   );
   const ids = useMemo(() => visible.map((service) => service.id), [visible]);
   const selection = useBulkSelection(ids);
+  const bulkHeader = useRef<HTMLDivElement>(null);
+  const restarted = useRef(false);
+
+  // Restarting clears the selection, which removes the button that opened the dialog.
+  useEffect(() => {
+    if (restartOpen || !restarted.current) return;
+    restarted.current = false;
+    bulkHeader.current?.querySelector<HTMLElement>("[role=checkbox]")?.focus();
+  }, [restartOpen]);
 
   return (
     <div className="grid grid-cols-1 gap-4">
@@ -298,7 +307,7 @@ export function ListPage() {
       <List
         aria-label="Services"
         header={
-          <BulkHeader selection={selection}>
+          <BulkHeader ref={bulkHeader} selection={selection}>
             <Button size="sm" onClick={() => setRestartOpen(true)}>
               Restart selected
             </Button>
@@ -361,6 +370,7 @@ export function ListPage() {
         description="Selected services restart one at a time."
         confirmLabel="Restart"
         onConfirm={() => {
+          restarted.current = true;
           selection.clear();
         }}
       />

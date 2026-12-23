@@ -3,6 +3,7 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -167,6 +168,18 @@ describe("DemoSite list page", () => {
     expect(
       await screen.findByRole("dialog", { name: "Restart selected services?" }),
     ).toBeInTheDocument();
+  });
+
+  it.each([
+    ["Restart", "checkbox", "Select all"],
+    ["Cancel", "button", "Restart selected"],
+  ])("moves focus on after %s to the %s that is still there", async (choice, role, name) => {
+    const user = renderList();
+    await user.click(screen.getByRole("checkbox", { name: "Select billing" }));
+    await user.click(screen.getByRole("button", { name: "Restart selected" }));
+    await user.click(screen.getByRole("button", { name: choice }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole(role, { name })).toHaveFocus());
   });
 });
 
