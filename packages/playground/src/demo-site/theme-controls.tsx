@@ -17,6 +17,8 @@ const hues = [
   { name: "Rose", hue: 5 },
 ];
 
+const defaultHue = hues[0].hue;
+
 const documentRoot = () => document.documentElement;
 const themeNumber = (name: string) =>
   parseFloat(getComputedStyle(documentRoot()).getPropertyValue(name));
@@ -33,7 +35,7 @@ export function ThemeControls() {
   const [dark, setDark] = useState(() =>
     documentRoot().classList.contains("dark"),
   );
-  const [hue, setHue] = useState(() => themeNumber("--theme-hue"));
+  const [hue, setHue] = useState(() => themeNumber("--theme-hue") % 360);
   const [radius, setRadius] = useState(() => themeNumber("--radius"));
 
   useEffect(() => {
@@ -42,12 +44,14 @@ export function ThemeControls() {
 
   const chooseHue = (next: number) => {
     setHue(next);
-    setVars({ "--theme-hue": String(next) });
+    const current = themeNumber("--theme-hue");
+    const shortWayRound = next + 360 * Math.round((current - next) / 360);
+    setVars({ "--theme-hue": String(shortWayRound) });
   };
 
   const reset = () => {
     setVars({ "--theme-hue": null, "--radius": null });
-    setHue(themeNumber("--theme-hue"));
+    setHue(defaultHue);
     setRadius(themeNumber("--radius"));
   };
 

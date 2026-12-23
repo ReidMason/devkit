@@ -141,6 +141,35 @@ test("presses that land before the circle starts all count", async ({ page }) =>
   expect(errors).toEqual([]);
 });
 
+const hueOf = (page: Page) =>
+  page.evaluate(() =>
+    Number(getComputedStyle(document.documentElement).getPropertyValue("--theme-hue")),
+  );
+
+async function chooseHue(page: Page, name: string) {
+  await page.getByRole("button", { name: "Tweak theme" }).click();
+  await page.getByRole("button", { name: `Hue ${name}` }).click();
+}
+
+test("a new hue blends in from the old one, the short way round", async ({ page }) => {
+  await open(page);
+  await page.addStyleTag({
+    content: ":root { --transition-duration-hue-change: 60s !important; }",
+  });
+  expect(await hueOf(page)).toBe(325);
+  await chooseHue(page, "Rose");
+  const midway = await page.evaluate(() => {
+    const [blend] = document.documentElement.getAnimations();
+    blend.pause();
+    blend.currentTime = 10_000;
+    return Number(getComputedStyle(document.documentElement).getPropertyValue("--theme-hue"));
+  });
+  expect(midway).toBeGreaterThan(325);
+  expect(midway).toBeLessThan(365);
+  await page.evaluate(() => document.documentElement.getAnimations()[0].finish());
+  expect((await hueOf(page)) % 360).toBe(5);
+});
+
 const pressAndLook = (control: Locator) =>
   control.evaluate(async (el: HTMLElement) => {
     el.click();
@@ -159,6 +188,12 @@ test("the mode changes at once where view transitions are missing", async ({ pag
 
 test.describe("with reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
+
+  test("the hue changes at once", async ({ page }) => {
+    await open(page);
+    await chooseHue(page, "Indigo");
+    expect(await hueOf(page)).toBe(265);
+  });
 
   test("the mode changes at once, with no view transition", async ({ page }) => {
     await page.addInitScript(() => {

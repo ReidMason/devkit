@@ -272,7 +272,7 @@ describe("DemoSite theme controls", () => {
     expect(plum).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(orange);
     expect(orange).toHaveAttribute("aria-pressed", "true");
-    expect(root.style.getPropertyValue("--theme-hue")).toBe("40");
+    expect(Number(root.style.getPropertyValue("--theme-hue")) % 360).toBe(40);
     expect(root.style.getPropertyValue("--primary")).toBe("");
 
     const radius = screen.getByRole("slider", { name: "Radius" });

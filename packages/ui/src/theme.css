@@ -151,6 +151,18 @@
   --color-tint: var(--tint);
 }
 
+@property --theme-hue {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 325;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    transition: --theme-hue var(--transition-duration-hue-change) var(--ease-flow);
+  }
+}
+
 @property --edge-fade-start {
   syntax: "<length>";
   inherits: false;
