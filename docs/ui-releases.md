@@ -2,9 +2,9 @@
 
 Notes for `@reidmason/ui` releases that need more than the generated GitHub release notes. Newest first.
 
-## Next major (upgrading from 0.4)
+## 1.0.0 (upgrading from 0.4)
 
-The whole package has a new look: flat, rounded surfaces with no outlines, one theme colour, and shared motion. It is a major release because the `tertiary` colour is gone. Everything else keeps its props.
+The whole package has a new look: flat, rounded surfaces with no outlines, one theme colour, and shared motion. It is a major release because the `tertiary` colour and the deprecated `icon` prop on `Badge` are gone. Everything else keeps its props.
 
 ### New
 
@@ -29,3 +29,4 @@ The whole package has a new look: flat, rounded surfaces with no outlines, one t
 7. **Check layout.** `Card` padding is larger (`md` 24px, `sm` 16px), and from 768px the `Sidebar` floats 12px from the window edge. Remove borders you added around cards, lists or tables to match the old look.
 8. **Check tests.** Closing rows, errors, collapsible content and `BulkHeader` actions stay in the page until their animation ends. They are `inert` and hidden from `getByRole`, but `getByText` still finds them.
 9. **Buttons that open an overlay** no longer shrink when pressed.
+10. **Replace `icon` on `Badge`.** Use `dot` for status. For any other icon, put it in the children: `<Badge><Icon aria-hidden className="size-3.5" /> Synced</Badge>`.
