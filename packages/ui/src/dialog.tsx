@@ -4,6 +4,7 @@ import type { ComponentProps } from "react";
 import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
 import { overlaySurface } from "./overlay";
+import { titleType } from "./typography";
 
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
@@ -113,7 +114,7 @@ export function DialogTitle({ className, ...props }: ComponentProps<typeof Dialo
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("text-base leading-6 font-medium text-balance", className)}
+      className={cn(titleType, "text-balance", className)}
       {...props}
     />
   );

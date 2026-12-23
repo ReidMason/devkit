@@ -11,7 +11,7 @@ export function List({ empty, header, className, children, ...props }: ListProps
       data-slot="list"
       className={cn(
         "divide-y divide-border overflow-hidden bg-card text-foreground",
-        header ? "rounded-b-xl" : "rounded-xl border border-border",
+        header ? "rounded-b-3xl" : "rounded-3xl shadow-lift in-data-[slot=card]:shadow-none",
         className,
       )}
       {...props}
@@ -21,8 +21,8 @@ export function List({ empty, header, className, children, ...props }: ListProps
   );
   if (!header) return list;
   return (
-    <div data-slot="list-frame" className="rounded-xl border border-border bg-card">
-      <div data-slot="list-header" className="sticky top-0 z-10 rounded-t-xl border-b border-border bg-muted">
+    <div data-slot="list-frame" className="rounded-3xl bg-card shadow-lift in-data-[slot=card]:shadow-none">
+      <div data-slot="list-header" className="sticky top-0 z-10 rounded-t-3xl border-b border-border bg-muted">
         {header}
       </div>
       {list}
@@ -46,7 +46,7 @@ export function ListItem({ selected = false, onSelectedChange, selectLabel, clas
       data-selected={selected ? "true" : undefined}
       className={cn(
         "flex items-center gap-3 px-4 py-3 text-sm",
-        onSelectedChange && "cursor-pointer motion-safe:transition-colors hover:bg-accent/50",
+        onSelectedChange && "cursor-pointer hover:bg-accent/50 motion-safe:transition-colors motion-safe:duration-reveal-fade motion-safe:ease-flow",
         selected && "bg-primary/5 shadow-[inset_2px_0_0_var(--primary)]",
         className,
       )}

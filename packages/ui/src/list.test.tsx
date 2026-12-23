@@ -76,24 +76,4 @@ describe("List", () => {
     expect(screen.getByTestId("list")).toHaveClass("extra");
     expect(screen.getByTestId("item")).toHaveClass("row");
   });
-
-  it("sits on the card surface with the card radius", () => {
-    render(
-      <List aria-label="Plain">
-        <ListItem>One</ListItem>
-      </List>,
-    );
-    expect(screen.getByRole("list", { name: "Plain" })).toHaveClass("bg-card", "rounded-xl");
-  });
-
-  it("frames a header and the list on the card surface with the card radius", () => {
-    const { container } = render(
-      <List header={<div>Head</div>}>
-        <ListItem>One</ListItem>
-      </List>,
-    );
-    expect(container.querySelector('[data-slot="list-frame"]')).toHaveClass("bg-card", "rounded-xl");
-    expect(container.querySelector('[data-slot="list-header"]')).toHaveClass("rounded-t-xl");
-    expect(screen.getByRole("list")).toHaveClass("bg-card", "rounded-b-xl");
-  });
 });

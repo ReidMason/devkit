@@ -3,6 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { createContext, use, type ComponentProps } from "react";
 import { cn } from "./cn";
 import { focusRing } from "./focus-ring";
+import { titleType } from "./typography";
 
 export const Sheet = DialogPrimitive.Root;
 export const SheetTrigger = DialogPrimitive.Trigger;
@@ -120,7 +121,7 @@ export function SheetTitle({ className, ...props }: ComponentProps<typeof Dialog
   return (
     <DialogPrimitive.Title
       data-slot="sheet-title"
-      className={cn("text-base leading-6 font-medium text-balance", className)}
+      className={cn(titleType, "text-balance", className)}
       {...props}
     />
   );

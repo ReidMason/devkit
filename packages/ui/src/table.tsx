@@ -28,7 +28,7 @@ export function Table({ density, stickyHeader = false, className, containerClass
       aria-label={label}
       tabIndex={0}
       className={cn(
-        "relative w-full overflow-auto rounded-xl border border-border bg-card",
+        "relative w-full overflow-auto rounded-3xl bg-card",
         focusRing,
         containerClassName,
       )}
@@ -81,9 +81,9 @@ export function TableRow({ selected = false, className, ...props }: TableRowProp
       data-slot="table-row"
       data-state={selected ? "selected" : undefined}
       className={cn(
-        "group/row motion-safe:transition-colors motion-safe:duration-200",
+        "group/row motion-safe:transition-colors motion-safe:duration-reveal-fade motion-safe:ease-flow",
         "hover:bg-accent/50 data-[state=selected]:bg-primary/10 data-[state=selected]:hover:bg-primary/15",
-        "[&>:first-child]:data-[state=selected]:shadow-[inset_2px_0_0_var(--primary)]",
+        "data-[state=selected]:[&>:first-child]:shadow-[inset_2px_0_0_var(--primary)]",
         className,
       )}
       {...props}
@@ -96,7 +96,7 @@ type NumericProps = { numeric?: boolean };
 export type TableHeadProps = ComponentProps<"th"> & NumericProps;
 
 const headBase =
-  "h-10 whitespace-nowrap px-(--cell-px) text-left align-middle text-xs font-medium text-muted-foreground";
+  "h-10 whitespace-nowrap px-(--cell-px) text-left align-middle text-xs font-semibold tracking-wide text-muted-foreground uppercase";
 
 export function TableHead({ numeric = false, className, scope = "col", ...props }: TableHeadProps) {
   return (
@@ -166,8 +166,8 @@ export function SortableHead({ sort, onSort, numeric = false, className, childre
         type="button"
         onClick={onSort}
         className={cn(
-          "-my-1 inline-flex min-h-8 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium whitespace-nowrap",
-          "text-muted-foreground hover:bg-accent hover:text-foreground motion-safe:transition-colors motion-safe:duration-200",
+          "-my-1 inline-flex min-h-8 items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold tracking-wide whitespace-nowrap uppercase",
+          "text-muted-foreground hover:bg-accent hover:text-foreground motion-safe:transition-colors motion-safe:duration-reveal-fade motion-safe:ease-flow",
           sort && "text-foreground",
           numeric && "flex-row-reverse",
           focusRing,
