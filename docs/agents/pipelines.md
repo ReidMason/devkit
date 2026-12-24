@@ -26,7 +26,7 @@ On a version tag, `publish.yml` also creates a GitHub release with generated not
 
 `ci.yml` sets up Go, Node and pnpm, then runs `go run github.com/ReidMason/devkit/v3/cmd/check@${{ job.workflow_sha }}` with no flags (never `--fix`), so it also runs `pnpm test` in `web/` when `web/package.json` defines a `test` script. `job.workflow_sha` is the commit of the called workflow file, so `check` always matches the workflow's own ref, whatever tag the caller pinned. `github.sha` and `github.workflow_sha` describe the caller and must not be used. `check` detects the web app at `web/`, so a `web-directory` other than `web` or empty is not honoured by `check`.
 
-`ci.yml` restores a Go module and build cache, which only default-branch runs save. Test results are never reused. `check` runs independent Checks at the same time and prints how long each took.
+`ci.yml` restores a Go module and build cache, which only default-branch runs save, even when a Check fails. Test results are never reused. `check` runs independent Checks at the same time, starts tests once the Go tools have compiled, and prints how long each took.
 
 ## Caller example
 

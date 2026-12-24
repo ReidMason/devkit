@@ -200,12 +200,23 @@ func TestIndependentChecksOverlapAndDependentOnesWait(t *testing.T) {
 		_, out := run(t, root, r)
 
 		install, build := r.spans["pnpm install --frozen-lockfile"], r.spans["pnpm build"]
-		if !r.spans["go test ./..."].start.Equal(install.start) {
-			t.Error("go test did not overlap web install")
+		if !r.spans["go vet ./..."].start.Equal(install.start) {
+			t.Error("go vet did not overlap web install")
+		}
+		if !r.spans["go test ./..."].start.Equal(r.spans["pnpm test"].start) {
+			t.Error("go test did not overlap web test")
 		}
 		for _, cmd := range []string{"pnpm test", "pnpm lint"} {
 			if r.spans[cmd].start.Before(install.end) {
 				t.Errorf("%s started before web install finished", cmd)
+			}
+		}
+		for _, cmd := range []string{"pnpm test", "go test ./..."} {
+			for other, s := range r.spans {
+				compiles := other == "go vet ./..." || strings.HasPrefix(other, "go run ")
+				if compiles && r.spans[cmd].start.Before(s.end) {
+					t.Errorf("%s started before %s finished", cmd, other)
+				}
 			}
 		}
 		for cmd, s := range r.spans {

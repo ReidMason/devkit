@@ -8,6 +8,10 @@ import (
 
 const (
 	configSync = "config sync"
+	goVet      = "go vet"
+	goTest     = "go test"
+	golangci   = "golangci-lint"
+	editorconf = "editorconfig-checker"
 	webInstall = "web install"
 	webBuild   = "web build"
 	webTest    = "web test"
@@ -55,9 +59,9 @@ func webTestCheck() Check {
 // Checks lists every Check in report order.
 func Checks() []Check {
 	checks := []Check{
-		commandCheck("go vet", "fix the reported issues, then re-run go vet ./...; see "+goStandard,
+		commandCheck(goVet, "fix the reported issues, then re-run go vet ./...; see "+goStandard,
 			func(r Repo, _ Flags) bool { return r.HasGo }, "", "go", "vet", "./..."),
-		commandCheck("go test", "fix the failing tests, then re-run go test ./...; see "+testingStandard,
+		commandCheck(goTest, "fix the failing tests, then re-run go test ./...; see "+testingStandard,
 			func(r Repo, f Flags) bool { return r.HasGo && !f.Fast }, "", "go", "test", "./..."),
 		webCheck(webInstall, "fix the dependency errors, then re-run pnpm install --frozen-lockfile in web/; see "+reactStandard, "install", "--frozen-lockfile"),
 		webCheck(webBuild, "fix the reported errors, then re-run pnpm build in web/; see "+reactStandard, "build"),
@@ -82,7 +86,10 @@ func withOrdering(checks []Check) []Check {
 		case webBuild:
 			// The build empties web/dist, which Go embeds and other Checks may scan.
 			c.After = slices.DeleteFunc(slices.Clone(names), func(n string) bool { return n == webBuild })
-		case webTest, webLint:
+		case goTest, webTest:
+			// The Go tools compile for minutes on a cold cache, starving tests of CPU until they time out.
+			c.After = []string{configSync, webInstall, goVet, golangci, editorconf}
+		case webLint:
 			c.After = []string{configSync, webInstall}
 		default:
 			c.After = []string{configSync}
