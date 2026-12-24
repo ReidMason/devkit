@@ -20,17 +20,26 @@ on:
         description: Newline-separated build args, appended after VERSION.
         type: string
         default: ""
-      gate:
-        description: Run ci.yml alongside the image build and tag the image only if it passes.
-        type: boolean
-        default: false
+      node-version:
+        description: Passed to ci.yml, like the two inputs below.
+        type: string
+        default: "24"
+      web-directory:
+        type: string
+        default: web
+      go-version-file:
+        type: string
+        default: go.mod
 
 jobs:
   gate:
-    if: inputs.gate
     permissions:
       contents: read
     uses: ./.github/workflows/ci.yml
+    with:
+      node-version: ${{ inputs.node-version }}
+      web-directory: ${{ inputs.web-directory }}
+      go-version-file: ${{ inputs.go-version-file }}
 
   build:
     runs-on: ubuntu-latest
@@ -86,10 +95,6 @@ jobs:
 
   tag:
     needs: [gate, build]
-    # A skipped gate would otherwise skip this job, so each result is checked by hand.
-    if: >-
-      !cancelled() && needs.build.result == 'success' &&
-      (needs.gate.result == 'success' || (!inputs.gate && needs.gate.result == 'skipped'))
     runs-on: ubuntu-latest
     permissions:
       packages: write
@@ -111,7 +116,7 @@ jobs:
 
   release:
     needs: tag
-    if: "!cancelled() && needs.tag.result == 'success' && github.ref_type == 'tag'"
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:
       contents: write
