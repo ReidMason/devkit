@@ -19,11 +19,11 @@ const (
 
 func lintChecks() []Check {
 	return []Check{
-		commandCheck("editorconfig-checker", "fix the reported files to match .editorconfig; see "+standardsIndex,
+		commandCheck(editorconf, "fix the reported files to match .editorconfig; see "+standardsIndex,
 			func(r Repo, _ Flags) bool { return r.HasGo || r.HasWeb },
 			"", "go", "run", editorconfigCheckerModule),
 		{
-			Name:    "golangci-lint",
+			Name:    golangci,
 			Hint:    "fix the reported issues, then re-run check; architecture violations: see " + layoutStandard,
 			Applies: func(r Repo, _ Flags) bool { return r.HasGo },
 			Run:     runGolangci,

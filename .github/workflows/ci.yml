@@ -52,7 +52,10 @@ jobs:
       - run: go clean -testcache
       - name: Check
         run: go run github.com/ReidMason/devkit/v3/cmd/check@${{ job.workflow_sha }}
-      - if: github.ref_name == github.event.repository.default_branch && steps.go-cache.outputs.cache-hit != 'true'
+      # Saved even when a Check fails, or a cold run that times out would leave the next one cold too.
+      - if: >-
+          !cancelled() && github.ref_name == github.event.repository.default_branch &&
+          steps.go-cache.outputs.cache-primary-key != '' && steps.go-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
         with:
           path: |
