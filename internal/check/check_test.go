@@ -10,14 +10,18 @@ import (
 	"reflect"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
+	"testing/synctest"
+	"time"
 
-	"github.com/ReidMason/devkit/internal/check"
+	"github.com/ReidMason/devkit/v3/internal/check"
 )
 
 type call struct{ dir, cmd string }
 
 type fakeRunner struct {
+	mu      sync.Mutex
 	calls   []call
 	results map[string]result
 }
@@ -29,6 +33,8 @@ type result struct {
 
 func (f *fakeRunner) Run(_ context.Context, dir, name string, args ...string) (string, error) {
 	cmd := strings.Join(append([]string{name}, args...), " ")
+	f.mu.Lock()
+	defer f.mu.Unlock()
 	f.calls = append(f.calls, call{dir, cmd})
 	r := f.results[cmd]
 	return r.output, r.err
@@ -150,12 +156,67 @@ func TestWebOnlyRepoRunsInstallBuildLintInWebDir(t *testing.T) {
 		{filepath.Join(root, "web"), "pnpm lint"},
 		{root, editorconfigCmd},
 	}
-	if code != 0 || !slices.Equal(r.calls, want) {
+	if code != 0 || !sameCalls(r.calls, want) {
 		t.Errorf("code=%d calls=%v", code, r.calls)
 	}
 	if strings.TrimSpace(out) != "check: 5 passed" {
 		t.Errorf("output = %q", out)
 	}
+}
+
+func sameCalls(got, want []call) bool {
+	if len(got) != len(want) {
+		return false
+	}
+	for _, c := range want {
+		if !slices.Contains(got, c) {
+			return false
+		}
+	}
+	return true
+}
+
+type span struct{ start, end time.Time }
+
+type slowRunner struct {
+	mu    sync.Mutex
+	spans map[string]span
+}
+
+func (s *slowRunner) Run(_ context.Context, _, name string, args ...string) (string, error) {
+	start := time.Now()
+	time.Sleep(time.Second)
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.spans[strings.Join(append([]string{name}, args...), " ")] = span{start, time.Now()}
+	return "", nil
+}
+
+func TestIndependentChecksOverlapAndDependentOnesWait(t *testing.T) {
+	root := appRepo(t, nil)
+	writeFile(t, root, "web/package.json", []byte(`{"scripts":{"test":"vitest run"}}`))
+	synctest.Test(t, func(t *testing.T) {
+		r := &slowRunner{spans: map[string]span{}}
+		_, out := run(t, root, r)
+
+		install, build := r.spans["pnpm install --frozen-lockfile"], r.spans["pnpm build"]
+		if !r.spans["go test ./..."].start.Equal(install.start) {
+			t.Error("go test did not overlap web install")
+		}
+		for _, cmd := range []string{"pnpm test", "pnpm lint"} {
+			if r.spans[cmd].start.Before(install.end) {
+				t.Errorf("%s started before web install finished", cmd)
+			}
+		}
+		for cmd, s := range r.spans {
+			if cmd != "pnpm build" && build.start.Before(s.end) {
+				t.Errorf("web build overlapped %s", cmd)
+			}
+		}
+		if !strings.Contains(out, "in 3.0s (go vet 1.0s, go test 1.0s, web install 1.0s, web build 1.0s") {
+			t.Errorf("output = %q", out)
+		}
+	})
 }
 
 func webTestRepo(t *testing.T, packageJSON string) string {

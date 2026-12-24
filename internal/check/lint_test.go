@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ReidMason/devkit/configs"
+	"github.com/ReidMason/devkit/v3/configs"
 )
 
 const (

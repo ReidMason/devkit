@@ -19,9 +19,9 @@ My apps share architecture and tooling. Without one source of truth the rules dr
 
 ## How a repo uses it
 
-1. Follows the Standards, pinned to a Release.
-2. Calls the reusable workflows at that Release.
-3. Runs `go run github.com/ReidMason/devkit/cmd/check@<release>` locally. Agents run it before pushing; CI runs the same command.
+1. Follows the Standards of a major version, such as `v3`.
+2. Calls the reusable workflows at that major, so non-breaking Releases arrive on their own.
+3. Runs `go run github.com/ReidMason/devkit/v3/cmd/check@v3` locally. Agents run it before pushing; CI runs the same command.
 
 Step-by-step for an agent: [docs/adoption.md](docs/adoption.md).
 
