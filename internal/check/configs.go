@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/ReidMason/devkit/configs"
+	"github.com/ReidMason/devkit/v3/configs"
 )
 
 type syncedConfig struct {

@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/ReidMason/devkit/internal/check"
+	"github.com/ReidMason/devkit/v3/internal/check"
 )
 
 // goOnlyRunner execs go vet/test for real and skips the pinned lint tools,

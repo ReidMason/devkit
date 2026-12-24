@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ReidMason/devkit/internal/check"
+	"github.com/ReidMason/devkit/v3/internal/check"
 )
 
 const (

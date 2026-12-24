@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"text/template"
 
-	"github.com/ReidMason/devkit/configs"
+	"github.com/ReidMason/devkit/v3/configs"
 )
 
 const (

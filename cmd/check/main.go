@@ -6,7 +6,7 @@ import (
 	"os"
 	"os/signal"
 
-	"github.com/ReidMason/devkit/internal/check"
+	"github.com/ReidMason/devkit/v3/internal/check"
 )
 
 func main() {

@@ -15,7 +15,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/ReidMason/devkit/internal/check"
+	"github.com/ReidMason/devkit/v3/internal/check"
 )
 
 type call struct{ dir, cmd string }
