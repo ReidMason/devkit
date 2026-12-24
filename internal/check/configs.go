@@ -56,7 +56,7 @@ func drifted(repo Repo) []syncedConfig {
 
 func configSyncCheck() Check {
 	return Check{
-		Name:    "config sync",
+		Name:    configSync,
 		Hint:    "re-run with --fix to rewrite the files from the canonical copies; see " + standardsIndex,
 		Applies: func(Repo, Flags) bool { return true },
 		Run: func(_ context.Context, repo Repo, _ Runner) (string, error) {

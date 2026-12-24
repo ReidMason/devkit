@@ -7,7 +7,7 @@ Shared CI and publish pipelines live in this repo as reusable workflows: `.githu
 - Consumer repos have thin callers only. Never copy a workflow body from here.
 - Pin `uses:` to the floating major tag (`@v2`). Never `@main`. An exact pin (`@v1.2.3`) opts out of new `check` rules until bumped by hand.
 - The caller owns `on:` triggers and `paths-ignore`.
-- Wire `publish` after `ci` with `needs`. `publish` has no internal CI gate.
+- Call `publish` with `gate: true` and no separate `ci` job. The image builds alongside `ci.yml` and is tagged only if it passes. Without `gate`, wire `publish` after `ci` with `needs`.
 - Grant `contents: write` and `packages: write` on the calling publish job (`contents: write` lets `publish` create the GitHub release). Reusable workflows can't elevate permissions.
 - Prefer defaults. Add an input only when a consumer genuinely differs.
 - Changes to inputs are additive only, with defaults that preserve current behaviour. Breaking changes need a new major tag.
@@ -18,13 +18,15 @@ Shared CI and publish pipelines live in this repo as reusable workflows: `.githu
 
 `e2e.yml`: `node-version` (`24`), `web-directory` (`web`), `go-version-file` (`go.mod`), `script` (`test:e2e`). Installs Playwright chromium and runs the script. Call it as its own job alongside `ci`.
 
-`publish.yml`: `image` (`ghcr.io/<lowercased repository>`), `context` (`.`), `dockerfile`, `platforms` (`linux/amd64`), `build-args` (appended after `VERSION`).
+`publish.yml`: `image` (`ghcr.io/<lowercased repository>`), `context` (`.`), `dockerfile`, `platforms` (`linux/amd64`), `build-args` (appended after `VERSION`), `gate` (`false`). The image is pushed by digest, then tagged, so a failed gate can leave an untagged image in GHCR.
 
 On a version tag, `publish.yml` also creates a GitHub release with generated notes after the image push: stable tags are Latest, suffixed tags are pre-releases, and an existing release is left alone. See ADR 0004.
 
 `publish.yml` always passes `VERSION` (the git tag, else `edge-<sha7>`). The Dockerfile must declare `ARG VERSION`.
 
 `ci.yml` sets up Go, Node and pnpm, then runs `go run github.com/ReidMason/devkit/cmd/check@${{ job.workflow_sha }}` with no flags (never `--fix`), so it also runs `pnpm test` in `web/` when `web/package.json` defines a `test` script. `job.workflow_sha` is the commit of the called workflow file, so `check` always matches the workflow's own ref, whatever tag the caller pinned. `github.sha` and `github.workflow_sha` describe the caller and must not be used. `check` detects the web app at `web/`, so a `web-directory` other than `web` or empty is not honoured by `check`.
+
+`ci.yml` restores a Go module and build cache, which only default-branch runs save. Test results are never reused. `check` runs independent Checks at the same time and prints how long each took.
 
 ## Caller example
 
@@ -51,14 +53,13 @@ on:
     tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
     paths-ignore: ["docs/**", ".scratch/**", ".claude/**", "**.md"]
 jobs:
-  ci:
-    uses: ReidMason/devkit/.github/workflows/ci.yml@v2
   publish:
-    needs: ci
     permissions:
       contents: write
       packages: write
     uses: ReidMason/devkit/.github/workflows/publish.yml@v2
+    with:
+      gate: true
 ```
 
 ## Releasing
