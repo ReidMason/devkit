@@ -2,10 +2,22 @@ name: ui
 
 on:
   pull_request:
-    paths: ["packages/**", "package.json", "pnpm-*.yaml", ".github/workflows/ui.yml"]
+    paths:
+      - "packages/**"
+      - "!packages/**/*.md"
+      - "!packages/**/.impeccable/**"
+      - "package.json"
+      - "pnpm-*.yaml"
+      - ".github/workflows/ui.yml"
   push:
     branches: [main]
-    paths: ["packages/**", "package.json", "pnpm-*.yaml", ".github/workflows/ui.yml"]
+    paths:
+      - "packages/**"
+      - "!packages/**/*.md"
+      - "!packages/**/.impeccable/**"
+      - "package.json"
+      - "pnpm-*.yaml"
+      - ".github/workflows/ui.yml"
 
 jobs:
   ui:
@@ -24,7 +36,16 @@ jobs:
       - run: pnpm build
 
   browser:
+    name: browser (${{ matrix.browser }} ${{ matrix.shard }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { browser: chromium, shard: 1/1 }
+          - { browser: firefox, shard: 1/1 }
+          - { browser: webkit, shard: 1/2 }
+          - { browser: webkit, shard: 2/2 }
     steps:
       - uses: actions/checkout@v6
       - uses: pnpm/action-setup@v6
@@ -33,5 +54,5 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @reidmason/ui-playground exec playwright install --with-deps chromium firefox webkit
-      - run: pnpm test:e2e
+      - run: pnpm --filter @reidmason/ui-playground exec playwright install --with-deps ${{ matrix.browser }}
+      - run: pnpm --filter @reidmason/ui-playground test:e2e --project=${{ matrix.browser }} --shard=${{ matrix.shard }}
