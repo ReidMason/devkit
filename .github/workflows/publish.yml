@@ -20,6 +20,10 @@ on:
         description: Newline-separated build args, appended after VERSION.
         type: string
         default: ""
+      gate:
+        description: Run ci.yml and tag only if it passes. Set false when the caller runs its own checks through needs.
+        type: boolean
+        default: true
       node-version:
         description: Passed to ci.yml, like the two inputs below.
         type: string
@@ -33,6 +37,7 @@ on:
 
 jobs:
   gate:
+    if: inputs.gate
     permissions:
       contents: read
     uses: ./.github/workflows/ci.yml
@@ -95,6 +100,10 @@ jobs:
 
   tag:
     needs: [gate, build]
+    # Without a status function, a skipped gate would skip this job and release too.
+    if: >-
+      !cancelled() && needs.build.result == 'success' &&
+      (needs.gate.result == 'success' || !inputs.gate)
     runs-on: ubuntu-latest
     permissions:
       packages: write
@@ -116,7 +125,8 @@ jobs:
 
   release:
     needs: tag
-    if: github.ref_type == 'tag'
+    if: >-
+      !cancelled() && needs.tag.result == 'success' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:
       contents: write

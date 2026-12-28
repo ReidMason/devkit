@@ -7,7 +7,7 @@ Shared CI and publish pipelines live in this repo as reusable workflows: `.githu
 - Consumer repos have thin callers only. Never copy a workflow body from here.
 - Pin `uses:` to the floating major tag (`@v3`). Never `@main`. An exact pin (`@v1.2.3`) opts out of new `check` rules until bumped by hand.
 - The caller owns `on:` triggers and `paths-ignore`.
-- `publish` runs `ci.yml` itself, alongside the image build, and tags the image only if it passes. Don't add a separate `ci` job to its caller. See ADR 0005.
+- `publish` runs `ci.yml` itself, alongside the image build, and tags the image only if it passes. Don't add a separate `ci` job to its caller. See ADR 0005. The exception is a repo `ci.yml` can't check, such as one with no Go module: set `gate: false` and run its own checks through `needs`.
 - Grant `contents: write` and `packages: write` on the calling publish job (`contents: write` lets `publish` create the GitHub release). Reusable workflows can't elevate permissions.
 - Prefer defaults. Add an input only when a consumer genuinely differs.
 - Changes to inputs are additive only, with defaults that preserve current behaviour. Breaking changes need a new major tag.
@@ -18,7 +18,7 @@ Shared CI and publish pipelines live in this repo as reusable workflows: `.githu
 
 `e2e.yml`: `node-version` (`24`), `web-directory` (`web`), `go-version-file` (`go.mod`), `script` (`test:e2e`). Installs Playwright chromium and runs the script. Call it as its own job alongside `ci`.
 
-`publish.yml`: `image` (`ghcr.io/<lowercased repository>`), `context` (`.`), `dockerfile`, `platforms` (`linux/amd64`), `build-args` (appended after `VERSION`), and `ci.yml`'s inputs, which it passes on. The image is pushed by digest, then tagged, so a failed gate can leave an untagged image in GHCR.
+`publish.yml`: `image` (`ghcr.io/<lowercased repository>`), `context` (`.`), `dockerfile`, `platforms` (`linux/amd64`), `build-args` (appended after `VERSION`), `gate` (`true`, `false` skips `ci.yml`), and `ci.yml`'s inputs, which it passes on. The image is pushed by digest, then tagged, so a failed gate can leave an untagged image in GHCR.
 
 On a version tag, `publish.yml` also creates a GitHub release with generated notes after the image push: stable tags are Latest, suffixed tags are pre-releases, and an existing release is left alone. See ADR 0004.
 
@@ -58,6 +58,22 @@ jobs:
       contents: write
       packages: write
     uses: ReidMason/devkit/.github/workflows/publish.yml@v3
+```
+
+For a repo without a Go module, turn the gate off and put the repo's own checks in `needs`. Without `needs`, the image is tagged unchecked.
+
+```yaml
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+  publish:
+    needs: checks
+    permissions:
+      contents: write
+      packages: write
+    uses: ReidMason/devkit/.github/workflows/publish.yml@v3
+    with:
+      gate: false
 ```
 
 ## Releasing
