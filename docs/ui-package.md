@@ -1,6 +1,6 @@
 # Using the UI package
 
-`@reidmason/ui` is the **UI package**: shared React components and a base theme, published to npmjs.com (public, no auth). It needs React 19 and Tailwind 4. It ships form controls, feedback, overlays, layout and typography components; the sections below cover `Button`, `HoldToDelete`, `Toggle`, `Text` and `DescriptionList` in detail.
+`@reidmason/ui` is the **UI package**: shared React components and a base theme, published to npmjs.com (public, no auth). It needs React 19 and Tailwind 4. It ships form controls, feedback, overlays, layout and typography components; the sections below cover `Button`, `HoldToDelete`, `Toggle`, `Text` and `DescriptionList` in detail. The visual rules behind them are in [DESIGN.md](../packages/ui/DESIGN.md).
 
 ## Install
 
