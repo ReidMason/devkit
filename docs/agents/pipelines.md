@@ -84,7 +84,7 @@ A new major also changes the module path in `go.mod`, the imports and `ci.yml` (
 
 ## UI package browser tests
 
-`.github/workflows/ui.yml` runs the playground suite (component gallery and Demo site, `packages/playground/e2e/*.e2e.ts`) in Chromium, Firefox and WebKit. Locally:
+`.github/workflows/ui.yml` runs the playground suite (component gallery and Demo site, `packages/playground/e2e/*.e2e.ts`) in Chromium, Firefox and WebKit, one job per browser with WebKit, the slowest, split in two. Changes that only touch Markdown or `.impeccable/` under `packages/` skip the workflow. Locally:
 
 ```sh
 pnpm --filter @reidmason/ui-playground exec playwright install chromium firefox webkit
