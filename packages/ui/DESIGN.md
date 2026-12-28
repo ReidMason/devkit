@@ -160,13 +160,15 @@ One deep ink on quiet, faintly tinted neutrals. Primary and every neutral derive
 ### Overlay
 - **Popover** (oklch(1 0 0); dark oklch(0.28 0.018 325)): menus, selects, popovers, dialogs, sheets and toasts. In dark it is lighter than every surface it can cover, including muted list and table headers, so tone alone marks its edge.
 
-Tinted status surfaces never put status-coloured text on a tint. They mix the status token 10-18% into the surface for the fill and 35-55% into `foreground` for text and icons.
+Tinted status surfaces don't put status-coloured text on a tint. They mix the status token 10-18% into the surface for the fill and 35-55% into `foreground` for text and icons. HoldToDelete is the one exception: its resting label is plain `destructive` on an opaque 15% tint, checked at 4.5:1.
 
 ### Named Rules
 **The One Voice Rule.** Primary is the only strong brand colour. There is no second accent: a contrasting one was prototyped and made screens noisy. Emphasis comes from solid ink, size and space; other bright colour is reserved for status.
 
 **The One Hue Rule.** An app sets `--theme-hue` and everything follows. Components use tokens and never hard-code a colour. Greens look harsh at full strength, so a theme may also lower `--theme-chroma` (default 0.125, the light primary's chroma; other chromas scale with it).
+
 **The Ink Means Current Rule.** Solid primary means "this is selected" or "this is the main action". It is never decoration.
+
 **The Flat Colour Rule.** No gradients or glows. The one exception is the Skeleton shimmer.
 
 ## Typography
@@ -179,15 +181,15 @@ Use `Heading`, `Text`, `Eyebrow`, `InlineCode`, `TextLink` and `Prose` rather th
 - **Heading 2** (600, 1.25rem, 1.75rem, -0.025em): sections.
 - **Heading 3** (600, 1rem, 1.5rem, -0.015em): card, dialog and sheet titles.
 - **Heading 4** (600, 0.875rem, 1.25rem): group labels.
-- **Lead** (1.125rem, 1.75rem, muted): page intro, capped at `max-w-prose`.
+- **Lead** (`size="lead"`, 1.125rem, 1.75rem): page intro. Pair it with `tone="muted"` and `measure="prose"`; the size sets neither.
 - **Body** (0.875rem, 1.25rem): default interface copy. Base (1rem, 1.5rem) for long-form.
-- **Caption** (0.75rem, 1rem, muted): meta text.
+- **Caption** (`size="xs"`, 0.75rem, 1rem): meta text. Pair it with `tone="muted"`.
 - **Label** (500, 0.875rem, 1.25rem): all button and control text.
 - **Text weight**: `normal` (default) or `medium` (500) for emphasis; always set, so nested `Text` resets an emphasised parent.
 - **Eyebrow** (600, 0.75rem, uppercase, wide tracking, muted): table headers and group labels only, never above a page title.
 
 ## Layout
-Controls use fixed heights: sm 32px, md 40px, lg 48px (16px text, others 14px), icon 40px square. Spacing follows the Tailwind 4px scale. Cards pad 24px and sit 16px apart. Components size themselves and leave page layout to the consuming app.
+Controls use fixed heights: sm 32px, md 40px, lg 48px (16px text, others 14px), icon 40px square. SegmentedControl applies these heights to its segments, and its 4px track padding makes the whole control 8px taller. Spacing follows the Tailwind 4px scale. Cards pad 24px and sit 16px apart. Components size themselves and leave page layout to the consuming app.
 
 From 768px the Sidebar floats 12px from the window edge; below that it becomes a top bar. The current item is always brought into view there, without scrolling the page. Anything that scrolls sideways (mobile nav, tabs) fades 40px at the edge that has more to show; without scroll-driven animation, as in Firefox, the edge is plain and a thin scrollbar shows instead.
 
@@ -200,22 +202,24 @@ Depth is mostly tonal: a white surface on a tinted page needs no outline.
 - **Thumb** (`0 1px 3px` at 40% black): Toggle and Slider thumbs, the same in light and dark so it never turns into a pale halo.
 
 ### Named Rules
-**The Planes Not Outlines Rule.** Surfaces separate by tone and Lift, never by a border. Borders are for things you type into or choose, and hairlines are for dividing rows inside a surface.
+**The Planes Not Outlines Rule.** Cards, lists, tables and panels separate by tone and Lift, never by a border. Borders are for things you type into, press or choose, and for small tinted pieces (Alert, Banner, subtle Badge, Kbd) whose fill is too faint to hold an edge. Hairlines divide rows inside a surface.
+
 **The Shared Surface Rule.** Overlays use `overlaySurface`, `overlayMotion` (`overlaySlide` for sheets), `overlayScrim` and `menuItem` from `overlay.ts`; form controls use `controlSurface` and `controlSize` from `control.ts`. New components reuse them rather than restyling.
 
 ## Shapes
-Everything is rounded, and size sets how much. Buttons, chips, badges, nav items, tracks and selections are full pills. Inputs use 14px, wells 20px, toasts 22px, cards, lists and tables 24px, and dialogs and the sidebar 28px. A dialog that docks to the bottom on mobile squares its lower corners. `--radius` (1rem) drives the scale.
+Everything is rounded, and size sets how much. Buttons, chips, badges, nav items, tracks and selections are full pills. Inputs and tooltips use 14px, menus, popovers and card radios 16px, wells and alerts 20px, toasts 22px, cards, lists and tables 24px, and dialogs and the sidebar 28px. A dialog that docks to the bottom on mobile squares its lower corners. `--radius` (1rem) drives the scale.
 
 **The Droplet.** Circles that bud, merge and split are the signature form. A whole drop is calm, a budding drop is under strain and a split drop has come apart. Use it for Spinner, indeterminate Progress, StatusDot and EmptyState artwork, and nowhere else. Browsers without the SVG merge filter show plain circles.
 
 ### Named Rules
 **The Square Check Rule.** Checkbox keeps a fixed 6px radius whatever `--radius` is, so it can never be mistaken for a radio.
+
 **The Droplet Has A Job Rule.** Droplets show waiting, health or absence. They are never background decoration.
 
 ## Motion
 Motion explains where something went or came from. Durations and curves are tokens, not per-component values.
 
-- **Flow** (`cubic-bezier(0.3, 0.85, 0.25, 1)`): the shared curve. It settles without overshoot. Exits use the standard `ease-in`, except a swiped toast, which uses `ease-out` so it carries on from the speed of the finger.
+- **Flow** (`cubic-bezier(0.3, 0.85, 0.25, 1)`): the shared curve. It settles without overshoot. Exits use the standard `ease-in`, with two exceptions: Reveal and the selection fade use Flow both ways, and a swiped toast uses `ease-out` so it carries on from the speed of the finger.
 - **Press** (150ms): button press-in, and hover or selected colour changes on buttons, chips, links and the slider thumb.
 - **Stretch** (leading edge 200ms, trailing edge 380ms): nav, tabs and segmented selections. The leading edge sets off first, so the shape stretches and then gathers itself. It is one solid block throughout, with no blob or tail. When nothing is selected it fades out where it was, and fades back in with the next choice, using the Reveal fade.
 - **Toggle** (thumb 220ms and 320ms, colour 300ms): the thumb stretches across while colour floods out from it.
@@ -232,7 +236,8 @@ Motion explains where something went or came from. Durations and curves are toke
 Sliders follow the pointer with no delay. Buttons only press in by 3%, and not at all when they open an overlay, so the overlay is placed against a still button. Cards, forms and tables have no liquid motion.
 
 ### Named Rules
-**The No Pop-In Rule.** Anything that appears, disappears or moves gets a transition, both ways.
+**The No Pop-In Rule.** Anything that appears, disappears or moves gets a transition, both ways. Small swaps inside a control are immediate: Button's loading spinner, HoldToDelete's label, SearchInput's clear button and expanded Breadcrumbs. SwapFade animates only the arrival.
+
 **The Reduced Motion Rule.** Under `prefers-reduced-motion`, movement is removed and state changes are immediate. Loading keeps a still or fading indicator.
 
 ## Components
@@ -247,6 +252,8 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 
 ### Forms
 **Input, Textarea, Field.** Clean wells with an Input Edge border, 14px radius, 2px focus ring, heights sm/md/lg (32/40/48px). `invalid` gives a destructive border and `aria-invalid`; `readOnly` goes flat on a muted fill; disabled drops to 60%. `leading`/`trailing` adornments (icon, unit, button) sit inside a shell that carries the surface, with the ring on `focus-within`. `Textarea` has `autoGrow`. `Field` wires label, hint and error to the control (`htmlFor`, `aria-describedby`, `aria-invalid`, required marker) through context; one control per Field. Errors open and close with Reveal.
+
+**SearchInput.** An Input with a leading search icon and a clear button that shows once there is text. Escape also clears it.
 
 **Checkbox, RadioGroup.** A 20px box (6px radius) or circle on the same edge as Input. Checked and indeterminate fill primary (destructive when invalid); the tick draws in over 200ms and a radio dot scales in. A `label` and `description` make the whole row the click target; the `card` radio variant outlines the whole card in primary (border plus 1px ring) with a 6% tint when selected; invalid swaps to destructive, disabled goes dashed and muted.
 
@@ -285,6 +292,8 @@ A destructive hold-to-confirm button that reuses Button's size scale (`size`: sm
 
 **List.** A divided list on the card surface with a 24px radius, Lift (dropped inside a Card) and no outline; filtered rows use Reveal; an optional header sits on the muted fill.
 
+**BulkHeader, SelectAllCheckbox.** A 48px select-all row, usually a List header. Its label swaps in place to "n selected" and the actions fade in on the right, so nothing shifts. SelectAllCheckbox is the checkbox alone, indeterminate when only some rows are selected. Both read from `useBulkSelection`.
+
 **Accordion, Collapsible.** A divided list with hairlines and no boxes. Triggers are 44px with optional leading icon and trailing summary; the chevron rotates 180deg and content uses Reveal. The focus ring reaches 8px past the trigger on each side, so it never touches the label. Collapsible is the standalone version.
 
 **Table.** Flat scroll wrapper (focusable) on the card surface with a 24px radius and no outline, a muted uppercase header, hairline row dividers and `comfortable` or `compact` density. Rows highlight on hover; `selected` adds a 10% tint and a 2px inset bar. `numeric` cells are right-aligned with tabular numbers. `SortableHead` sets `aria-sort` and is controlled; there is no built-in sorting.
@@ -316,4 +325,4 @@ Targets WCAG 2.1 AA, enforced by computed-contrast tests in `src/contrast.test.t
 - **Don't** use droplets as decoration.
 - **Don't** use a pastel tint alone to show what is selected.
 - **Don't** add a second brand colour or a second typeface.
-- **Don't** use status-coloured text on a status tint; mix the token into `foreground` instead.
+- **Don't** use status-coloured text on a status tint, HoldToDelete aside; mix the token into `foreground` instead.

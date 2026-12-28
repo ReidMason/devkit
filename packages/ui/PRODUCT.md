@@ -22,8 +22,8 @@ One opinionated, small, themeable look shared across all of Reid's apps. Not a g
 - Rationale recorded in `docs/adr/0003-shared-ui-package.md` and `docs/ui-package.md`.
 
 ## Capabilities and Constraints
-- Components today: Button, Toggle, HoldToDelete, Input, Textarea, Field, Checkbox, RadioGroup, Select, Slider, Badge, StatusDot, Card, Alert, Banner, Dialog, ConfirmDialog, Sheet, Tabs, SegmentedControl, Tooltip, Popover, DropdownMenu, Toast, Accordion, Collapsible, Progress, Spinner, Skeleton, Table, EmptyState, PageHeader, Breadcrumbs, Kbd, Separator, Avatar.
-- Quality is tracked in GitHub issues #34–#43 and the component expansion in #47 on ReidMason/devkit.
+- Components today: Heading, Text, Eyebrow, InlineCode, TextLink, Prose, Button, Toggle, HoldToDelete, Input, SearchInput, Textarea, Field, Checkbox, RadioGroup, Select, Slider, Chip, ChipGroup, Badge, StatusDot, Card, Alert, Banner, Dialog, ConfirmDialog, Sheet, Tabs, SegmentedControl, Tooltip, Popover, DropdownMenu, Toast, Accordion, Collapsible, Progress, Spinner, Skeleton, SwapFade, List, BulkHeader, SelectAllCheckbox, Table, DescriptionList, Sidebar, EmptyState, PageHeader, Breadcrumbs, Kbd, Separator, Avatar.
+- Work is tracked in GitHub issues on ReidMason/devkit.
 - Undecided: whether the public npm audience matters beyond Reid's own apps.
 
 ## Evidence on Hand
@@ -36,4 +36,4 @@ No user research, testimonials or analytics. The playground is the only demo sur
 - Interactive states (focus, disabled, loading, dark mode) are part of the component, not extras.
 
 ## Accessibility & Inclusion
-Target WCAG 2.1 AA: contrast, visible focus, keyboard operation and screen-reader labelling. Known gaps are tracked in #37 and #42.
+Target WCAG 2.1 AA: contrast, visible focus, keyboard operation and screen-reader labelling. Known gaps are listed under Accessibility in [DESIGN.md](DESIGN.md#accessibility).

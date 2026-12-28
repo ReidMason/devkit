@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T00:00:00Z",
+  "generatedAt": "2026-12-28T00:00:00Z",
   "title": "Design System: @reidmason/ui",
   "extensions": {
     "colorMeta": {
@@ -307,7 +307,7 @@
       {
         "name": "flow",
         "value": "cubic-bezier(0.3, 0.85, 0.25, 1)",
-        "purpose": "Shared curve. Settles without overshoot. Exits use ease-in, except a swiped toast (ease-out)."
+        "purpose": "Shared curve. Settles without overshoot. Exits use ease-in, except Reveal and the selection fade (flow both ways) and a swiped toast (ease-out)."
       },
       {
         "name": "press",
@@ -500,7 +500,7 @@
       },
       {
         "name": "The Planes Not Outlines Rule",
-        "body": "Surfaces separate by tone and Lift, never by a border. Borders are for things you type into or choose, and hairlines are for dividing rows inside a surface.",
+        "body": "Cards, lists, tables and panels separate by tone and Lift, never by a border. Borders are for things you type into, press or choose, and for small tinted pieces (Alert, Banner, subtle Badge, Kbd) whose fill is too faint to hold an edge. Hairlines divide rows inside a surface.",
         "section": "elevation"
       },
       {
@@ -520,7 +520,7 @@
       },
       {
         "name": "The No Pop-In Rule",
-        "body": "Anything that appears, disappears or moves gets a transition, both ways.",
+        "body": "Anything that appears, disappears or moves gets a transition, both ways. Small swaps inside a control are immediate: Button's loading spinner, HoldToDelete's label, SearchInput's clear button and expanded Breadcrumbs. SwapFade animates only the arrival.",
         "section": "motion"
       },
       {
@@ -545,12 +545,12 @@
       "Don't use droplets as decoration.",
       "Don't use a pastel tint alone to show what is selected.",
       "Don't add a second brand colour or a second typeface.",
-      "Don't use status-coloured text on a status tint; mix the token into `foreground` instead."
+      "Don't use status-coloured text on a status tint, HoldToDelete aside; mix the token into `foreground` instead."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "f25addd9e76b2f881e452c8df03b69b13cd356f0c05c322c6ada77b2845b2c32"
+    "digest": "56ddd404cb61608796d79d40208c129bd16e017e7676b7d7b45c8db23c3fde63"
   }
 }
